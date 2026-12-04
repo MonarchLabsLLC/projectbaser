@@ -85,6 +85,17 @@ func (ws *Server) AddRoutes(rs RoutedService) {
 }
 
 func (ws *Server) registerRoutes() {
+        // Only the four explicit product language URLs serve localized marketing.
+        for _, code := range []string{"fr", "es", "de", "it"} {
+                locale := code
+                serve := func(w http.ResponseWriter, r *http.Request) {
+                        w.Header().Set("Content-Language", locale)
+                        w.Header().Set("Cache-Control", "public, max-age=300")
+                        http.ServeFile(w, r, filepath.Join(ws.rootPath, "static", "landing", locale+".html"))
+                }
+                ws.Router().HandleFunc("/"+locale, serve).Methods("GET", "HEAD")
+                ws.Router().HandleFunc("/"+locale+"/", serve).Methods("GET", "HEAD")
+        }
         // Serve static files with no-cache headers to prevent aggressive browser caching
         staticHandler := http.StripPrefix(ws.basePrefix+"/static/", http.FileServer(http.Dir(filepath.Join(ws.rootPath, "static"))))
         ws.Router().PathPrefix("/static").HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

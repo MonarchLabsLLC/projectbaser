@@ -38,6 +38,7 @@ const languageSlice = createSlice({
     },
 })
 
+export const {setLanguage} = languageSlice.actions
 export const {reducer} = languageSlice
 
 export function getLanguage(state: RootState): string {

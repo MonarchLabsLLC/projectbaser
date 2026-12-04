@@ -458,5 +458,6 @@
   "tutorial_tip.got_it": "Alles klar",
   "tutorial_tip.ok": "Weiter",
   "tutorial_tip.out": "Diese Tipps nicht mehr anzeigen.",
-  "tutorial_tip.seen": "Schon mal gesehen?"
+  "tutorial_tip.seen": "Schon mal gesehen?",
+  "ContentBlock.errorText": "You've exceeded the size limit for this content. Please shorten it to avoid losing data."
 }

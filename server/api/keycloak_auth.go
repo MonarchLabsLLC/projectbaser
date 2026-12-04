@@ -48,7 +48,52 @@ type KeycloakLoginResponse struct {
 }
 
 func (a *API) registerKeycloakAuthRoutes(r *mux.Router) {
+	r.HandleFunc("/auth/profile-language", a.handleProfileLanguage).Methods("GET")
 	r.HandleFunc("/auth/keycloak-token-login", a.handleKeycloakTokenLogin).Methods("POST")
+}
+
+// Resolve the language independently so a preference outage cannot delay sign-in.
+func (a *API) handleProfileLanguage(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	bearer := r.Header.Get("Authorization")
+	if !strings.HasPrefix(bearer, "Bearer ") || len(strings.Fields(bearer)) != 2 {
+		w.WriteHeader(http.StatusUnauthorized)
+		return
+	}
+	upstream, err := http.NewRequestWithContext(r.Context(), http.MethodGet, "https://app.scaleplus.gg/api/cross-app/preferences", nil)
+	if err != nil {
+		w.WriteHeader(http.StatusServiceUnavailable)
+		return
+	}
+	upstream.Header.Set("Authorization", bearer)
+	result, err := profileLanguageClient.Do(upstream)
+	if err != nil {
+		w.WriteHeader(http.StatusServiceUnavailable)
+		return
+	}
+	defer result.Body.Close()
+	if result.StatusCode != http.StatusOK {
+		if result.StatusCode == http.StatusUnauthorized {
+			w.WriteHeader(http.StatusUnauthorized)
+		} else {
+			w.WriteHeader(http.StatusServiceUnavailable)
+		}
+		return
+	}
+	var profile struct {
+		Locale string `json:"uiLocale"`
+	}
+	if json.NewDecoder(io.LimitReader(result.Body, 4096)).Decode(&profile) != nil {
+		w.WriteHeader(http.StatusServiceUnavailable)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(w).Encode(profile)
+}
+
+var profileLanguageClient = &http.Client{
+	Timeout:       2 * time.Second,
+	CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 }
 
 func (a *API) handleKeycloakTokenLogin(w http.ResponseWriter, r *http.Request) {
