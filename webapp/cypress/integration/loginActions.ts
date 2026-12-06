@@ -89,6 +89,7 @@ describe('Login actions', () => {
         cy.get('#login-oldpassword').type(password)
         cy.get('#login-newpassword').type(newPassword)
         cy.get('button').contains('Change password').click()
+
         // The authenticated profile also restores the right workspace on a fresh browser.
         cy.window().then((win) => {
             win.localStorage.removeItem('focalboardTeamId')
