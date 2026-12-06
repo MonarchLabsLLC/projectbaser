@@ -123,12 +123,11 @@ const SidebarSettingsMenu = (props: Props) => {
                             }
                         }}
                     />
-                    {getKeycloakToken() && <Menu.Text
+                    {getKeycloakToken() ? <Menu.Text
                         id='scale-language'
                         name={intl.formatMessage({id: 'Sidebar.scale-language', defaultMessage: 'Language for all Scale apps'})}
                         onClick={() => { window.open('https://app.scaleplus.gg/profile', '_blank', 'noopener,noreferrer') }}
-                    />}
-                    {!getKeycloakToken() && <Menu.SubMenu
+                    /> : <Menu.SubMenu
                         id='lang'
                         name={intl.formatMessage({id: 'Sidebar.set-language', defaultMessage: 'Set language'})}
                         position='top'

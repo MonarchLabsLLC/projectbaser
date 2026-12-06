@@ -420,7 +420,7 @@ const SidebarCategory = (props: Props) => {
                         {
                             showUpdateCategoryModal && (
                                 <CreateCategory
-                                    initialValue={categoryLabel}
+                                    initialValue={props.categoryBoards.name}
                                     title={(
                                         <FormattedMessage
                                             id='SidebarCategories.CategoryMenu.Update'
