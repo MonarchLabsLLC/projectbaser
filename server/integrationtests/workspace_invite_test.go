@@ -33,14 +33,14 @@ func TestWorkspaceInvitation(t *testing.T) {
 
 	rotate := func(account *client.Client, target string, expected int) {
 		t.Helper()
-		r, err := account.DoAPIPost("/teams/"+target+"/regenerate_signup_token", "")
+		r, rotateErr := account.DoAPIPost("/teams/"+target+"/regenerate_signup_token", "")
 		require.NotNil(t, r)
 		require.Equal(t, expected, r.StatusCode)
 		if expected == http.StatusOK {
-			require.NoError(t, err)
+			require.NoError(t, rotateErr)
 			r.Body.Close()
 		} else {
-			require.Error(t, err)
+			require.Error(t, rotateErr)
 		}
 	}
 	rotate(member, testTeamID, http.StatusForbidden)

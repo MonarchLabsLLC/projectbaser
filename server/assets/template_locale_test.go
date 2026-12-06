@@ -8,7 +8,13 @@ import (
 )
 
 func TestStarterEligibility(t *testing.T) {
-	src := &model.Board{IsTemplate: true, TeamID: model.GlobalTeamID, CreatedBy: model.SystemUserID, ModifiedBy: model.SystemUserID, Properties: map[string]interface{}{"trackingTemplateId": "65aba997282f3ac457cd66736fb86915"}}
+	src := &model.Board{
+		IsTemplate: true,
+		TeamID:     model.GlobalTeamID,
+		CreatedBy:  model.SystemUserID,
+		ModifiedBy: model.SystemUserID,
+		Properties: map[string]interface{}{"trackingTemplateId": "65aba997282f3ac457cd66736fb86915"},
+	}
 	for _, locale := range []string{"fr-FR", "es-ES", "de-DE", "it-IT"} {
 		render := TemplateTranslator(src, locale)
 		require.NotNil(t, render)

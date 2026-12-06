@@ -3,6 +3,7 @@ package sqlstore
 import (
 	"database/sql"
 	"encoding/json"
+	"errors"
 
 	"github.com/mattermost/focalboard/server/model"
 	"github.com/mattermost/focalboard/server/utils"
@@ -312,7 +313,7 @@ func (s *SQLStore) getUserTeamRole(db sq.BaseRunner, teamID, userID string) (str
 	var role string
 	err := row.Scan(&role)
 	if err != nil {
-		if err == sql.ErrNoRows {
+		if errors.Is(err, sql.ErrNoRows) {
 			return "", model.NewErrNotFound("team membership")
 		}
 		return "", err
@@ -342,7 +343,7 @@ func (s *SQLStore) getPrimaryTeamForUser(db sq.BaseRunner, userID string) (*mode
 		&team.UpdateAt,
 	)
 	if err != nil {
-		if err == sql.ErrNoRows {
+		if errors.Is(err, sql.ErrNoRows) {
 			return nil, model.NewErrNotFound("team")
 		}
 		return nil, err

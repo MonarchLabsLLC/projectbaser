@@ -132,7 +132,7 @@ func (s *SQLStore) deleteBoardsAndBlocks(db sq.BaseRunner, dbab *model.DeleteBoa
 	return nil
 }
 
-func (s *SQLStore) duplicateBoard(db sq.BaseRunner, boardID string, userID string, toTeam string, asTemplate bool, locale string) (*model.BoardsAndBlocks, []*model.BoardMember, error) {
+func (s *SQLStore) duplicateBoard(db sq.BaseRunner, boardID, userID, toTeam string, asTemplate bool, locale string) (*model.BoardsAndBlocks, []*model.BoardMember, error) {
 	bab := &model.BoardsAndBlocks{
 		Boards: []*model.Board{},
 		Blocks: []*model.Block{},

@@ -138,7 +138,6 @@ func TestAddMemberToBoard(t *testing.T) {
 }
 
 func TestPatchBoard(t *testing.T) {
-
 	t.Run("base case, title patch", func(t *testing.T) {
 		th, tearDown := SetupTestHelper(t)
 		defer tearDown()
