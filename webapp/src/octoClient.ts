@@ -415,8 +415,9 @@ class OctoClient {
         return this.getBlocksWithPath(path)
     }
 
-    async getAllBlocks(boardID: string): Promise<Block[]> {
+    async getAllBlocks(boardID: string, templateLanguage?: string): Promise<Block[]> {
         let path = `/api/v2/boards/${boardID}/blocks?all=true`
+        if (templateLanguage) path += "&template_language=" + encodeURIComponent(templateLanguage)
         const readToken = Utils.getReadToken()
         if (readToken) {
             path += `&read_token=${readToken}`
@@ -848,8 +849,8 @@ class OctoClient {
         return (await this.getJson(response, [])) as IUser[]
     }
 
-    async getTeamTemplates(teamId?: string): Promise<Board[]> {
-        const path = this.teamPath(teamId) + '/templates'
+    async getTeamTemplates(teamId?: string, templateLanguage?: string): Promise<Board[]> {
+        const path = this.teamPath(teamId) + '/templates' + (templateLanguage ? '?template_language=' + encodeURIComponent(templateLanguage) : '')
         return this.getBoardsWithPath(path)
     }
 
@@ -876,7 +877,7 @@ class OctoClient {
         return this.getJson<Board>(response, {} as Board)
     }
 
-    async duplicateBoard(boardID: string, asTemplate: boolean, toTeam?: string): Promise<BoardsAndBlocks | undefined> {
+    async duplicateBoard(boardID: string, asTemplate: boolean, toTeam?: string, templateLanguage?: string): Promise<BoardsAndBlocks | undefined> {
         let query = '?asTemplate=false'
         if (asTemplate) {
             query = '?asTemplate=true'
@@ -885,6 +886,7 @@ class OctoClient {
             query += `&toTeam=${encodeURIComponent(toTeam)}`
         }
 
+        if (templateLanguage) query += '&template_language=' + encodeURIComponent(templateLanguage)
         const path = `/api/v2/boards/${boardID}/duplicate${query}`
         const response = await this.fetchWithAuthCheck(this.getBaseURL() + path, {
             method: 'POST',

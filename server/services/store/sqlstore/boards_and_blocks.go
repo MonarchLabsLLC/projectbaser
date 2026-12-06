@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	sq "github.com/Masterminds/squirrel"
+	"github.com/mattermost/focalboard/server/assets"
 	"github.com/mattermost/focalboard/server/model"
 )
 
@@ -131,7 +132,7 @@ func (s *SQLStore) deleteBoardsAndBlocks(db sq.BaseRunner, dbab *model.DeleteBoa
 	return nil
 }
 
-func (s *SQLStore) duplicateBoard(db sq.BaseRunner, boardID string, userID string, toTeam string, asTemplate bool) (*model.BoardsAndBlocks, []*model.BoardMember, error) {
+func (s *SQLStore) duplicateBoard(db sq.BaseRunner, boardID string, userID string, toTeam string, asTemplate bool, locale string) (*model.BoardsAndBlocks, []*model.BoardMember, error) {
 	bab := &model.BoardsAndBlocks{
 		Boards: []*model.Board{},
 		Blocks: []*model.Block{},
@@ -142,7 +143,11 @@ func (s *SQLStore) duplicateBoard(db sq.BaseRunner, boardID string, userID strin
 		return nil, nil, err
 	}
 
-	// todo: server localization
+	translate := assets.TemplateTranslator(board, locale)
+	if translate != nil && !asTemplate {
+		assets.TranslateTemplateBoard(board, translate)
+	}
+
 	if asTemplate == board.IsTemplate {
 		// board -> board or template -> template
 		board.Title += " copy"
@@ -168,6 +173,12 @@ func (s *SQLStore) duplicateBoard(db sq.BaseRunner, boardID string, userID strin
 	}
 	newBlocks := []*model.Block{}
 	for _, b := range blocks {
+		if translate != nil && !asTemplate {
+			switch b.Type {
+			case "card", "view", "checkbox", "text":
+				b.Title = translate(b.Title)
+			}
+		}
 		if b.Type != model.TypeComment {
 			newBlocks = append(newBlocks, b)
 		}

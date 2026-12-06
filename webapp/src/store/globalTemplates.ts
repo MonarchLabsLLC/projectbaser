@@ -12,18 +12,20 @@ import {RootState} from './index'
 
 export const fetchGlobalTemplates = createAsyncThunk(
     'globalTemplates/fetch',
-    async () => {
-        const templates = await client.getTeamTemplates(Constants.globalTeamId)
+    async (locale?: string) => {
+        const templates = await client.getTeamTemplates(Constants.globalTeamId, locale)
         return templates.sort((a, b) => a.title.localeCompare(b.title))
     },
 )
 
 const globalTemplatesSlice = createSlice({
     name: 'globalTemplates',
-    initialState: {value: []} as {value: Board[]},
+    initialState: {value: [], requestId: ''} as {value: Board[], requestId: string},
     reducers: {},
     extraReducers: (builder) => {
+        builder.addCase(fetchGlobalTemplates.pending, (state, action) => { state.requestId = action.meta.requestId })
         builder.addCase(fetchGlobalTemplates.fulfilled, (state, action) => {
+            if (state.requestId !== action.meta.requestId) return
             state.value = action.payload || []
         })
     },

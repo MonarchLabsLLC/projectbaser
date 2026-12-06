@@ -2,6 +2,7 @@ package api
 
 import (
         "encoding/json"
+ "github.com/mattermost/focalboard/server/assets"
         "net/http"
 
         "github.com/gorilla/mux"
@@ -83,6 +84,11 @@ func (a *API) handleGetTemplates(w http.ResponseWriter, r *http.Request) {
                 }
         }
 
+        for _, board := range results {
+                if translate := assets.TemplateTranslator(board, r.URL.Query().Get("template_language")); translate != nil {
+                        assets.TranslateTemplateBoard(board, translate)
+                }
+        }
         a.logger.Debug("GetTemplates",
                 mlog.String("teamID", teamID),
                 mlog.Int("boardsCount", len(results)),

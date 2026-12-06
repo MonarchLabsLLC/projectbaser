@@ -1068,10 +1068,11 @@ class Mutator {
         afterRedo?: (newBoardId: string) => Promise<void>,
         beforeUndo?: () => Promise<void>,
         toTeam?: string,
+        templateLanguage?: string,
     ): Promise<BoardsAndBlocks> {
         return undoManager.perform(
             async () => {
-                const boardsAndBlocks = await octoClient.duplicateBoard(boardId, asTemplate, toTeam)
+                const boardsAndBlocks = await octoClient.duplicateBoard(boardId, asTemplate, toTeam, templateLanguage)
                 if (boardsAndBlocks) {
                     updateAllBoardsAndBlocks(boardsAndBlocks.boards, boardsAndBlocks.blocks)
                     await afterRedo?.(boardsAndBlocks.boards[0]?.id)
@@ -1117,7 +1118,7 @@ class Mutator {
     ): Promise<BoardsAndBlocks> {
         const asTemplate = false
         const actionDescription = intl.formatMessage({id: 'Mutator.new-board-from-template', defaultMessage: 'new board from template'})
-        return mutator.duplicateBoard(boardTemplateId, actionDescription, asTemplate, afterRedo, beforeUndo, toTeam)
+        return mutator.duplicateBoard(boardTemplateId, actionDescription, asTemplate, afterRedo, beforeUndo, toTeam, intl.locale)
     }
 
     async addEmptyBoard(

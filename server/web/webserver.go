@@ -9,6 +9,7 @@ import (
         "os"
         "path"
         "path/filepath"
+        "regexp"
         "strings"
         "text/template"
 
@@ -103,19 +104,41 @@ func (ws *Server) registerRoutes() {
         for _, file := range []string{"robots.txt", "sitemap.xml"} {
                 ws.Router().MatcherFunc(marketingHost).Path("/"+file).HandlerFunc(marketingFile(file)).Methods("GET", "HEAD")
         }
-        for _, code := range []string{"fr", "es", "de", "it"} {
-                locale := code
-                file := marketingFile(locale + ".html")
+        for _, market := range []struct{code, tag string}{
+                {"en", "en"}, {"fr", "fr-FR"}, {"es", "es-ES"}, {"de", "de-DE"}, {"it", "it-IT"},
+        } {
+                code, tag := market.code, market.tag
+                route := "/"
+                if code != "en" { route = "/"+code+"/" }
+                file := marketingFile(code+".html")
                 serve := func(w http.ResponseWriter, r *http.Request) {
-                        w.Header().Set("Content-Language", locale)
+                        w.Header().Set("Content-Language", tag)
                         file(w, r)
                 }
-                ws.Router().MatcherFunc(marketingHost).Path("/"+locale).HandlerFunc(serve).Methods("GET", "HEAD")
-                ws.Router().MatcherFunc(marketingHost).Path("/"+locale+"/").HandlerFunc(serve).Methods("GET", "HEAD")
+                ws.Router().MatcherFunc(marketingHost).Path(route).HandlerFunc(serve).Methods("GET", "HEAD")
+                canonical := func(w http.ResponseWriter, r *http.Request) {
+                        target := route
+                        if r.URL.RawQuery != "" { target += "?" + r.URL.RawQuery }
+                        http.Redirect(w, r, target, http.StatusMovedPermanently)
+                }
+                aliases := []string{"/static/landing/"+code+".html"}
+                if code == "en" { aliases = append(aliases, "/static/landing/index.html") } else { aliases = append(aliases, "/"+code) }
+                for _, alias := range aliases {
+                        ws.Router().MatcherFunc(marketingHost).Path(alias).HandlerFunc(canonical).Methods("GET", "HEAD")
+                }
+                sitemap := "sitemap-"+code+".xml"
+                ws.Router().MatcherFunc(marketingHost).Path("/"+sitemap).HandlerFunc(marketingFile(sitemap)).Methods("GET", "HEAD")
         }
-        // Serve static files with no-cache headers to prevent aggressive browser caching
+        // Only Webpack content-hashed board catalogs are immutable.
+        localeBundle := regexp.MustCompile(`^/static/locale-[a-z-]+\.[a-f0-9]{8}\.js$`)
+
         staticHandler := http.StripPrefix(ws.basePrefix+"/static/", http.FileServer(http.Dir(filepath.Join(ws.rootPath, "static"))))
         ws.Router().PathPrefix("/static").HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+                if localeBundle.MatchString(strings.TrimPrefix(r.URL.Path, ws.basePrefix)) {
+                        w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+                        staticHandler.ServeHTTP(w, r)
+                        return
+                }
                 w.Header().Set("Cache-Control", "no-cache, no-store, must-revalidate")
                 w.Header().Set("Pragma", "no-cache")
                 w.Header().Set("Expires", "0")
@@ -123,7 +146,12 @@ func (ws *Server) registerRoutes() {
         })
         
         ws.Router().PathPrefix("/").HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-                // Always serve the React app - it will handle showing landing page vs dashboard
+                // The company public page has its own canonical routes. Keep account/workspace shell URLs out of search.
+                route := strings.TrimPrefix(r.URL.Path, ws.basePrefix)
+                shared := strings.HasPrefix(route,"/shared/") || strings.Contains(route, "/shared/") || r.URL.Query().Has("r") || r.URL.Query().Has("read_token")
+                if marketingHost(r, nil) && !shared {
+                        w.Header().Set("X-Robots-Tag", "noindex")
+                }
                 w.Header().Set("Content-Type", "text/html; charset=utf-8")
                 indexTemplate, err := template.New("index").ParseFiles(path.Join(ws.rootPath, "index.html"))
                 if err != nil {

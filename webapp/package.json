@@ -81,7 +81,7 @@
 			}
 		},
 		"transform": {
-			"^.+\\.tsx?$": "@swc/jest"
+			"^.+\\.[jt]sx?$": "@swc/jest"
 		},
 		"transformIgnorePatterns": [
 			"/nanoevents/"

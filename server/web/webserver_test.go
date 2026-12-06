@@ -20,13 +20,18 @@ func TestLocalizedMarketingRoutes(t *testing.T) {
 	require.NoError(t, os.WriteFile(filepath.Join(landing, "fr.html"), []byte(`<html lang="fr"></html>`), 0600))
 	require.NoError(t, os.WriteFile(filepath.Join(landing, "robots.txt"), []byte("Sitemap: https://projectbaser.com/sitemap.xml"), 0600))
 	require.NoError(t, os.WriteFile(filepath.Join(landing, "sitemap.xml"), []byte("<urlset/>"), 0600))
+	require.NoError(t, os.WriteFile(filepath.Join(landing, "en.html"), []byte("<h1>Public</h1>"), 0600))
+	require.NoError(t, os.WriteFile(filepath.Join(landing, "sitemap-es.xml"), []byte("<urlset/>"), 0600))
 	ws := NewServer(root, "https://projectbaser.com", -1, false, true, &mlog.Logger{})
 	ws.registerRoutes()
 
 	for _, test := range []struct {
 		host, path, contents, language string
 	}{
-		{"projectbaser.com", "/fr/", `lang="fr"`, "fr"},
+		{"projectbaser.com", "/fr/", `lang="fr"`, "fr-FR"},
+		{"projectbaser.com", "/", "Public", "en"},
+		{"projectbaser.com", "/sitemap-es.xml", "<urlset/>", ""},
+		{"projectbaser.com", "/team/0", "<html>app</html>", ""},
 		{"www.projectbaser.com", "/robots.txt", "Sitemap: https://projectbaser.com/sitemap.xml", ""},
 		{"projectbaser.com", "/sitemap.xml", "<urlset/>", ""},
 		{"tenant.example.org", "/fr/", "<html>app</html>", ""},
@@ -41,6 +46,19 @@ func TestLocalizedMarketingRoutes(t *testing.T) {
 			require.Equal(t, test.language, response.Header().Get("Content-Language"))
 			require.Contains(t, response.Body.String(), test.contents)
 		})
+	}
+}
+
+func TestCustomerShareCrawlerBehavior(t *testing.T) {
+	root := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(root, "index.html"), []byte("Shell"), 0600))
+	ws := NewServer(root, "https://projectbaser.com", -1, false, true, &mlog.Logger{})
+	ws.registerRoutes()
+	for _, p := range []string{"/shared/example", "/team/0/shared/example", "/workspace/0/shared/example", "/board/example?r=fixture"} {
+		response := httptest.NewRecorder()
+		ws.Router().ServeHTTP(response, httptest.NewRequest("GET", "https://projectbaser.com"+p, nil))
+		require.Equal(t, 200, response.Code)
+		require.Empty(t, response.Header().Get("X-Robots-Tag"))
 	}
 }
 

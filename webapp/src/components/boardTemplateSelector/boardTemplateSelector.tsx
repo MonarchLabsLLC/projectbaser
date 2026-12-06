@@ -64,10 +64,10 @@ const BoardTemplateSelector = (props: Props) => {
     }, [match, history, onClose])
 
     useEffect(() => {
-        if (octoClient.teamId !== Constants.globalTeamId && globalTemplates.length === 0) {
-            dispatch(fetchGlobalTemplates())
+        if (octoClient.teamId !== Constants.globalTeamId) {
+            dispatch(fetchGlobalTemplates(intl.locale))
         }
-    }, [octoClient.teamId])
+    }, [octoClient.teamId, intl.locale])
 
     const onBoardTemplateDelete = useCallback((template: Board) => {
         TelemetryClient.trackEvent(TelemetryCategory, TelemetryActions.DeleteBoardTemplate, {board: template.id})
@@ -126,7 +126,7 @@ const BoardTemplateSelector = (props: Props) => {
             if (boardsAndBlocks && boardsAndBlocks.boards && boardsAndBlocks.boards.length > 0) {
                 const board = boardsAndBlocks.boards[0]
                 await mutator.updateBoard({...board, channelId: props.channelId || ''}, board, 'linked channel')
-                if (activeTemplate.title === OnboardingBoardTitle) {
+                if (activeTemplate.title === OnboardingBoardTitle || activeTemplate.properties.trackingTemplateId === '65aba997282f3ac457cd66736fb86915') {
                     resetTour()
                 }
             }

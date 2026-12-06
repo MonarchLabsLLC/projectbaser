@@ -13,6 +13,15 @@ ROOT = Path(__file__).resolve().parents[1]
 HOST = 'https://projectbaser.com'
 LOCALES = {'en': 'English', 'fr': 'Français', 'es': 'Español', 'de': 'Deutsch', 'it': 'Italiano'}
 SOCIAL_LOCALES = {'fr': 'fr_FR', 'es': 'es_ES', 'de': 'de_DE', 'it': 'it_IT'}
+TAGS = {'en': 'en', 'fr': 'fr-FR', 'es': 'es-ES', 'de': 'de-DE', 'it': 'it-IT'}
+FLAGS = {'en': '🇺🇸', 'fr': '🇫🇷', 'es': '🇪🇸', 'de': '🇩🇪', 'it': '🇮🇹'}
+TITLES = {
+    'en': 'Project management boards for delivery teams | ProjectBaser',
+    'fr': 'Tableaux de gestion de projet en France | ProjectBaser',
+    'es': 'Tableros de gestión de proyectos en España | ProjectBaser',
+    'de': 'Projektmanagement-Boards für Deutschland | ProjectBaser',
+    'it': 'Bacheche di gestione progetti in Italia | ProjectBaser',
+}
 LANGUAGE_LABELS = {'en': 'Language', 'fr': 'Langue', 'es': 'Idioma', 'de': 'Sprache', 'it': 'Lingua'}
 SEGMENT_SPACE = re.compile(r'\s+')
 MANAGED = re.compile(r'^[ \t]*<!-- localization:(head|switcher) -->.*?<!-- /localization:\1 -->\n', re.M | re.S)
@@ -138,6 +147,11 @@ class Page(HTMLParser):
         if not self.locale or not raw or raw.startswith(('#', 'javascript:', 'tel:', 'mailto:')):
             return raw
         parsed = urlsplit(raw)
+        if is_navigation and parsed.hostname == 'scale.gg' and self.locale != 'en':
+            pathname = parsed.path.rstrip('/') or '/'
+            if pathname in {'/', '/pricing', '/projectbaser'} or pathname.startswith('/feature-atlas/projectbaser'):
+                regional = '/' + self.locale + ('/' if pathname == '/' else pathname + '/')
+                return urlunsplit(('https', 'scale.gg', regional, parsed.query, parsed.fragment))
         if (parsed.netloc and parsed.netloc != 'projectbaser.com') or (parsed.scheme and parsed.scheme not in {'http', 'https'}):
             return raw
         resolved = urlsplit(urljoin(HOST + self.route, raw))
@@ -214,30 +228,32 @@ class Page(HTMLParser):
 
 
 def decorate(source, locale, route):
-    alternates = [f'<link rel="alternate" hreflang="{code}" href="{HOST}{locale_route(code, route)}">' for code in LOCALES]
+    alternates = [f'<link rel="alternate" hreflang="{TAGS[code]}" href="{HOST}{locale_route(code, route)}">' for code in LOCALES]
     alternates.append(f'<link rel="alternate" hreflang="x-default" href="{HOST}{route}">')
-    links = " · ".join(f'<a href="{locale_route(code,route)}" lang="{code}" hreflang="{code}">{name}</a>' for code,name in LOCALES.items())
-    nav = f'<nav aria-label="{LANGUAGE_LABELS[locale]}" style="padding:1rem;text-align:center">{links}</nav>'
-    return source.replace("</head>", "\n".join(alternates)+"\n</head>", 1).replace("</body>", nav+"\n</body>", 1)
+    links = ''.join(f'<a href="{locale_route(code, route)}" lang="{TAGS[code]}" hreflang="{TAGS[code]}" data-language="{code}">{FLAGS[code]} {name}</a>' for code, name in LOCALES.items())
+    picker = f'<details class="market-picker" data-market-menu="{locale}"><summary aria-label="{LANGUAGE_LABELS[locale]}">{FLAGS[locale]} {locale.upper()}</summary><nav aria-label="{LANGUAGE_LABELS[locale]}">{links}</nav></details>'
+    source = re.sub(r'<html[^>]*>', f'<html lang="{TAGS[locale]}" dir="ltr">', source, count=1)
+    source = re.sub(r'<title>.*?</title>', f'<title>{TITLES[locale]}</title>', source, count=1)
+    source = re.sub(r'(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*', lambda match: match[1] + TITLES[locale], source)
+    style = '<style>@media(max-width:700px){.closing-inner{grid-template-columns:minmax(0,1fr)}.closing-inner>*,.closing-copy,.closing-actions{min-width:0;max-width:100%}.closing h2{overflow-wrap:anywhere;hyphens:auto}.closing-copy,.closing-actions .button{overflow-wrap:anywhere;white-space:normal}}.market-picker{position:relative;flex:none;font:600 .85rem system-ui;color:inherit}.market-picker summary{cursor:pointer;white-space:nowrap;padding:.4rem;border:1px solid currentColor;border-radius:.45rem}.market-picker nav{position:absolute;inset-inline-end:0;top:100%;z-index:30;background:white;color:#17212d;min-width:10rem;padding:.4rem;border:1px solid #cbd5e1;border-radius:.5rem}.market-picker a{display:block;padding:.45rem .65rem}</style>'
+    head = '\n'.join(alternates) + style + '<script defer src="/static/landing/language.js"></script>'
+    return source.replace("</head>", head + "\n</head>", 1).replace('<div class="header-actions">', '<div class="header-actions">' + picker, 1)
+
 
 def write_sitemap(public):
-    home_pages = {code: HOST + locale_route(code, "/") for code in LOCALES}
-    alternates = {**home_pages, "x-default": home_pages["en"]}
-    alternate_links = "\n".join(
-        f'    <xhtml:link rel="alternate" hreflang="{code}" href="{url}" />'
-        for code, url in alternates.items()
-    )
-    entries = "\n".join(
-        f"  <url>\n    <loc>{url}</loc>\n{alternate_links}\n  </url>"
-        for url in home_pages.values()
-    )
-    (public / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-        + entries + "\n</urlset>\n",
-        encoding="utf-8",
-    )
+    urls = {code: HOST + locale_route(code, "/") for code in LOCALES}
+    alternates = {TAGS[code]: url for code, url in urls.items()}
+    alternates['x-default'] = urls['en']
+    links = ''.join(f'<xhtml:link rel="alternate" hreflang="{tag}" href="{url}"/>' for tag, url in alternates.items())
+    header = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    schema = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+    for locale, url in urls.items():
+        markup = f'<urlset xmlns="{schema}" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>{url}</loc>{links}</url></urlset>'
+        (public / f'sitemap-{locale}.xml').write_text(header + markup + '\n')
+    entries = ''.join(f'<sitemap><loc>{HOST}/sitemap-{code}.xml</loc></sitemap>' for code in LOCALES)
+    (public / 'sitemap.xml').write_text(header + f'<sitemapindex xmlns="{schema}">{entries}</sitemapindex>\n')
+    (public / 'robots.txt').write_text('User-agent: *\nDisallow: /api/\nSitemap: ' + HOST + '/sitemap.xml\n')
+
 
 def main():
     parser=argparse.ArgumentParser()
@@ -248,10 +264,10 @@ def main():
     if args.extract:
         args.extract.write_text(json.dumps(list(Page(source,"/").messages),ensure_ascii=False))
         return
-    for locale in SOCIAL_LOCALES:
-        catalog=json.loads((ROOT/"webapp/i18n/marketing"/f"{locale}.json").read_text())
+    for locale in LOCALES:
+        catalog={} if locale == "en" else json.loads((ROOT/"webapp/i18n/marketing"/f"{locale}.json").read_text())
         page=re.sub(r'(?<=[\x22\x27( ])\./', "/static/landing/", source)
-        rendered=Page(page,"/",locale,catalog,{"/"}).html()
+        rendered=Page(page,"/",locale,catalog,{"/"}).html() if locale != "en" else re.sub(r"^[ \t]+$", "", page, flags=re.M)
         (public/f"{locale}.html").write_text(decorate(rendered,locale,"/"))
     write_sitemap(public)
 

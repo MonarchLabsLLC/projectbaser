@@ -17,6 +17,7 @@ import {
 import Menu from '../../widgets/menu'
 import MenuWrapper from '../../widgets/menuWrapper'
 import {useAppDispatch, useAppSelector} from '../../store/hooks'
+import {getKeycloakToken} from '../../services/keycloak'
 import {storeLanguage} from '../../store/language'
 import {getCurrentTeam, Team} from '../../store/teams'
 import {UserSettings} from '../../userSettings'
@@ -122,7 +123,12 @@ const SidebarSettingsMenu = (props: Props) => {
                             }
                         }}
                     />
-                    <Menu.SubMenu
+                    {getKeycloakToken() && <Menu.Text
+                        id='scale-language'
+                        name={intl.formatMessage({id: 'Sidebar.scale-language', defaultMessage: 'Language for all Scale apps'})}
+                        onClick={() => { window.open('https://app.scaleplus.gg/profile', '_blank', 'noopener,noreferrer') }}
+                    />}
+                    {!getKeycloakToken() && <Menu.SubMenu
                         id='lang'
                         name={intl.formatMessage({id: 'Sidebar.set-language', defaultMessage: 'Set language'})}
                         position='top'
@@ -138,7 +144,7 @@ const SidebarSettingsMenu = (props: Props) => {
                                 />
                             ))
                         }
-                    </Menu.SubMenu>
+                    </Menu.SubMenu>}
                     <Menu.SubMenu
                         id='theme'
                         name={intl.formatMessage({id: 'Sidebar.set-theme', defaultMessage: 'Set theme'})}

@@ -66,6 +66,8 @@ export const ClassForManageCategoriesTourStep = 'manageCategoriesTourStep'
 const SidebarCategory = (props: Props) => {
     const [collapsed, setCollapsed] = useState(props.categoryBoards.collapsed)
     const intl = useIntl()
+    const categoryLabel = props.categoryBoards.type === 'system' && props.categoryBoards.name.toLowerCase() === 'boards' ?
+        intl.formatMessage({id: 'rhs-channel-boards-header.title', defaultMessage: 'Boards'}) : props.categoryBoards.name
     const history = useHistory()
 
     const [deleteBoard, setDeleteBoard] = useState<Board|null>()
@@ -290,12 +292,12 @@ const SidebarCategory = (props: Props) => {
                                         >
                                             <div
                                                 className='octo-sidebar-title category-title'
-                                                title={props.categoryBoards.name}
+                                                title={categoryLabel}
                                                 onClick={toggleCollapse}
                                                 {...provided.dragHandleProps}
                                             >
                                                 {collapsed || snapshot.isDragging || props.forceCollapse ? <ChevronRight/> : <ChevronDown/>}
-                                                {props.categoryBoards.name}
+                                                {categoryLabel}
                                                 <div className='sidebarCategoriesTour'>
                                                     {props.index === 0 && shouldViewSidebarTour && <SidebarCategoriesTourStep/>}
                                                 </div>
@@ -418,7 +420,7 @@ const SidebarCategory = (props: Props) => {
                         {
                             showUpdateCategoryModal && (
                                 <CreateCategory
-                                    initialValue={props.categoryBoards.name}
+                                    initialValue={categoryLabel}
                                     title={(
                                         <FormattedMessage
                                             id='SidebarCategories.CategoryMenu.Update'

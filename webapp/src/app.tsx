@@ -1,7 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 import React, {useEffect} from 'react'
-import {IntlProvider} from 'react-intl'
 import {DndProvider} from 'react-dnd'
 import {HTML5Backend} from 'react-dnd-html5-backend'
 import {TouchBackend} from 'react-dnd-touch-backend'
@@ -10,7 +9,6 @@ import {History} from 'history'
 import TelemetryClient from './telemetry/telemetryClient'
 
 import {getKeycloakToken} from './services/keycloak'
-import {getMessages} from './i18n'
 import {FlashMessages} from './components/flashMessages'
 import NewVersionBanner from './components/newVersionBanner'
 import {Utils} from './utils'
@@ -40,7 +38,7 @@ const App = (props: Props): JSX.Element => {
     useEffect(() => {
         const doc = document.documentElement
         const previous = {lang: doc.lang, dir: doc.dir}
-        doc.lang = language.replaceAll('_', '-')
+        doc.lang = language.replace(/_/g, '-')
         doc.dir = /^(ar|fa|he|ur)([-_]|$)/i.test(language) ? 'rtl' : 'ltr'
         return () => {
             doc.lang = previous.lang
@@ -66,7 +64,7 @@ const App = (props: Props): JSX.Element => {
             lastRead = Date.now()
             try {
                 const response = await fetch('/api/v2/auth/profile-language', {
-                    headers: {Authorization: 'Bearer ' + current}, signal: controller.signal,
+                    headers: {Authorization: 'Bearer ' + current, 'X-Requested-With': 'XMLHttpRequest'}, signal: controller.signal,
                     cache: 'no-store', redirect: 'error',
                 })
                 if (!response.ok) return
@@ -86,20 +84,15 @@ const App = (props: Props): JSX.Element => {
     }, [me?.id, dispatch])
 
     return (
-        <IntlProvider
-            locale={language.split(/[_]/)[0]}
-            messages={getMessages(language)}
-        >
-            <DndProvider backend={Utils.isMobile() ? TouchBackend : HTML5Backend}>
-                <FlashMessages milliseconds={2000}/>
-                <div id='frame'>
-                    <div id='main'>
-                        <NewVersionBanner/>
-                        <FocalboardRouter history={props.history}/>
-                    </div>
+        <DndProvider backend={Utils.isMobile() ? TouchBackend : HTML5Backend}>
+            <FlashMessages milliseconds={2000}/>
+            <div id='frame'>
+                <div id='main'>
+                    <NewVersionBanner/>
+                    <FocalboardRouter history={props.history}/>
                 </div>
-            </DndProvider>
-        </IntlProvider>
+            </div>
+        </DndProvider>
     )
 }
 

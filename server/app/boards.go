@@ -178,8 +178,18 @@ func (a *App) setBoardCategoryFromSource(sourceBoardID, destinationBoardID, user
 	return a.AddUpdateUserCategoryBoard(teamID, userID, destinationCategoryID, []string{destinationBoardID})
 }
 
-func (a *App) DuplicateBoard(boardID, userID, toTeam string, asTemplate bool) (*model.BoardsAndBlocks, []*model.BoardMember, error) {
-	bab, members, err := a.store.DuplicateBoard(boardID, userID, toTeam, asTemplate)
+func (a *App) DuplicateBoard(boardID, userID, toTeam string, asTemplate bool, locale ...string) (*model.BoardsAndBlocks, []*model.BoardMember, error) {
+	duplicate := a.store.DuplicateBoard
+	if len(locale) > 0 && locale[0] != "" {
+		if localized, ok := a.store.(interface {
+			DuplicateBoardLocalized(string, string, string, bool, string) (*model.BoardsAndBlocks, []*model.BoardMember, error)
+		}); ok {
+			duplicate = func(id, user, team string, as bool) (*model.BoardsAndBlocks, []*model.BoardMember, error) {
+				return localized.DuplicateBoardLocalized(id, user, team, as, locale[0])
+			}
+		}
+	}
+	bab, members, err := duplicate(boardID, userID, toTeam, asTemplate)
 	if err != nil {
 		return nil, nil, err
 	}

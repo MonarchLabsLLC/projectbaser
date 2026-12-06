@@ -1,5 +1,3 @@
 User-agent: *
 Disallow: /api/
-Disallow: /team/
-Disallow: /board/
 Sitemap: https://projectbaser.com/sitemap.xml

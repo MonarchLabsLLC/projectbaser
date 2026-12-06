@@ -459,7 +459,7 @@
   "tutorial_tip.ok": "Weiter",
   "tutorial_tip.out": "Diese Tipps nicht mehr anzeigen.",
   "tutorial_tip.seen": "Schon mal gesehen?",
-  "ContentBlock.errorText": "You've exceeded the size limit for this content. Please shorten it to avoid losing data.",
+  "ContentBlock.errorText": "Dieser Inhalt überschreitet die zulässige Größe. Bitte kürzen Sie ihn, um Datenverlust zu vermeiden.",
   "ui.introduce.your.text.or.your.slash.command.597bc4a": "Stellen Sie Ihren Text oder Ihren Slash-Befehl vor",
   "ui.close.7d9eb7a": "Schließen",
   "ui.confirmation.dialog.box.ad96495": "Bestätigungsdialog",
@@ -477,7 +477,7 @@
   "ui.what.is.projectbaser.1add15c": "Was ist ProjectBaser?",
   "ui.projectbaser.is.a.powerful.open.source.project.m.3af6342": "ProjectBaser ist ein leistungsstarkes open-source Projektmanagement-Tool, das Teams dabei helfen soll, ihre Arbeit zu organisieren, effektiv zusammenzuarbeiten und ihre Ziele zu erreichen. Auf der Grundlage von FocalBoard bietet ProjectBaser einen flexiblen Arbeitsbereich, in dem Sie Boards erstellen, Aufgaben verwalten und Fortschritte in real-time verfolgen können.",
   "ui.key.features.1d4105a": "Hauptmerkmale",
-  "ui.flexible.boards.44eb790": "Flexible Boards:",
+  "ui.flexible.boards.44eb790": "Flexible Projektboards:",
   "ui.create.customizable.boards.with.multiple.views.i.a708ee7": "Anpassbare Boards mit mehreren Ansichten erstellen, einschließlich Kanban, Tabelle, Galerie und Kalenderlayouts",
   "ui.multi.tenant.architecture.cdf748e": "Multi-Tenant-Architektur:",
   "ui.each.organization.operates.independently.with.co.755ef29": "Jede Organisation arbeitet unabhängig mit vollständiger Datenisolierung und Sicherheit",
@@ -509,5 +509,6 @@
   "ui.register.bb7234e": "Registrieren",
   "ui.boards.welcome.image.1d43cd1": "Bretter Willkommen Bild",
   "ui.search.icons.d47dbbe": "Symbole durchsuchen...",
-  "ui.clear.83b12c2": "Leeren"
+  "ui.clear.83b12c2": "Leeren",
+  "Sidebar.scale-language": "Sprache für alle Scale-Apps"
 }

@@ -568,7 +568,7 @@ func (a *API) handleDuplicateBoard(w http.ResponseWriter, r *http.Request) {
                 mlog.String("boardID", boardID),
         )
 
-        boardsAndBlocks, _, err := a.app.DuplicateBoard(boardID, userID, toTeam, asTemplate == True)
+        boardsAndBlocks, _, err := a.app.DuplicateBoard(boardID, userID, toTeam, asTemplate == True, r.URL.Query().Get("template_language"))
         if err != nil {
                 a.errorResponse(w, r, err)
                 return
