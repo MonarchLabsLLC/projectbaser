@@ -1,6 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import { useIntl } from "react-intl";
 import React, {createContext, useContext, useEffect, useState, useCallback} from 'react'
 
 import {
@@ -44,6 +45,7 @@ interface KeycloakAuthProviderProps {
 }
 
 export const KeycloakAuthProvider: React.FC<KeycloakAuthProviderProps> = ({children}) => {
+  const regionalIntl = useIntl();
     const [isAuthenticated, setIsAuthenticated] = useState(false)
     const [isInitialized, setIsInitialized] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
@@ -220,7 +222,7 @@ export const KeycloakAuthProvider: React.FC<KeycloakAuthProviderProps> = ({child
                             }
                         `}
                     </style>
-                    <p>Authenticating...</p>
+                    <p>{regionalIntl.formatMessage({ id: "ui.authenticating.1f6087c", defaultMessage: "Authenticating..." })}</p>
                 </div>
             </div>
         )

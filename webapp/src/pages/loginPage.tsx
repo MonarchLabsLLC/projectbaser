@@ -1,5 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
+import { useIntl } from "react-intl";
 import React, {useEffect} from 'react'
 import {Redirect} from 'react-router-dom'
 
@@ -11,6 +12,7 @@ import {keycloakLogin, isKeycloakAuthenticated} from '../services/keycloak'
 import './loginPage.scss'
 
 const LoginPage = () => {
+  const regionalIntl = useIntl();
     const loggedIn = useAppSelector<boolean|null>(getLoggedIn)
 
     useEffect(() => {
@@ -58,9 +60,7 @@ const LoginPage = () => {
                         color: 'rgba(255, 255, 255, 0.8)',
                         textAlign: 'center',
                         margin: 0,
-                    }}>
-                        Redirecting to login...
-                    </p>
+                    }}>{regionalIntl.formatMessage({ id: "ui.redirecting.to.login.a2cc701", defaultMessage: "Redirecting to login..." })}</p>
                 </div>
             </div>
         </div>

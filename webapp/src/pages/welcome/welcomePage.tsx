@@ -1,5 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
+import { useIntl } from "react-intl";
 import React from 'react'
 import {FormattedMessage} from 'react-intl'
 
@@ -24,6 +25,7 @@ import TelemetryClient, {TelemetryActions, TelemetryCategory} from '../../teleme
 import {UserSettingKey} from '../../userSettings'
 
 const WelcomePage = () => {
+  const regionalIntl = useIntl();
     const history = useHistory()
     const queryString = new URLSearchParams(useLocation().search)
     const me = useAppSelector<IUser|null>(getMe)
@@ -132,14 +134,14 @@ const WelcomePage = () => {
                     <img
                         src={Utils.buildURL(BoardWelcomePNG, true)}
                         className='WelcomePage__image WelcomePage__image--large'
-                        alt='Boards Welcome Image'
+                        alt={regionalIntl.formatMessage({ id: "ui.boards.welcome.image.1d43cd1", defaultMessage: "Boards Welcome Image" })}
                     />
 
                     {/* This image will be rendered on small screens below 2000px */}
                     <img
                         src={Utils.buildURL(BoardWelcomeSmallPNG, true)}
                         className='WelcomePage__image WelcomePage__image--small'
-                        alt='Boards Welcome Image'
+                        alt={regionalIntl.formatMessage({ id: "ui.boards.welcome.image.1d43cd1", defaultMessage: "Boards Welcome Image" })}
                     />
 
                     <div className='WelcomePage__buttons'>

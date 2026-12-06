@@ -1,6 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import { useIntl } from "react-intl";
 import React, {useCallback} from 'react'
 import {FormattedMessage} from 'react-intl'
 import {generatePath, useRouteMatch, useHistory} from 'react-router-dom'
@@ -12,6 +13,7 @@ import {Utils} from '../../utils'
 import './shareBoardLoginButton.scss'
 
 const ShareBoardLoginButton = () => {
+  const regionalIntl = useIntl();
     const match = useRouteMatch<{teamId: string, boardId: string, viewId?: string, cardId?: string}>()
     const history = useHistory()
 
@@ -33,7 +35,7 @@ const ShareBoardLoginButton = () => {
     return (
         <div className='ShareBoardLoginButton'>
             <Button
-                title='Login'
+                title={regionalIntl.formatMessage({ id: "ui.login.9d6322c", defaultMessage: "Login" })}
                 size='medium'
                 emphasis='primary'
                 onClick={() => onLoginClick()}

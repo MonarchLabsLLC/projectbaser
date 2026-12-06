@@ -21,6 +21,7 @@ import './versionMessage.scss'
 const helpURL = 'https://mattermost.com/pl/whats-new-boards/'
 
 const VersionMessage = React.memo(() => {
+  const regionalIntl = useIntl();
     const intl = useIntl()
     const dispatch = useAppDispatch()
     const me = useAppSelector<IUser|null>(getMe)
@@ -62,7 +63,7 @@ const VersionMessage = React.memo(() => {
                 />
 
                 <Button
-                    title='Learn more'
+                    title={regionalIntl.formatMessage({ id: "ui.learn.more.1445799", defaultMessage: "Learn more" })}
                     size='xsmall'
                     emphasis='primary'
                     onClick={() => {

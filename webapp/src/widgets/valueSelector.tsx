@@ -46,6 +46,7 @@ type LabelProps = {
 }
 
 const ValueSelectorLabel = (props: LabelProps): JSX.Element => {
+  const regionalIntl = useIntl();
     const {option, onDeleteValue, meta, isMulti} = props
     const intl = useIntl()
     if (meta.context === 'value') {
@@ -63,7 +64,7 @@ const ValueSelectorLabel = (props: LabelProps): JSX.Element => {
                     <IconButton
                         onClick={() => onDeleteValue(option)}
                         icon={<CloseIcon/>}
-                        title='Clear'
+                        title={regionalIntl.formatMessage({ id: "ui.clear.83b12c2", defaultMessage: "Clear" })}
                         className='margin-left delete-value'
                     />
                 }

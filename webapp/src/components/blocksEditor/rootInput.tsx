@@ -1,5 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
+import { useIntl } from "react-intl";
 import React, {useState} from 'react'
 import Select from 'react-select'
 import {CSSObject} from '@emotion/serialize'
@@ -49,6 +50,7 @@ const styles = {
 }
 
 export default function RootInput(props: Props) {
+  const regionalIntl = useIntl();
     const [showMenu, setShowMenu] = useState(false)
 
     return (
@@ -56,7 +58,7 @@ export default function RootInput(props: Props) {
             styles={styles}
             components={{DropdownIndicator: () => null, IndicatorSeparator: () => null}}
             className='RootInput'
-            placeholder={'Introduce your text or your slash command'}
+            placeholder={regionalIntl.formatMessage({ id: "ui.introduce.your.text.or.your.slash.command.597bc4a", defaultMessage: "Introduce your text or your slash command" })}
             autoFocus={true}
             menuIsOpen={showMenu}
             menuPortalTarget={document.getElementById('focalboard-root-portal')}

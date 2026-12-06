@@ -1,6 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import { useIntl } from "react-intl";
 import React, {useState} from 'react'
 import {FormattedMessage} from 'react-intl'
 
@@ -20,6 +21,7 @@ type Props = {
     enableSharedBoards: boolean
 }
 const ShareBoardButton = (props: Props) => {
+  const regionalIntl = useIntl();
     const [showShareDialog, setShowShareDialog] = useState(false)
     const board = useAppSelector(getCurrentBoard)
 
@@ -33,7 +35,7 @@ const ShareBoardButton = (props: Props) => {
     return (
         <div className='ShareBoardButton'>
             <Button
-                title='Share board'
+                title={regionalIntl.formatMessage({ id: "ui.share.board.3fbddba", defaultMessage: "Share board" })}
                 size='medium'
                 emphasis='primary'
                 icon={iconForBoardType()}
