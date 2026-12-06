@@ -42,6 +42,21 @@ describe('Login actions', () => {
         })
     })
 
+    it('Keeps the public About heading and return link reachable on desktop and mobile', () => {
+        for (const [width, height] of [[1440, 900], [390, 844]]) {
+            cy.viewport(width, height)
+            cy.visit('/about')
+            cy.get('.AboutPage h1').should(($heading) => {
+                expect($heading[0].getBoundingClientRect().top).to.be.at.least(0)
+            })
+            cy.get('.AboutPage .back-button').scrollIntoView().should(($link) => {
+                const bounds = $link[0].getBoundingClientRect()
+                expect(bounds.top).to.be.at.least(0)
+                expect(bounds.bottom).to.be.at.most(height)
+            })
+        }
+    })
+
     it('Clears an expired authenticated session and requests shared logout', () => {
         const origin = new URL(Cypress.config('baseUrl') || '').origin
         cy.intercept('GET', 'https://app.scaleplus.gg/logout?*', (request) => {

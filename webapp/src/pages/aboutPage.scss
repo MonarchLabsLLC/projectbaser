@@ -1,12 +1,14 @@
 .AboutPage {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
+    overflow-y: auto;
     min-height: 100vh;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     padding: 2rem;
 
     .about-container {
+        margin-block: auto;
         background: #fff;
         border-radius: 12px;
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
