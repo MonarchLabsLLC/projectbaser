@@ -15,6 +15,7 @@ export interface Team {
     id: string
     title: string
     signupToken: string
+    canManageSignup?: boolean
     modifiedBy: string
     updateAt: number
 }
@@ -75,7 +76,9 @@ const teamSlice = createSlice({
             state.allTeams.sort((a: Team, b: Team) => (a.title < b.title ? -1 : 1))
         })
         builder.addCase(refreshCurrentTeam.fulfilled, (state, action) => {
-            state.current = action.payload
+            if (action.payload?.id === state.currentId) {
+                state.current = action.payload
+            }
         })
     },
 })

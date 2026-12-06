@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"crypto/subtle"
 	"encoding/json"
 	"io"
 	"net"
@@ -200,15 +201,20 @@ func (a *API) handleRegister(w http.ResponseWriter, r *http.Request) {
 	registerData.Email = strings.TrimSpace(registerData.Email)
 	registerData.Username = strings.TrimSpace(registerData.Username)
 
-	// Validate token
-	if len(registerData.Token) > 0 {
-		team, err2 := a.app.GetRootTeam()
-		if err2 != nil {
-			a.errorResponse(w, r, err2)
+	// A scoped invitation permits account creation. Register creates the new
+	// user's own workspace and does not add membership in the issuing workspace.
+	if registerData.Token != "" || registerData.InviteTeamID != "" {
+		var team *model.Team
+		if registerData.InviteTeamID == "" {
+			team, err = a.app.GetRootTeam()
+		} else if registerData.InviteTeamID != model.GlobalTeamID && model.IsWorkspaceSignupToken(registerData.Token) {
+			team, err = a.app.GetTeam(registerData.InviteTeamID)
+		}
+		if err != nil {
+			a.errorResponse(w, r, err)
 			return
 		}
-
-		if registerData.Token != team.SignupToken {
+		if team == nil || team.SignupToken == "" || subtle.ConstantTimeCompare([]byte(registerData.Token), []byte(team.SignupToken)) != 1 {
 			a.errorResponse(w, r, model.NewErrUnauthorized("invalid token"))
 			return
 		}

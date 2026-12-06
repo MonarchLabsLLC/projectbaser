@@ -25,7 +25,7 @@ const RegisterPage = () => {
         const queryString = new URLSearchParams(window.location.search)
         const signupToken = queryString.get('t') || ''
 
-        const response = await client.register(email, username, password, signupToken)
+        const response = await client.register(email, username, password, signupToken, queryString.get('team') || undefined)
         if (response.code === 200) {
             const logged = await client.login(username, password)
             if (logged) {

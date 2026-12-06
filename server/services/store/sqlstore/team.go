@@ -247,7 +247,7 @@ func (s *SQLStore) createTeam(db sq.BaseRunner, team *model.Team) (*model.Team, 
         team.UpdateAt = now
 
         if team.SignupToken == "" {
-                team.SignupToken = utils.NewID(utils.IDTypeToken)
+                team.SignupToken = model.NewWorkspaceSignupToken()
         }
 
         settingsJSON, err := json.Marshal(team.Settings)

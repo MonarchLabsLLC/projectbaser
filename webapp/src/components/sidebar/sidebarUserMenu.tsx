@@ -3,16 +3,13 @@
 
 import React, {useState} from 'react'
 import {useIntl} from 'react-intl'
-import {useHistory} from 'react-router-dom'
 
-import {Constants} from '../../constants'
-import octoClient from '../../octoClient'
 import {IUser} from '../../user'
 import FocalboardLogoIcon from '../../widgets/icons/focalboard_logo'
 import Menu from '../../widgets/menu'
 import MenuWrapper from '../../widgets/menuWrapper'
-import {getMe, setMe} from '../../store/users'
-import {useAppSelector, useAppDispatch} from '../../store/hooks'
+import {getMe} from '../../store/users'
+import {useAppSelector} from '../../store/hooks'
 
 import ModalWrapper from '../modalWrapper'
 
@@ -27,22 +24,9 @@ import './sidebarUserMenu.scss'
 declare let window: IAppWindow
 
 const SidebarUserMenu = () => {
-    const dispatch = useAppDispatch()
-    const history = useHistory()
     const [showRegistrationLinkDialog, setShowRegistrationLinkDialog] = useState(false)
     const user = useAppSelector<IUser|null>(getMe)
     const intl = useIntl()
-
-    const handleLogout = () => {
-        // Clear Redux state
-        dispatch(setMe(null))
-
-        // Clear local storage session
-        localStorage.removeItem('focalboardSessionId')
-
-        // Redirect to ScalePlus logout
-        keycloakLogout()
-    }
 
     return (
         <div className='SidebarUserMenu'>
@@ -60,7 +44,7 @@ const SidebarUserMenu = () => {
                             <Menu.Text
                                 id='logout'
                                 name={intl.formatMessage({id: 'Sidebar.logout', defaultMessage: 'Log out'})}
-                                onClick={handleLogout}
+                                onClick={keycloakLogout}
                             />
                             <Menu.Text
                                 id='invite'

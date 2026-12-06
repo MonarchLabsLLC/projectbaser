@@ -20,6 +20,19 @@ func (a *API) registerTeamsRoutes(r *mux.Router) {
 	r.HandleFunc("/teams/{teamID}/archive/export", a.sessionRequired(a.handleArchiveExportTeam)).Methods("GET")
 }
 
+// Only managers in the selected native workspace can see or rotate its invitation.
+func (a *API) workspaceSignupTeam(r *http.Request, team *model.Team) *model.Team {
+	if a.MattermostAuth {
+		return team
+	}
+	result := *team
+	result.CanManageSignup = team.ID != model.GlobalTeamID && getTeamID(r) == team.ID && a.permissions.HasPermissionToTeam(getUserID(r), team.ID, model.PermissionManageTeam)
+	if !result.CanManageSignup || !model.IsWorkspaceSignupToken(result.SignupToken) {
+		result.SignupToken = ""
+	}
+	return &result
+}
+
 func (a *API) handleGetTeams(w http.ResponseWriter, r *http.Request) {
 	// swagger:operation GET /teams getTeams
 	//
@@ -47,6 +60,10 @@ func (a *API) handleGetTeams(w http.ResponseWriter, r *http.Request) {
 	teams, err := a.app.GetTeamsForUser(userID)
 	if err != nil {
 		a.errorResponse(w, r, err)
+		return
+	}
+	for i, team := range teams {
+		teams[i] = a.workspaceSignupTeam(r, team)
 	}
 
 	auditRec := a.makeAuditRecord(r, "getTeams", audit.Fail)
@@ -123,7 +140,7 @@ func (a *API) handleGetTeam(w http.ResponseWriter, r *http.Request) {
 	defer a.audit.LogRecord(audit.LevelRead, auditRec)
 	auditRec.AddMeta("resultTeamID", team.ID)
 
-	data, err := json.Marshal(team)
+	data, err := json.Marshal(a.workspaceSignupTeam(r, team))
 	if err != nil {
 		a.errorResponse(w, r, err)
 		return
@@ -136,7 +153,7 @@ func (a *API) handleGetTeam(w http.ResponseWriter, r *http.Request) {
 func (a *API) handlePostTeamRegenerateSignupToken(w http.ResponseWriter, r *http.Request) {
 	// swagger:operation POST /teams/{teamID}/regenerate_signup_token regenerateSignupToken
 	//
-	// Regenerates the signup token for the root team
+	// Regenerates the invitation token for the selected workspace
 	//
 	// ---
 	// produces:
@@ -161,16 +178,25 @@ func (a *API) handlePostTeamRegenerateSignupToken(w http.ResponseWriter, r *http
 		return
 	}
 
-	team, err := a.app.GetRootTeam()
+	teamID, err := validateTeamAccess(r, mux.Vars(r)["teamID"])
+	if err != nil || !a.permissions.HasPermissionToTeam(getUserID(r), teamID, model.PermissionManageTeam) {
+		a.errorResponse(w, r, model.NewErrPermission("cannot manage invitations for this workspace"))
+		return
+	}
+	team, err := a.app.GetTeam(teamID)
 	if err != nil {
 		a.errorResponse(w, r, err)
+		return
+	}
+	if team == nil {
+		a.errorResponse(w, r, model.NewErrPermission("cannot manage invitations for this workspace"))
 		return
 	}
 
 	auditRec := a.makeAuditRecord(r, "regenerateSignupToken", audit.Fail)
 	defer a.audit.LogRecord(audit.LevelModify, auditRec)
 
-	team.SignupToken = utils.NewID(utils.IDTypeToken)
+	team.SignupToken = model.NewWorkspaceSignupToken()
 
 	if err = a.app.UpsertTeamSignupToken(*team); err != nil {
 		a.errorResponse(w, r, err)

@@ -88,6 +88,8 @@ type RegisterRequest struct {
 	// Registration authorization token
 	// required: true
 	Token string `json:"token"`
+	// The workspace that issued this invitation. Omitted by legacy root invitations.
+	InviteTeamID string `json:"inviteTeamId,omitempty"`
 }
 
 func (rd *RegisterRequest) IsValid() error {

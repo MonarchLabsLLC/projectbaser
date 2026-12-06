@@ -33,6 +33,8 @@ Cypress.Commands.add('apiLoginUser', (data: Cypress.LoginData) => {
     }).then((response) => {
         expect(response.body).to.have.property('token')
         localStorage.setItem('focalboardSessionId', response.body.token)
+        expect(response.body.teamId).to.be.a('string').and.not.equal('0')
+        localStorage.setItem('focalboardTeamId', response.body.teamId)
     })
 })
 

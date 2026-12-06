@@ -104,11 +104,11 @@ func setupLocalClients(th *TestHelper) Clients {
 		Guest:        nil,
 	}
 
-	// get token
-	team, resp := th.Client.GetTeam(model.GlobalTeamID)
-	th.CheckOK(resp)
-	require.NotNil(th.T, team)
-	require.NotNil(th.T, team.SignupToken)
+	// Existing unscoped root invitations remain valid for registration. The
+	// fixture owns this token; workspace sessions cannot retrieve it over HTTP.
+	team, err := th.Server.App().GetRootTeam()
+	require.NoError(th.T, err)
+	require.NotEmpty(th.T, team.SignupToken)
 
 	th.RegisterAndLogin(clients.NoTeamMember, userNoTeamMember, userNoTeamMember+"@sample.com", password, team.SignupToken)
 	userNoTeamMemberID = clients.NoTeamMember.GetUserID()
@@ -2405,9 +2405,10 @@ func TestPermissionsRegenerateSignupToken(t *testing.T) {
 		ttCases := []TestCase{
 			{"/teams/test-team/regenerate_signup_token", methodPost, "", userAnon, http.StatusUnauthorized, 0},
 			{"/teams/test-team/regenerate_signup_token", methodPost, "", userAdmin, http.StatusOK, 0},
+			{"/teams/test-team/regenerate_signup_token", methodPost, "", userTeamMember, http.StatusForbidden, 0},
 
 			{"/teams/empty-team/regenerate_signup_token", methodPost, "", userAnon, http.StatusUnauthorized, 0},
-			{"/teams/empty-team/regenerate_signup_token", methodPost, "", userAdmin, http.StatusOK, 0},
+			{"/teams/empty-team/regenerate_signup_token", methodPost, "", userAdmin, http.StatusForbidden, 0},
 		}
 		runTestCases(t, ttCases, testData, clients)
 	})
@@ -2938,10 +2939,9 @@ func TestPermissionsRegister(t *testing.T) {
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
 
-		team, resp := th.Client.GetTeam(model.GlobalTeamID)
-		th.CheckOK(resp)
-		require.NotNil(th.T, team)
-		require.NotNil(th.T, team.SignupToken)
+		team, err := th.Server.App().GetRootTeam()
+		require.NoError(t, err)
+		require.NotEmpty(t, team.SignupToken)
 
 		postData := toJSON(t, model.RegisterRequest{
 			Username: "newuser",

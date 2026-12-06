@@ -224,9 +224,9 @@ class OctoClient {
         return (await this.getJson(response, null)) as ScaleWorkspaceExchangeResult | null
     }
 
-    async register(email: string, username: string, password: string, token?: string): Promise<{code: number, json: {error?: string}}> {
+    async register(email: string, username: string, password: string, token?: string, inviteTeamId?: string): Promise<{code: number, json: {error?: string}}> {
         const path = '/api/v2/register'
-        const body = JSON.stringify({email, username, password, token})
+        const body = JSON.stringify({email, username, password, token, inviteTeamId})
         const response = await this.fetchWithAuthCheck(this.getBaseURL() + path, {
             method: 'POST',
             headers: this.headers(),
@@ -686,12 +686,13 @@ class OctoClient {
         return true
     }
 
-    async regenerateTeamSignupToken(): Promise<void> {
+    async regenerateTeamSignupToken(): Promise<boolean> {
         const path = this.teamPath() + '/regenerate_signup_token'
-        await this.fetchWithAuthCheck(this.getBaseURL() + path, {
+        const response = await this.fetchWithAuthCheck(this.getBaseURL() + path, {
             method: 'POST',
             headers: this.headers(),
         })
+        return response.ok
     }
 
     // Files

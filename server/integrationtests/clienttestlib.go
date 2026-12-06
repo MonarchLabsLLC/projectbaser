@@ -382,11 +382,11 @@ func (th *TestHelper) InitBasic() *TestHelper {
 	// user1
 	th.RegisterAndLogin(th.Client, user1Username, "user1@sample.com", password, "")
 
-	// get token
-	team, resp := th.Client.GetTeam(model.GlobalTeamID)
-	th.CheckOK(resp)
-	require.NotNil(th.T, team)
-	require.NotNil(th.T, team.SignupToken)
+	// Existing unscoped root invitations remain valid for registration. The
+	// fixture owns this token; workspace sessions cannot retrieve it over HTTP.
+	team, err := th.Server.App().GetRootTeam()
+	require.NoError(th.T, err)
+	require.NotEmpty(th.T, team.SignupToken)
 
 	// user2
 	th.RegisterAndLogin(th.Client2, user2Username, "user2@sample.com", password, team.SignupToken)
