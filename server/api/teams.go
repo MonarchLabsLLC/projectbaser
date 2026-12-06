@@ -178,7 +178,7 @@ func (a *API) handlePostTeamRegenerateSignupToken(w http.ResponseWriter, r *http
 		return
 	}
 
-	teamID, err := validateTeamAccess(r, mux.Vars(r)["teamID"])
+	teamID, err := a.validateTeamAccess(r, mux.Vars(r)["teamID"])
 	if err != nil || !a.permissions.HasPermissionToTeam(getUserID(r), teamID, model.PermissionManageTeam) {
 		a.errorResponse(w, r, model.NewErrPermission("cannot manage invitations for this workspace"))
 		return

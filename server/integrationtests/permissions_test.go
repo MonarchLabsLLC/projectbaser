@@ -374,6 +374,27 @@ func TestPermissionsGetTeamBoards(t *testing.T) {
 	})
 }
 
+// The host permission fixture grants view-team for an arbitrary team. The
+// membership store deliberately grants this user only test-team and other-team.
+func TestPluginRequestedTeamRequiresMembership(t *testing.T) {
+	th := SetupTestHelperPluginMode(t)
+	defer th.TearDown()
+	clients := setupClients(th)
+	data := setupData(t, th)
+	foreign := "unjoined-team"
+	board := toJSON(t, model.Board{Title: "Foreign", TeamID: foreign, Type: model.BoardTypePrivate})
+	foreignTemplate, err := th.Server.App().CreateBoard(&model.Board{Title: "Foreign template", TeamID: foreign, IsTemplate: true, Type: model.BoardTypeOpen}, userAdminID, true)
+	require.NoError(t, err)
+	runTestCases(t, []TestCase{
+		{"/teams/" + foreign + "/boards", methodGet, "", userAdmin, http.StatusForbidden, 0},
+		{"/teams/" + foreign + "/templates", methodGet, "", userAdmin, http.StatusForbidden, 0},
+		{"/boards", methodPost, board, userAdmin, http.StatusForbidden, 0},
+		{"/boards/{PRIVATE_BOARD_ID}/duplicate?toTeam=" + foreign, methodPost, "", userAdmin, http.StatusForbidden, 0},
+		{"/boards/" + foreignTemplate.ID + "/duplicate?toTeam=test-team", methodPost, "", userAdmin, http.StatusForbidden, 0},
+		{"/boards/{PUBLIC_TEMPLATE_ID}/duplicate?toTeam=0", methodPost, "", userAdmin, http.StatusForbidden, 0},
+	}, data, clients)
+}
+
 func TestPermissionsSearchTeamBoards(t *testing.T) {
 	ttCases := []TestCase{
 		// Search boards

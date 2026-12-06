@@ -48,7 +48,7 @@ func (a *API) handleGetTemplates(w http.ResponseWriter, r *http.Request) {
         userID := getUserID(r)
 
         // Multi-tenant security: Validate user can access templates (allows GlobalTeamID="0" for system templates)
-        teamID, err := validateTeamAccessForTemplates(r, requestedTeamID)
+        teamID, err := a.validateTeamAccessForTemplates(r, requestedTeamID)
         if err != nil {
                 a.errorResponse(w, r, err)
                 return

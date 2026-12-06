@@ -55,7 +55,7 @@ func (a *API) handleGetBoards(w http.ResponseWriter, r *http.Request) {
         userID := getUserID(r)
         
         // Multi-tenant security: Validate user can access the requested team
-        teamID, err := validateTeamAccess(r, requestedTeamID)
+        teamID, err := a.validateTeamAccess(r, requestedTeamID)
         if err != nil {
                 a.errorResponse(w, r, err)
                 return
@@ -142,15 +142,12 @@ func (a *API) handleCreateBoard(w http.ResponseWriter, r *http.Request) {
                 return
         }
 
-        // Multi-tenant security: Block writes to GlobalTeamID and validate team ownership
-        if newBoard.TeamID == model.GlobalTeamID {
-                a.errorResponse(w, r, model.NewErrPermission("cannot create boards in global team"))
+        if newBoard == nil {
+                a.errorResponse(w, r, model.NewErrBadRequest("board is required"))
                 return
         }
-        
-        userTeamID := getTeamID(r)
-        if newBoard.TeamID != userTeamID {
-                a.errorResponse(w, r, model.NewErrPermission("can only create boards in your own team"))
+        if _, err = a.validateTeamAccess(r, newBoard.TeamID); err != nil {
+                a.errorResponse(w, r, err)
                 return
         }
 
@@ -512,26 +509,22 @@ func (a *API) handleDuplicateBoard(w http.ResponseWriter, r *http.Request) {
                 toTeam = board.TeamID
         }
         
-        // Multi-tenant security: Block duplicating to GlobalTeamID and enforce team ownership
-        if toTeam == model.GlobalTeamID {
-                a.errorResponse(w, r, model.NewErrPermission("cannot duplicate boards to global team"))
+        if _, err = a.validateTeamAccess(r, toTeam); err != nil {
+                a.errorResponse(w, r, err)
                 return
         }
-        
-        userTeamID := getTeamID(r)
-        if toTeam != userTeamID {
-                a.errorResponse(w, r, model.NewErrPermission("can only duplicate boards to your own team"))
-                return
-        }
-
-        if toTeam == "" && !a.permissions.HasPermissionToTeam(userID, board.TeamID, model.PermissionViewTeam) {
+        if !a.MattermostAuth && !a.permissions.HasPermissionToTeam(userID, toTeam, model.PermissionViewTeam) {
                 a.errorResponse(w, r, model.NewErrPermission("access denied to team"))
                 return
         }
 
-        if toTeam != "" && !a.permissions.HasPermissionToTeam(userID, toTeam, model.PermissionViewTeam) {
-                a.errorResponse(w, r, model.NewErrPermission("access denied to team"))
-                return
+        // A host permission or board role alone does not establish membership
+        // in the source team. Only built-in open templates are shared globally.
+        if a.MattermostAuth && board.TeamID != toTeam && !(board.TeamID == model.GlobalTeamID && board.IsTemplate && board.Type == model.BoardTypeOpen) {
+                if _, err = a.validateTeamAccess(r, board.TeamID); err != nil {
+                        a.errorResponse(w, r, err)
+                        return
+                }
         }
 
         if board.IsTemplate && board.Type == model.BoardTypeOpen {
