@@ -1,9 +1,10 @@
 package assets
 
 import (
+	"testing"
+
 	"github.com/mattermost/focalboard/server/model"
 	"github.com/stretchr/testify/require"
-	"testing"
 )
 
 func TestStarterEligibility(t *testing.T) {

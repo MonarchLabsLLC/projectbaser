@@ -1,12 +1,13 @@
 package api
 
 import (
-	"github.com/stretchr/testify/require"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"github.com/stretchr/testify/require"
 )
 
 type profileTestTransport func(*http.Request) (*http.Response, error)

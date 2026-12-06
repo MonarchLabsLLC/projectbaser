@@ -1,81 +1,81 @@
 package app
 
 import (
-        "github.com/mattermost/focalboard/server/model"
-        "github.com/mattermost/focalboard/server/utils"
+	"github.com/mattermost/focalboard/server/model"
+	"github.com/mattermost/focalboard/server/utils"
 
-        "github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/mattermost/mattermost/server/public/shared/mlog"
 )
 
 func (a *App) GetRootTeam() (*model.Team, error) {
-        teamID := "0"
-        team, _ := a.store.GetTeam(teamID)
-        if team == nil {
-                team = &model.Team{
-                        ID:          teamID,
-                        SignupToken: utils.NewID(utils.IDTypeToken),
-                }
-                err := a.store.UpsertTeamSignupToken(*team)
-                if err != nil {
-                        a.logger.Error("Unable to initialize team", mlog.Err(err))
-                        return nil, err
-                }
+	teamID := "0"
+	team, _ := a.store.GetTeam(teamID)
+	if team == nil {
+		team = &model.Team{
+			ID:          teamID,
+			SignupToken: utils.NewID(utils.IDTypeToken),
+		}
+		err := a.store.UpsertTeamSignupToken(*team)
+		if err != nil {
+			a.logger.Error("Unable to initialize team", mlog.Err(err))
+			return nil, err
+		}
 
-                team, err = a.store.GetTeam(teamID)
-                if err != nil {
-                        a.logger.Error("Unable to get initialized team", mlog.Err(err))
-                        return nil, err
-                }
+		team, err = a.store.GetTeam(teamID)
+		if err != nil {
+			a.logger.Error("Unable to get initialized team", mlog.Err(err))
+			return nil, err
+		}
 
-                a.logger.Info("initialized team")
-        }
+		a.logger.Info("initialized team")
+	}
 
-        return team, nil
+	return team, nil
 }
 
 func (a *App) GetTeam(id string) (*model.Team, error) {
-        team, err := a.store.GetTeam(id)
-        if model.IsErrNotFound(err) {
-                return nil, nil
-        }
-        if err != nil {
-                return nil, err
-        }
-        return team, nil
+	team, err := a.store.GetTeam(id)
+	if model.IsErrNotFound(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return team, nil
 }
 
 func (a *App) GetTeamsForUser(userID string) ([]*model.Team, error) {
-        return a.store.GetTeamsForUser(userID)
+	return a.store.GetTeamsForUser(userID)
 }
 
 func (a *App) DoesUserHaveTeamAccess(userID string, teamID string) bool {
-        return a.auth.DoesUserHaveTeamAccess(userID, teamID)
+	return a.auth.DoesUserHaveTeamAccess(userID, teamID)
 }
 
 func (a *App) UpsertTeamSettings(team model.Team) error {
-        return a.store.UpsertTeamSettings(team)
+	return a.store.UpsertTeamSettings(team)
 }
 
 func (a *App) UpsertTeamSignupToken(team model.Team) error {
-        return a.store.UpsertTeamSignupToken(team)
+	return a.store.UpsertTeamSignupToken(team)
 }
 
 func (a *App) GetTeamCount() (int64, error) {
-        return a.store.GetTeamCount()
+	return a.store.GetTeamCount()
 }
 
 func (a *App) CreateTeam(team *model.Team) (*model.Team, error) {
-        return a.store.CreateTeam(team)
+	return a.store.CreateTeam(team)
 }
 
 func (a *App) AddUserToTeam(teamID, userID, role string) error {
-        return a.store.AddUserToTeam(teamID, userID, role)
+	return a.store.AddUserToTeam(teamID, userID, role)
 }
 
 func (a *App) GetUserTeamRole(teamID, userID string) (string, error) {
-        return a.store.GetUserTeamRole(teamID, userID)
+	return a.store.GetUserTeamRole(teamID, userID)
 }
 
 func (a *App) GetPrimaryTeamForUser(userID string) (*model.Team, error) {
-        return a.store.GetPrimaryTeamForUser(userID)
+	return a.store.GetPrimaryTeamForUser(userID)
 }

@@ -2,11 +2,12 @@ package api
 
 import (
 	"encoding/json"
- "github.com/mattermost/focalboard/server/assets"
 	"fmt"
 	"io"
 	"net/http"
 	"strconv"
+
+	"github.com/mattermost/focalboard/server/assets"
 
 	"github.com/gorilla/mux"
 	"github.com/mattermost/focalboard/server/model"
@@ -161,11 +162,14 @@ func (a *API) handleGetBlocks(w http.ResponseWriter, r *http.Request) {
 	)
 
 	if translate := assets.TemplateTranslator(board, r.URL.Query().Get("template_language")); translate != nil {
-        for _, block := range blocks {
-            switch block.Type {case "card","view","checkbox","text": block.Title = translate(block.Title)}
-        }
-    }
-    json, err := json.Marshal(blocks)
+		for _, block := range blocks {
+			switch block.Type {
+			case "card", "view", "checkbox", "text":
+				block.Title = translate(block.Title)
+			}
+		}
+	}
+	json, err := json.Marshal(blocks)
 	if err != nil {
 		a.errorResponse(w, r, err)
 		return
