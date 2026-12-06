@@ -73,6 +73,7 @@ Cypress.Commands.add('apiResetBoards', () => {
         expect(body).to.have.length(1)
         const teamID = body[0].id
         expect(teamID).to.be.a('string').and.not.equal('0')
+        localStorage.setItem('focalboardTeamId', teamID)
         return cy.request({
             method: 'GET',
             url: `/api/v2/teams/${encodeURIComponent(teamID)}/boards`,
