@@ -7,6 +7,7 @@ import path from 'node:path'
 const locales = ['fr', 'es', 'de', 'it']
 const load = file => JSON.parse(readFileSync(file, 'utf8'))
 const temp = mkdtempSync(path.join(tmpdir(), 'projectbaser-gt-'))
+const markdownStructure = value => value.split('\n').map(line => line.match(/^\s*(?:#{1,2} |[-*] |\d+\. |\*\[|\[)/)?.[0] || '')
 const params = value => [...value.matchAll(/\{(\w+)[,}]/g)].map(match => match[1]).sort()
 try {
     const publicFile = path.join(temp, 'public.json')
@@ -20,6 +21,9 @@ try {
         const templates = load('server/assets/template-locales/' + locale + '.json')
         assert.deepEqual(Object.keys(templates).sort(), templateSources, locale + ' starter catalog coverage')
         assert.ok(Object.values(templates).every(s => typeof s === 'string' && s.trim()))
+        for (const source of templateSources.filter(s => /^#{1,2} /.test(s))) {
+            assert.deepEqual(markdownStructure(templates[source]), markdownStructure(source), locale + ' starter Markdown: ' + source)
+        }
         const site = load('webapp/i18n/marketing/' + locale + '.json')
         assert.deepEqual(sortedKeys(catalog), sortedKeys(boards), locale + ' board catalog coverage')
         assert.deepEqual(sortedKeys(site), [...marketing].sort(), locale + ' public catalog coverage')

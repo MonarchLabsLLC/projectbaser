@@ -512,5 +512,6 @@
   "ui.boards.welcome.image.1d43cd1": "Boards Welcome Image",
   "ui.search.icons.d47dbbe": "Search icons...",
   "ui.clear.83b12c2": "Clear",
-  "Sidebar.scale-language": "Language for all Scale apps"
+  "Sidebar.scale-language": "Language for all Scale apps",
+  "View.Calendar": "Calendar"
 }

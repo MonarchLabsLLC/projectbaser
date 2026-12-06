@@ -311,7 +311,7 @@ const ViewMenu = (props: Props) => {
                             />
                             <Menu.Text
                                 id='calendar'
-                                name='Calendar'
+                                name={intl.formatMessage({id: 'View.Calendar', defaultMessage: 'Calendar'})}
                                 icon={<CalendarIcon/>}
                                 onClick={handleAddViewCalendar}
                             />

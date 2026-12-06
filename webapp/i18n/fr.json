@@ -280,7 +280,7 @@
   "ValueSelectorLabel.openMenu": "Ouvrir le menu",
   "VersionMessage.help": "Découvrez les nouveautés de cette version.",
   "View.AddView": "Ajouter une vue",
-  "View.Board": "Tableau",
+  "View.Board": "Tableau kanban",
   "View.DeleteView": "Supprimer la vue",
   "View.DuplicateView": "Dupliquer la vue",
   "View.Gallery": "Galerie",
@@ -382,8 +382,8 @@
   "register.signup-title": "Inscrivez-vous pour créer un compte",
   "rhs-board-non-admin-msg": "Vous n'êtes pas administrateur du forum",
   "rhs-boards.add": "Ajouter",
-  "rhs-boards.dm": "DM",
-  "rhs-boards.gm": "GM",
+  "rhs-boards.dm": "Message privé",
+  "rhs-boards.gm": "Message de groupe",
   "rhs-boards.header.dm": "ce message direct",
   "rhs-boards.header.gm": "ce message de groupe",
   "rhs-boards.last-update-at": "Dernière mise à jour à : {datetime}",
@@ -512,5 +512,6 @@
   "ui.boards.welcome.image.1d43cd1": "Tableau d'accueil Image",
   "ui.search.icons.d47dbbe": "Icônes de recherche...",
   "ui.clear.83b12c2": "Effacer",
-  "Sidebar.scale-language": "Langue de toutes les applications Scale"
+  "Sidebar.scale-language": "Langue de toutes les applications Scale",
+  "View.Calendar": "Calendrier"
 }

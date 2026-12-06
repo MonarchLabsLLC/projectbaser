@@ -98,7 +98,7 @@
   "Categories.CreateCategoryDialog.CreateText": "Crea",
   "Categories.CreateCategoryDialog.Placeholder": "Nomina la tua categoria",
   "Categories.CreateCategoryDialog.UpdateText": "Aggiorna",
-  "CenterPanel.Login": "Login",
+  "CenterPanel.Login": "Accedi",
   "CenterPanel.Share": "Condividi",
   "ColorOption.selectColor": "Seleziona{color} Colore",
   "Comment.delete": "Elimina",
@@ -252,7 +252,7 @@
   "ValueSelector.valueSelector": "Seleziona valore",
   "ValueSelectorLabel.openMenu": "Apri menu",
   "View.AddView": "Aggiungi Vista",
-  "View.Board": "Contenitore",
+  "View.Board": "Bacheca",
   "View.DeleteView": "Elimina Vista",
   "View.DuplicateView": "Duplica Vista",
   "View.Gallery": "Galleria",
@@ -433,8 +433,8 @@
   "person.add-user-to-board-warning": "{username} non fa parte della bacheca e non riceverà le relative notifiche.",
   "rhs-board-non-admin-msg": "Non amministri questa bacheca.",
   "rhs-boards.add": "Aggiunge",
-  "rhs-boards.dm": "DM",
-  "rhs-boards.gm": "GM",
+  "rhs-boards.dm": "Messaggio diretto",
+  "rhs-boards.gm": "Messaggio di gruppo",
   "rhs-boards.header.dm": "questo messaggio diretto",
   "rhs-boards.header.gm": "questo messaggio di gruppo",
   "rhs-boards.last-update-at": "Ultimo aggiornamento al: {datetime}",
@@ -512,5 +512,6 @@
   "ui.boards.welcome.image.1d43cd1": "Immagine di benvenuto delle schede",
   "ui.search.icons.d47dbbe": "Icone di ricerca...",
   "ui.clear.83b12c2": "Cancella",
-  "Sidebar.scale-language": "Lingua di tutte le app Scale"
+  "Sidebar.scale-language": "Lingua di tutte le app Scale",
+  "View.Calendar": "Calendario"
 }

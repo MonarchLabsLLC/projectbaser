@@ -148,7 +148,7 @@
   "PropertyType.CreatedBy": "Creado por",
   "PropertyType.CreatedTime": "Hora de creación",
   "PropertyType.Date": "Fecha",
-  "PropertyType.Email": "Email",
+  "PropertyType.Email": "Correo electrónico",
   "PropertyType.MultiSelect": "Selección Múltiple",
   "PropertyType.Number": "Número",
   "PropertyType.Person": "Persona",
@@ -197,7 +197,7 @@
   "ValueSelector.valueSelector": "Valorar el selector",
   "ValueSelectorLabel.openMenu": "Abrir menú",
   "View.AddView": "Añadir vista",
-  "View.Board": "Panel",
+  "View.Board": "Tablero",
   "View.DeleteView": "Eliminar vista",
   "View.DuplicateView": "Duplicar vista",
   "View.NewBoardTitle": "Vista de panel",
@@ -428,8 +428,8 @@
   "register.signup-title": "Regístrese en su cuenta",
   "rhs-board-non-admin-msg": "No administras este tablero.",
   "rhs-boards.add": "Añadir",
-  "rhs-boards.dm": "DM",
-  "rhs-boards.gm": "GM",
+  "rhs-boards.dm": "Mensaje directo",
+  "rhs-boards.gm": "Mensaje de grupo",
   "rhs-boards.header.dm": "este mensaje directo",
   "rhs-boards.header.gm": "este mensaje de grupo",
   "rhs-boards.last-update-at": "Última actualización en: {datetime}",
@@ -512,5 +512,6 @@
   "ui.boards.welcome.image.1d43cd1": "Cuadros Imagen de bienvenida",
   "ui.search.icons.d47dbbe": "Buscar iconos...",
   "ui.clear.83b12c2": "Borrar",
-  "Sidebar.scale-language": "Idioma de todas las aplicaciones de Scale"
+  "Sidebar.scale-language": "Idioma de todas las aplicaciones de Scale",
+  "View.Calendar": "Calendario"
 }
