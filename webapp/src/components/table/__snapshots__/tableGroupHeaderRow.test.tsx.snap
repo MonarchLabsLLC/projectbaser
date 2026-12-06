@@ -4,7 +4,6 @@ exports[`should match snapshot on read only 1`] = `
 <div>
   <div
     class="octo-group-header-cell expanded"
-    draggable="true"
     style="opacity: 1;"
   >
     <div

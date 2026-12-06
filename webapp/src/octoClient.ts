@@ -417,7 +417,9 @@ class OctoClient {
 
     async getAllBlocks(boardID: string, templateLanguage?: string): Promise<Block[]> {
         let path = `/api/v2/boards/${boardID}/blocks?all=true`
-        if (templateLanguage) path += "&template_language=" + encodeURIComponent(templateLanguage)
+        if (templateLanguage) {
+            path += '&template_language=' + encodeURIComponent(templateLanguage)
+        }
         const readToken = Utils.getReadToken()
         if (readToken) {
             path += `&read_token=${readToken}`
@@ -886,7 +888,9 @@ class OctoClient {
             query += `&toTeam=${encodeURIComponent(toTeam)}`
         }
 
-        if (templateLanguage) query += '&template_language=' + encodeURIComponent(templateLanguage)
+        if (templateLanguage) {
+            query += '&template_language=' + encodeURIComponent(templateLanguage)
+        }
         const path = `/api/v2/boards/${boardID}/duplicate${query}`
         const response = await this.fetchWithAuthCheck(this.getBaseURL() + path, {
             method: 'POST',

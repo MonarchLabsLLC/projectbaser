@@ -23,12 +23,14 @@ func TestHasPermissionToTeam(t *testing.T) {
 		assert.False(t, th.permissions.HasPermissionToTeam("user-id", "team-id", nil))
 	})
 
-	t.Run("all users have all permissions on teams", func(t *testing.T) {
+	t.Run("members can manage board cards in their team", func(t *testing.T) {
+		th.store.EXPECT().GetUserTeamRole("team-id", "user-id").Return("member", nil)
 		hasPermission := th.permissions.HasPermissionToTeam("user-id", "team-id", model.PermissionManageBoardCards)
 		assert.True(t, hasPermission)
 	})
 
-	t.Run("no users have PermissionManageTeam on teams", func(t *testing.T) {
+	t.Run("a member cannot manage team settings", func(t *testing.T) {
+		th.store.EXPECT().GetUserTeamRole("team-id", "user-id").Return("member", nil)
 		hasPermission := th.permissions.HasPermissionToTeam("user-id", "team-id", model.PermissionManageTeam)
 		assert.False(t, hasPermission)
 	})

@@ -20,7 +20,7 @@ func createTestSubscriptions(client *client.Client, num int) ([]*model.Subscript
 	}
 
 	board := &model.Board{
-		TeamID:   "0",
+		TeamID:   testTeamID,
 		Type:     model.BoardTypeOpen,
 		CreateAt: 1,
 		UpdateAt: 1,

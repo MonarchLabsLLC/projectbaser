@@ -75,11 +75,27 @@ exports[`components/viewTitle hide description 1`] = `
           role="button"
         >
           <div
-            class="octo-icon size-m"
+            class="octo-icon lucide-icon size-m"
           >
-            <span>
-              i
-            </span>
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-circle"
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              />
+            </svg>
           </div>
         </div>
       </div>
@@ -126,11 +142,27 @@ exports[`components/viewTitle should match snapshot 1`] = `
           role="button"
         >
           <div
-            class="octo-icon size-m"
+            class="octo-icon lucide-icon size-m"
           >
-            <span>
-              i
-            </span>
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-circle"
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              />
+            </svg>
           </div>
         </div>
       </div>
@@ -173,11 +205,27 @@ exports[`components/viewTitle should match snapshot readonly 1`] = `
         class="IconSelector"
       >
         <div
-          class="octo-icon size-m readonly"
+          class="octo-icon lucide-icon size-m readonly"
         >
-          <span>
-            i
-          </span>
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-circle"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+          </svg>
         </div>
       </div>
       <input
@@ -236,11 +284,27 @@ exports[`components/viewTitle show description 1`] = `
           role="button"
         >
           <div
-            class="octo-icon size-m"
+            class="octo-icon lucide-icon size-m"
           >
-            <span>
-              i
-            </span>
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-circle"
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              />
+            </svg>
           </div>
         </div>
       </div>

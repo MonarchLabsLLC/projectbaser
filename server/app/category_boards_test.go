@@ -59,6 +59,7 @@ func TestGetUserCategoryBoards(t *testing.T) {
 			},
 		}, nil)
 		th.Store.EXPECT().GetBoard(utils.Anything).Return(nil, nil).Times(3)
+		th.expectCategoryAssignment("team_id", "user_id", "boards_category_id", "board_id_1", "board_id_2", "board_id_3")
 		th.Store.EXPECT().AddUpdateCategoryBoard("user_id", "boards_category_id", []string{"board_id_1", "board_id_2", "board_id_3"}).Return(nil)
 
 		categoryBoards, err := th.App.GetUserCategoryBoards("user_id", "team_id")
@@ -198,6 +199,7 @@ func TestCreateBoardsCategory(t *testing.T) {
 			},
 		}, nil)
 		th.Store.EXPECT().GetBoard(utils.Anything).Return(nil, nil).Times(3)
+		th.expectCategoryAssignment("team_id", "user_id", "boards_category_id", "board_id_1", "board_id_2", "board_id_3")
 		th.Store.EXPECT().AddUpdateCategoryBoard("user_id", "boards_category_id", []string{"board_id_1", "board_id_2", "board_id_3"}).Return(nil)
 
 		th.Store.EXPECT().GetUserCategoryBoards("user_id", "team_id").Return([]model.CategoryBoards{
@@ -248,6 +250,7 @@ func TestCreateBoardsCategory(t *testing.T) {
 			},
 		}, nil)
 		th.Store.EXPECT().GetBoard(utils.Anything).Return(nil, nil).Times(3)
+		th.expectCategoryAssignment("team_id", "user_id", "boards_category_id", "board_id_1")
 		th.Store.EXPECT().AddUpdateCategoryBoard("user_id", "boards_category_id", []string{"board_id_1"}).Return(nil)
 
 		th.Store.EXPECT().GetUserCategoryBoards("user_id", "team_id").Return([]model.CategoryBoards{

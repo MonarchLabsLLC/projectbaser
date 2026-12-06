@@ -66,7 +66,7 @@ type Props = {
 }
 
 const BoardPage = (props: Props): JSX.Element => {
-  const regionalIntl = useIntl();
+    const regionalIntl = useIntl()
     const intl = useIntl()
     const activeBoardId = useAppSelector(getCurrentBoardId)
     const activeViewId = useAppSelector(getCurrentViewId)
@@ -303,7 +303,7 @@ const BoardPage = (props: Props): JSX.Element => {
                                     setMobileWarningClosed(true)
                                 }}
                                 icon={<CloseIcon/>}
-                                title={regionalIntl.formatMessage({ id: "ui.close.7d9eb7a", defaultMessage: "Close" })}
+                                title={regionalIntl.formatMessage({id: 'ui.close.7d9eb7a', defaultMessage: 'Close'})}
                                 className='margin-right'
                             />
                         </div>}

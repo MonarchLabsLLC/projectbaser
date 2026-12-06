@@ -1,6 +1,7 @@
 {
     "compilerOptions": {
         "jsx": "react",
+        "types": ["jest", "node"],
         "target": "es2019",
         "module": "commonjs",
         "esModuleInterop": true,
@@ -21,6 +22,7 @@
     ],
     "exclude": [
         ".git",
+        "cypress",
         "**/node_modules/*",
         "dist",
         "pack"

@@ -66,8 +66,7 @@ export const ClassForManageCategoriesTourStep = 'manageCategoriesTourStep'
 const SidebarCategory = (props: Props) => {
     const [collapsed, setCollapsed] = useState(props.categoryBoards.collapsed)
     const intl = useIntl()
-    const categoryLabel = props.categoryBoards.type === 'system' && props.categoryBoards.name.toLowerCase() === 'boards' ?
-        intl.formatMessage({id: 'rhs-channel-boards-header.title', defaultMessage: 'Boards'}) : props.categoryBoards.name
+    const categoryLabel = props.categoryBoards.type === 'system' && props.categoryBoards.name.toLowerCase() === 'boards' ? intl.formatMessage({id: 'rhs-channel-boards-header.title', defaultMessage: 'Boards'}) : props.categoryBoards.name
     const history = useHistory()
 
     const [deleteBoard, setDeleteBoard] = useState<Board|null>()

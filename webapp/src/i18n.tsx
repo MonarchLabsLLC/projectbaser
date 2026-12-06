@@ -2,7 +2,9 @@
 // See LICENSE.txt for license information.
 
 import {useEffect, useState} from 'react'
+
 import messages_en from '../i18n/en.json'
+
 import {localeLoaders} from './localeLoaders'
 import {UserSettings} from './userSettings'
 
@@ -15,7 +17,9 @@ const pending = new Map<string, Promise<void>>()
 export function useMessages(language: string): Messages {
     const [, redraw] = useState(0)
     useEffect(() => {
-        if (loaded[language] || !loaders[language]) return undefined
+        if (loaded[language] || !loaders[language]) {
+            return undefined
+        }
         let active = true
         if (!pending.has(language)) {
             pending.set(language, loaders[language]().then(({default: messages}) => {
@@ -24,8 +28,14 @@ export function useMessages(language: string): Messages {
                 loaded[language] = messages_en
             }).finally(() => pending.delete(language)))
         }
-        pending.get(language)?.then(() => { if (active) redraw(value => value + 1) })
-        return () => { active = false }
+        pending.get(language)?.then(() => {
+            if (active) {
+                redraw((value) => value + 1)
+            }
+        })
+        return () => {
+            active = false
+        }
     }, [language])
     return loaded[language] || messages_en
 }

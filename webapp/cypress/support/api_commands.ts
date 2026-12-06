@@ -70,10 +70,15 @@ const deleteBoards = (ids: string[]) => {
 }
 
 Cypress.Commands.add('apiResetBoards', () => {
-    return cy.request({
-        method: 'GET',
-        url: '/api/v2/teams/0/boards',
-        ...headers(),
+    return cy.request({method: 'GET', url: '/api/v2/teams', ...headers()}).then(({body}) => {
+        expect(body).to.have.length(1)
+        const teamID = body[0].id
+        expect(teamID).to.be.a('string').and.not.equal('0')
+        return cy.request({
+            method: 'GET',
+            url: `/api/v2/teams/${encodeURIComponent(teamID)}/boards`,
+            ...headers(),
+        })
     }).then((response) => {
         if (Array.isArray(response.body)) {
             const boards = response.body as Board[]

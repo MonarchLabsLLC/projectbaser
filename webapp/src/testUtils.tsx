@@ -47,6 +47,7 @@ export const wrapRBDNDDroppable = (children?: React.ReactNode): JSX.Element => {
 
 export function mockDOM(): void {
     window.focus = jest.fn()
+    HTMLElement.prototype.scrollIntoView = jest.fn()
     document.createRange = () => {
         const range = new Range()
         range.getBoundingClientRect = jest.fn()
@@ -66,13 +67,12 @@ export function mockMatchMedia(result: {matches: boolean}): void {
     // window.matchMedia doesn't exist in Jest.
     Object.defineProperty(window, 'matchMedia', {
         writable: true,
-        value: jest.fn().mockImplementation(() => {
-            return result
-
-            // return ({
-            //     matches: true,
-            // })
-        }),
+        value: jest.fn().mockImplementation((query: string) => ({
+            matches: result.matches,
+            media: query,
+            addEventListener: jest.fn(),
+            removeEventListener: jest.fn(),
+        })),
     })
 }
 

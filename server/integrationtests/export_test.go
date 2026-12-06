@@ -16,7 +16,7 @@ func TestExportBoard(t *testing.T) {
 
 		board := &model.Board{
 			ID:        utils.NewID(utils.IDTypeBoard),
-			TeamID:    "test-team",
+			TeamID:    testTeamID,
 			Title:     "Export Test Board",
 			CreatedBy: th.GetUser1().ID,
 			Type:      model.BoardTypeOpen,
@@ -48,13 +48,16 @@ func TestExportBoard(t *testing.T) {
 		th.CheckOK(resp)
 		require.NotNil(t, buf)
 
-		// import the archive file to team 0
-		resp = th.Client.ImportArchive(model.GlobalTeamID, bytes.NewReader(buf))
+		// Import into a second private team owned by this user.
+		const destinationTeam = "archive-destination"
+		th.createFixtureTeam(destinationTeam, th.GetUser1().ID)
+		th.useFixtureTeam(th.Client, destinationTeam)
+		resp = th.Client.ImportArchive(destinationTeam, bytes.NewReader(buf))
 		th.CheckOK(resp)
 		require.NoError(t, resp.Error)
 
 		// check for test card
-		boardsImported, err := th.Server.App().GetBoardsForUserAndTeam(th.GetUser1().ID, model.GlobalTeamID, true)
+		boardsImported, err := th.Server.App().GetBoardsForUserAndTeam(th.GetUser1().ID, destinationTeam, true)
 		require.NoError(t, err)
 		require.Len(t, boardsImported, 1)
 		boardImported := boardsImported[0]

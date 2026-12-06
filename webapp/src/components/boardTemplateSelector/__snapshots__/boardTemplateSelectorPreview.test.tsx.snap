@@ -23,11 +23,27 @@ exports[`components/boardTemplateSelector/boardTemplateSelectorPreview should ma
             class="IconSelector"
           >
             <div
-              class="octo-icon size-m readonly"
+              class="octo-icon lucide-icon size-m readonly"
             >
-              <span>
-                🚴🏻‍♂️
-              </span>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="20"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
           </div>
           <input
@@ -360,9 +376,9 @@ exports[`components/boardTemplateSelector/boardTemplateSelectorPreview should ma
           class="octo-board-column"
         >
           <div
-            class="KanbanCard"
+            class="KanbanCard "
             draggable="true"
-            style="opacity: 1;"
+            style="opacity: 1; cursor: pointer;"
           >
             <div
               aria-label="menuwrapper"
@@ -381,9 +397,27 @@ exports[`components/boardTemplateSelector/boardTemplateSelectorPreview should ma
               class="octo-icontitle"
             >
               <div
-                class="octo-icon"
+                class="octo-icon lucide-icon"
               >
-                🚴🏻‍♂️
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-titletext"

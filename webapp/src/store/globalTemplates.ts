@@ -23,9 +23,13 @@ const globalTemplatesSlice = createSlice({
     initialState: {value: [], requestId: ''} as {value: Board[], requestId: string},
     reducers: {},
     extraReducers: (builder) => {
-        builder.addCase(fetchGlobalTemplates.pending, (state, action) => { state.requestId = action.meta.requestId })
+        builder.addCase(fetchGlobalTemplates.pending, (state, action) => {
+            state.requestId = action.meta.requestId
+        })
         builder.addCase(fetchGlobalTemplates.fulfilled, (state, action) => {
-            if (state.requestId !== action.meta.requestId) return
+            if (state.requestId !== action.meta.requestId) {
+                return
+            }
             state.value = action.payload || []
         })
     },

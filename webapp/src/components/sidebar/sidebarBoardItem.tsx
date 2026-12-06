@@ -87,8 +87,7 @@ const SidebarBoardItem = (props: Props) => {
             <Menu.Text
                 key={category.id}
                 id={category.id}
-                name={category.type === 'system' && category.name.toLowerCase() === 'boards' ?
-                    intl.formatMessage({id: 'rhs-channel-boards-header.title', defaultMessage: 'Boards'}) : category.name}
+                name={category.type === 'system' && category.name.toLowerCase() === 'boards' ? intl.formatMessage({id: 'rhs-channel-boards-header.title', defaultMessage: 'Boards'}) : category.name}
                 icon={category.id === props.categoryBoards.id ? <Check/> : <Folder/>}
                 onClick={async (toCategoryID) => {
                     const fromCategoryID = props.categoryBoards.id

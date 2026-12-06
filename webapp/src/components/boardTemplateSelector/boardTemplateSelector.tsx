@@ -40,7 +40,7 @@ type Props = {
 }
 
 const BoardTemplateSelector = (props: Props) => {
-  const regionalIntl = useIntl();
+    const regionalIntl = useIntl()
     const globalTemplates = useAppSelector<Board[]>(getGlobalTemplates) || []
     const currentBoardId = useAppSelector<string>(getCurrentBoardId) || null
     const currentTeam = useAppSelector<Team|null>(getCurrentTeam)
@@ -161,7 +161,7 @@ const BoardTemplateSelector = (props: Props) => {
                             size='medium'
                             onClick={onClose}
                             icon={<CloseIcon/>}
-                            title={regionalIntl.formatMessage({ id: "ui.close.7d9eb7a", defaultMessage: "Close" })}
+                            title={regionalIntl.formatMessage({id: 'ui.close.7d9eb7a', defaultMessage: 'Close'})}
                         />}
                 </div>
                 <div className='header'>

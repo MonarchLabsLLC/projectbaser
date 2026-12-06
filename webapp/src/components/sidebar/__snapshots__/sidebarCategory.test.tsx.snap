@@ -74,7 +74,25 @@ exports[`components/sidebarCategory sidebar call hideSidebar 1`] = `
               <div
                 class="octo-sidebar-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-sidebar-title"
@@ -116,7 +134,25 @@ exports[`components/sidebarCategory sidebar call hideSidebar 1`] = `
               <div
                 class="octo-sidebar-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-sidebar-title"
@@ -223,7 +259,25 @@ exports[`components/sidebarCategory sidebar call hideSidebar 2`] = `
               <div
                 class="octo-sidebar-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-sidebar-title"
@@ -265,7 +319,25 @@ exports[`components/sidebarCategory sidebar call hideSidebar 2`] = `
               <div
                 class="octo-sidebar-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-sidebar-title"
@@ -372,7 +444,25 @@ exports[`components/sidebarCategory sidebar collapsed with active board in it 1`
               <div
                 class="octo-sidebar-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-sidebar-title"
@@ -573,7 +663,25 @@ exports[`components/sidebarCategory sidebar template close other 1`] = `
               <div
                 class="octo-sidebar-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-sidebar-title"
@@ -615,7 +723,25 @@ exports[`components/sidebarCategory sidebar template close other 1`] = `
               <div
                 class="octo-sidebar-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-sidebar-title"
@@ -751,7 +877,25 @@ exports[`components/sidebarCategory sidebar template close self 1`] = `
               <div
                 class="octo-sidebar-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-sidebar-title"
@@ -822,7 +966,25 @@ exports[`components/sidebarCategory sidebar template close self 1`] = `
               <div
                 class="octo-sidebar-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-sidebar-title"

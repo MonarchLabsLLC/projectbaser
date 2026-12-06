@@ -1,9 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
-import { useIntl } from "react-intl";
 import React, {useState} from 'react'
 import {useHistory, Link, Redirect} from 'react-router-dom'
-import {FormattedMessage} from 'react-intl'
+import {useIntl, FormattedMessage} from 'react-intl'
 
 import {useAppDispatch, useAppSelector} from '../store/hooks'
 import {fetchMe, getLoggedIn} from '../store/users'
@@ -13,7 +12,7 @@ import client from '../octoClient'
 import './registerPage.scss'
 
 const RegisterPage = () => {
-  const regionalIntl = useIntl();
+    const regionalIntl = useIntl()
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
     const [email, setEmail] = useState('')
@@ -34,7 +33,7 @@ const RegisterPage = () => {
                 history.push('/')
             }
         } else if (response.code === 401) {
-            setErrorMessage(regionalIntl.formatMessage({ id: "ui.invalid.registration.link.please.contact.your.ad.877b6dc", defaultMessage: "Invalid registration link, please contact your administrator" }))
+            setErrorMessage(regionalIntl.formatMessage({id: 'ui.invalid.registration.link.please.contact.your.ad.877b6dc', defaultMessage: 'Invalid registration link, please contact your administrator'}))
         } else {
             setErrorMessage(`${response.json?.error}`)
         }
@@ -70,7 +69,7 @@ const RegisterPage = () => {
                     <div className='email'>
                         <input
                             id='login-email'
-                            placeholder={regionalIntl.formatMessage({ id: "ui.enter.email.26d4e9c", defaultMessage: "Enter email" })}
+                            placeholder={regionalIntl.formatMessage({id: 'ui.enter.email.26d4e9c', defaultMessage: 'Enter email'})}
                             value={email}
                             onChange={(e) => setEmail(e.target.value.trim())}
                         />
@@ -78,7 +77,7 @@ const RegisterPage = () => {
                     <div className='username'>
                         <input
                             id='login-username'
-                            placeholder={regionalIntl.formatMessage({ id: "ui.enter.username.1b216be", defaultMessage: "Enter username" })}
+                            placeholder={regionalIntl.formatMessage({id: 'ui.enter.username.1b216be', defaultMessage: 'Enter username'})}
                             value={username}
                             onChange={(e) => setUsername(e.target.value.trim())}
                         />
@@ -87,7 +86,7 @@ const RegisterPage = () => {
                         <input
                             id='login-password'
                             type='password'
-                            placeholder={regionalIntl.formatMessage({ id: "ui.enter.password.7014aff", defaultMessage: "Enter password" })}
+                            placeholder={regionalIntl.formatMessage({id: 'ui.enter.password.7014aff', defaultMessage: 'Enter password'})}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                         />
@@ -96,7 +95,7 @@ const RegisterPage = () => {
                         filled={true}
                         submit={true}
                     >
-                        {regionalIntl.formatMessage({ id: "ui.register.bb7234e", defaultMessage: "Register" })}
+                        {regionalIntl.formatMessage({id: 'ui.register.bb7234e', defaultMessage: 'Register'})}
                     </Button>
                 </form>
                 <Link to='/login' className='login-link'>

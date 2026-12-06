@@ -3,10 +3,13 @@
 import React from 'react'
 import ReactDOM from 'react-dom'
 import {IntlProvider} from 'react-intl'
+
+import {Provider as ReduxProvider} from 'react-redux'
+
+import {store as emojiMartStore} from 'emoji-mart'
+
 import {useMessages} from './i18n'
 import {getLanguage} from './store/language'
-import {Provider as ReduxProvider} from 'react-redux'
-import {store as emojiMartStore} from 'emoji-mart'
 
 import App from './app'
 import {initThemes} from './theme'
@@ -47,7 +50,10 @@ const LocalizedAuth = () => {
     const language = useAppSelector<string>(getLanguage)
     const messages = useMessages(language)
     return (
-        <IntlProvider locale={language} messages={messages}>
+        <IntlProvider
+            locale={language}
+            messages={messages}
+        >
             <KeycloakAuthProvider>
                 <MainApp/>
             </KeycloakAuthProvider>

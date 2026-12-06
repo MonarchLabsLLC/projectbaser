@@ -3,6 +3,7 @@
 import React, {useEffect, useState, useMemo} from 'react'
 
 import {useIntl} from 'react-intl'
+
 import {Board} from '../../blocks/board'
 import {Card} from '../../blocks/card'
 import {BoardView} from '../../blocks/boardView'

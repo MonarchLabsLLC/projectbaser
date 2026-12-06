@@ -28,28 +28,15 @@ func TestPrepareOnboardingTour(t *testing.T) {
 		}
 
 		th.Store.EXPECT().GetTemplateBoards("0", "").Return([]*model.Board{&welcomeBoard}, nil)
-		th.Store.EXPECT().DuplicateBoard(welcomeBoard.ID, userID, teamID, false).Return(&model.BoardsAndBlocks{Boards: []*model.Board{
-			{
-				ID:         "board_id_2",
-				Title:      "Welcome to Boards!",
-				TeamID:     "0",
-				IsTemplate: true,
-			},
-		}},
-			nil, nil)
-		th.Store.EXPECT().GetMembersForBoard(welcomeBoard.ID).Return([]*model.BoardMember{}, nil).Times(2)
-		th.Store.EXPECT().GetMembersForBoard("board_id_2").Return([]*model.BoardMember{}, nil).Times(1)
-		th.Store.EXPECT().GetBoard(welcomeBoard.ID).Return(&welcomeBoard, nil).Times(2)
-		th.Store.EXPECT().GetBoard("board_id_2").Return(&welcomeBoard, nil).Times(1)
-		th.Store.EXPECT().GetUsersByTeam("0", "", false, false).Return([]*model.User{}, nil)
+		copiedBoard := model.Board{ID: "board_id_2", Title: welcomeBoard.Title, TeamID: teamID}
+		th.Store.EXPECT().DuplicateBoard(welcomeBoard.ID, userID, teamID, false).Return(&model.BoardsAndBlocks{Boards: []*model.Board{&copiedBoard}}, nil, nil)
+		th.Store.EXPECT().GetMembersForBoard(welcomeBoard.ID).Return([]*model.BoardMember{}, nil).AnyTimes()
+		th.Store.EXPECT().GetMembersForBoard(copiedBoard.ID).Return([]*model.BoardMember{}, nil).AnyTimes()
+		th.Store.EXPECT().GetBoard(welcomeBoard.ID).Return(&welcomeBoard, nil).AnyTimes()
+		th.Store.EXPECT().GetBoard(copiedBoard.ID).Return(&copiedBoard, nil).Times(2)
 
-		privateWelcomeBoard := model.Board{
-			ID:         "board_id_1",
-			Title:      "Welcome to Boards!",
-			TeamID:     "0",
-			IsTemplate: true,
-			Type:       model.BoardTypePrivate,
-		}
+		privateWelcomeBoard := copiedBoard
+		privateWelcomeBoard.Type = model.BoardTypePrivate
 		newType := model.BoardTypePrivate
 		th.Store.EXPECT().PatchBoard("board_id_2", &model.BoardPatch{Type: &newType}, "user_id_1").Return(&privateWelcomeBoard, nil)
 		th.Store.EXPECT().GetMembersForUser("user_id_1").Return([]*model.BoardMember{}, nil)
@@ -78,6 +65,7 @@ func TestPrepareOnboardingTour(t *testing.T) {
 			Name: "Boards",
 		}, nil)
 		th.Store.EXPECT().GetBoardsForUserAndTeam("user_id_1", teamID, false).Return([]*model.Board{}, nil)
+		th.expectCategoryAssignment(teamID, "user_id_1", "boards_category_id")
 		th.Store.EXPECT().AddUpdateCategoryBoard("user_id_1", "boards_category_id", []string{"board_id_2"}).Return(nil)
 
 		teamID, boardID, err := th.App.PrepareOnboardingTour(userID, teamID)
@@ -101,27 +89,25 @@ func TestCreateWelcomeBoard(t *testing.T) {
 			IsTemplate: true,
 		}
 		th.Store.EXPECT().GetTemplateBoards("0", "").Return([]*model.Board{&welcomeBoard}, nil)
+		copiedBoard := model.Board{ID: "board_id_2", Title: welcomeBoard.Title, TeamID: teamID}
 		th.Store.EXPECT().DuplicateBoard(welcomeBoard.ID, userID, teamID, false).
-			Return(&model.BoardsAndBlocks{Boards: []*model.Board{&welcomeBoard}}, nil, nil)
-		th.Store.EXPECT().GetMembersForBoard(welcomeBoard.ID).Return([]*model.BoardMember{}, nil).Times(3)
+			Return(&model.BoardsAndBlocks{Boards: []*model.Board{&copiedBoard}}, nil, nil)
+		th.Store.EXPECT().GetMembersForBoard(copiedBoard.ID).Return([]*model.BoardMember{}, nil).AnyTimes()
+		th.Store.EXPECT().GetMembersForBoard(welcomeBoard.ID).Return([]*model.BoardMember{}, nil).AnyTimes()
+		th.Store.EXPECT().GetBoard(copiedBoard.ID).Return(&copiedBoard, nil).Times(2)
 		th.Store.EXPECT().GetBoard(welcomeBoard.ID).Return(&welcomeBoard, nil).AnyTimes()
-		th.Store.EXPECT().GetUsersByTeam("0", "", false, false).Return([]*model.User{}, nil)
 
-		privateWelcomeBoard := model.Board{
-			ID:         "board_id_1",
-			Title:      "Welcome to Boards!",
-			TeamID:     "0",
-			IsTemplate: true,
-			Type:       model.BoardTypePrivate,
-		}
+		privateWelcomeBoard := copiedBoard
+		privateWelcomeBoard.Type = model.BoardTypePrivate
 		newType := model.BoardTypePrivate
-		th.Store.EXPECT().PatchBoard("board_id_1", &model.BoardPatch{Type: &newType}, "user_id_1").Return(&privateWelcomeBoard, nil)
+		th.Store.EXPECT().PatchBoard(copiedBoard.ID, &model.BoardPatch{Type: &newType}, "user_id_1").Return(&privateWelcomeBoard, nil)
 		th.Store.EXPECT().GetUserCategoryBoards(userID, "team_id").Return([]model.CategoryBoards{
 			{
 				Category: model.Category{ID: "boards_category_id", Name: "Boards"},
 			},
 		}, nil).Times(3)
-		th.Store.EXPECT().AddUpdateCategoryBoard("user_id_1", "boards_category_id", []string{"board_id_1"}).Return(nil)
+		th.expectCategoryAssignment(teamID, "user_id_1", "boards_category_id")
+		th.Store.EXPECT().AddUpdateCategoryBoard("user_id_1", "boards_category_id", []string{copiedBoard.ID}).Return(nil)
 
 		boardID, err := th.App.createWelcomeBoard(userID, teamID)
 		assert.Nil(t, err)

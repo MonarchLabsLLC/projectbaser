@@ -144,9 +144,9 @@ exports[`src/component/kanban/kanban return kanban and change title on KanbanCol
         class="octo-board-column"
       >
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -165,9 +165,27 @@ exports[`src/component/kanban/kanban return kanban and change title on KanbanCol
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"
@@ -177,9 +195,9 @@ exports[`src/component/kanban/kanban return kanban and change title on KanbanCol
           </div>
         </div>
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -198,9 +216,27 @@ exports[`src/component/kanban/kanban return kanban and change title on KanbanCol
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"
@@ -221,9 +257,9 @@ exports[`src/component/kanban/kanban return kanban and change title on KanbanCol
         class="octo-board-column"
       >
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -242,9 +278,27 @@ exports[`src/component/kanban/kanban return kanban and change title on KanbanCol
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"
@@ -594,9 +648,9 @@ exports[`src/component/kanban/kanban return kanban and click on KanbanCalculatio
         class="octo-board-column"
       >
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -615,9 +669,27 @@ exports[`src/component/kanban/kanban return kanban and click on KanbanCalculatio
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"
@@ -627,9 +699,9 @@ exports[`src/component/kanban/kanban return kanban and click on KanbanCalculatio
           </div>
         </div>
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -648,9 +720,27 @@ exports[`src/component/kanban/kanban return kanban and click on KanbanCalculatio
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"
@@ -671,9 +761,9 @@ exports[`src/component/kanban/kanban return kanban and click on KanbanCalculatio
         class="octo-board-column"
       >
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -692,9 +782,27 @@ exports[`src/component/kanban/kanban return kanban and click on KanbanCalculatio
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"
@@ -880,9 +988,9 @@ exports[`src/component/kanban/kanban should match snapshot 1`] = `
         class="octo-board-column"
       >
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -901,9 +1009,27 @@ exports[`src/component/kanban/kanban should match snapshot 1`] = `
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"
@@ -913,9 +1039,9 @@ exports[`src/component/kanban/kanban should match snapshot 1`] = `
           </div>
         </div>
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -934,9 +1060,27 @@ exports[`src/component/kanban/kanban should match snapshot 1`] = `
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"
@@ -957,9 +1101,9 @@ exports[`src/component/kanban/kanban should match snapshot 1`] = `
         class="octo-board-column"
       >
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -978,9 +1122,27 @@ exports[`src/component/kanban/kanban should match snapshot 1`] = `
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"
@@ -1117,9 +1279,9 @@ exports[`src/component/kanban/kanban should match snapshot without permissions 1
         class="octo-board-column"
       >
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -1138,9 +1300,27 @@ exports[`src/component/kanban/kanban should match snapshot without permissions 1
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"
@@ -1150,9 +1330,9 @@ exports[`src/component/kanban/kanban should match snapshot without permissions 1
           </div>
         </div>
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -1171,9 +1351,27 @@ exports[`src/component/kanban/kanban should match snapshot without permissions 1
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"
@@ -1187,9 +1385,9 @@ exports[`src/component/kanban/kanban should match snapshot without permissions 1
         class="octo-board-column"
       >
         <div
-          class="KanbanCard"
+          class="KanbanCard "
           draggable="true"
-          style="opacity: 1;"
+          style="opacity: 1; cursor: pointer;"
         >
           <div
             aria-label="menuwrapper"
@@ -1208,9 +1406,27 @@ exports[`src/component/kanban/kanban should match snapshot without permissions 1
             class="octo-icontitle"
           >
             <div
-              class="octo-icon"
+              class="octo-icon lucide-icon"
             >
-              i
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
             </div>
             <div
               class="octo-titletext"

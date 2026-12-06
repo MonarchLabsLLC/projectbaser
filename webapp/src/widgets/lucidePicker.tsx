@@ -1,6 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
-import { useIntl } from "react-intl";
+import {useIntl} from 'react-intl'
 import React, {FC, useState} from 'react'
 import * as LucideIcons from 'lucide-react'
 
@@ -12,7 +12,7 @@ type Props = {
 }
 
 const LucidePicker: FC<Props> = (props: Props): JSX.Element => {
-  const regionalIntl = useIntl();
+    const regionalIntl = useIntl()
     const [searchTerm, setSearchTerm] = useState('')
 
     const filteredIcons = lucideIconList.filter(iconName =>
@@ -31,7 +31,7 @@ const LucidePicker: FC<Props> = (props: Props): JSX.Element => {
             <div className='lucide-picker-search'>
                 <input
                     type='text'
-                    placeholder={regionalIntl.formatMessage({ id: "ui.search.icons.d47dbbe", defaultMessage: "Search icons..." })}
+                    placeholder={regionalIntl.formatMessage({id: 'ui.search.icons.d47dbbe', defaultMessage: 'Search icons...'})}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     autoFocus={true}

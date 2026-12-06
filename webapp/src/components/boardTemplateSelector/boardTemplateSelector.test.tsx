@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event'
 import React from 'react'
 import {MockStoreEnhanced} from 'redux-mock-store'
 import {createMemoryHistory} from 'history'
+import thunk from 'redux-thunk'
 
 import {mocked} from 'jest-mock'
 
@@ -30,12 +31,13 @@ jest.mock('react-router-dom', () => {
     return {
         ...originalModule,
         useRouteMatch: jest.fn(() => {
-            return {url: '/'}
+            return {url: '/', params: {}}
         }),
     }
 })
 jest.mock('../../octoClient', () => {
     return {
+        getTeamTemplates: jest.fn(() => Promise.resolve([])),
         getAllBlocks: jest.fn(() => Promise.resolve([])),
         patchUserConfig: jest.fn(() => Promise.resolve({})),
     }
@@ -154,7 +156,7 @@ describe('components/boardTemplateSelector/boardTemplateSelector', () => {
                 }],
             },
         }
-        store = mockStateStore([], state)
+        store = mockStateStore([thunk], state)
         jest.useRealTimers()
     })
     describe('not a focalboard Plugin', () => {

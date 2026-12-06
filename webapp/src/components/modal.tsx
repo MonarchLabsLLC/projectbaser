@@ -1,6 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
-import { useIntl } from "react-intl";
+import {useIntl} from 'react-intl'
 import React, {useRef, useEffect, useCallback} from 'react'
 
 import IconButton from '../widgets/buttons/iconButton'
@@ -14,7 +14,7 @@ type Props = {
 }
 
 const Modal = (props: Props): JSX.Element => {
-  const regionalIntl = useIntl();
+    const regionalIntl = useIntl()
     const node = useRef<HTMLDivElement>(null)
 
     const {position, onClose, children} = props
@@ -42,7 +42,7 @@ const Modal = (props: Props): JSX.Element => {
                 <IconButton
                     onClick={() => onClose()}
                     icon={<CloseIcon/>}
-                    title={regionalIntl.formatMessage({ id: "ui.close.7d9eb7a", defaultMessage: "Close" })}
+                    title={regionalIntl.formatMessage({id: 'ui.close.7d9eb7a', defaultMessage: 'Close'})}
                 />
             </div>
             {children}

@@ -39,7 +39,7 @@ const App = (props: Props): JSX.Element => {
         const doc = document.documentElement
         const previous = {lang: doc.lang, dir: doc.dir}
         doc.lang = language.replace(/_/g, '-')
-        doc.dir = /^(ar|fa|he|ur)([-_]|$)/i.test(language) ? 'rtl' : 'ltr'
+        doc.dir = (/^(ar|fa|he|ur)([-_]|$)/i).test(language) ? 'rtl' : 'ltr'
         return () => {
             doc.lang = previous.lang
             doc.dir = previous.dir
@@ -53,21 +53,31 @@ const App = (props: Props): JSX.Element => {
     }, [me])
 
     useEffect(() => {
-        if (!me) return undefined
+        if (!me) {
+            return undefined
+        }
         const token = getKeycloakToken()
-        if (!token) return undefined
+        if (!token) {
+            return undefined
+        }
         const controller = new AbortController()
         let lastRead = 0
         const refresh = async () => {
             const current = getKeycloakToken()
-            if (!current || Date.now() - lastRead < 60_000) return
+            if (!current || Date.now() - lastRead < 60_000) {
+                return
+            }
             lastRead = Date.now()
             try {
                 const response = await fetch('/api/v2/auth/profile-language', {
-                    headers: {Authorization: 'Bearer ' + current, 'X-Requested-With': 'XMLHttpRequest'}, signal: controller.signal,
-                    cache: 'no-store', redirect: 'error',
+                    headers: {Authorization: 'Bearer ' + current, 'X-Requested-With': 'XMLHttpRequest'},
+                    signal: controller.signal,
+                    cache: 'no-store',
+                    redirect: 'error',
                 })
-                if (!response.ok) return
+                if (!response.ok) {
+                    return
+                }
                 const {uiLocale} = await response.json()
                 const lang = typeof uiLocale === 'string' ? uiLocale.split('-')[0] : ''
                 if (!controller.signal.aborted && current === getKeycloakToken() && ['en', 'fr', 'es', 'de', 'it'].includes(lang)) {
@@ -75,7 +85,7 @@ const App = (props: Props): JSX.Element => {
                 }
             } catch { /* Keep the existing board language while offline. */ }
         }
-        void refresh()
+        refresh()
         window.addEventListener('focus', refresh)
         return () => {
             controller.abort()

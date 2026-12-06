@@ -59,10 +59,10 @@ func TestApp_ImportArchive(t *testing.T) {
 			},
 		}, nil)
 		th.Store.EXPECT().GetUserCategoryBoards("user", "test-team")
+		th.expectCategoryAssignment("test-team", "user", "boards_category_id", board.ID)
 		th.Store.EXPECT().CreateCategory(utils.Anything).Return(nil)
 		th.Store.EXPECT().GetCategory(utils.Anything).Return(&model.Category{
-			ID:   "boards_category_id",
-			Name: "Boards",
+			ID: "boards_category_id", Name: "Boards", TeamID: opts.TeamID, UserID: opts.ModifiedBy,
 		}, nil)
 		th.Store.EXPECT().GetBoardsForUserAndTeam("user", "test-team", false).Return([]*model.Board{}, nil)
 		th.Store.EXPECT().GetMembersForUser("user").Return([]*model.BoardMember{}, nil)
@@ -118,10 +118,10 @@ func TestApp_ImportArchive(t *testing.T) {
 				},
 			},
 		}, nil)
+		th.expectCategoryAssignment("test-team", "f1tydgc697fcbp8ampr6881jea", "boards_category_id")
 		th.Store.EXPECT().CreateCategory(utils.Anything).Return(nil)
 		th.Store.EXPECT().GetCategory(utils.Anything).Return(&model.Category{
-			ID:   "boards_category_id",
-			Name: "Boards",
+			ID: "boards_category_id", Name: "Boards", TeamID: opts.TeamID, UserID: opts.ModifiedBy,
 		}, nil)
 		th.Store.EXPECT().GetMembersForUser("f1tydgc697fcbp8ampr6881jea").Return([]*model.BoardMember{}, nil)
 		th.Store.EXPECT().GetBoardsForUserAndTeam("f1tydgc697fcbp8ampr6881jea", "test-team", false).Return([]*model.Board{}, nil)

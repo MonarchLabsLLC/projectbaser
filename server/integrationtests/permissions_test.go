@@ -128,6 +128,16 @@ func setupLocalClients(th *TestHelper) Clients {
 	th.RegisterAndLogin(clients.Admin, userAdmin, userAdmin+"@sample.com", password, team.SignupToken)
 	userAdminID = clients.Admin.GetUserID()
 
+	// Native signups get separate personal teams. The role matrix describes
+	// a shared board team and a control account outside it.
+	const boardTeam = "test-team"
+	th.createFixtureTeam(boardTeam, userAdminID)
+	th.useFixtureTeam(clients.Admin, boardTeam)
+	for _, c := range []*client.Client{clients.TeamMember, clients.Viewer, clients.Commenter, clients.Editor} {
+		require.NoError(th.T, th.Server.App().AddUserToTeam(boardTeam, c.GetUserID(), "member"))
+		th.useFixtureTeam(c, boardTeam)
+	}
+
 	return clients
 }
 

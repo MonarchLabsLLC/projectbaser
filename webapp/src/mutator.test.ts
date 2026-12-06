@@ -10,7 +10,7 @@ import {mockDOM} from './testUtils'
 global.fetch = FetchMock.fn
 
 beforeEach(() => {
-    FetchMock.fn.mockReset()
+    FetchMock.fn.mockClear()
 })
 
 beforeAll(() => {
