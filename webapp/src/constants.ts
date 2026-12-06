@@ -17,6 +17,8 @@ enum Permission {
 }
 
 class Constants {
+    static readonly productName = 'ProjectBaser'
+
     static readonly menuColors: {[key: string]: string} = {
         propColorDefault: 'Default',
         propColorGray: 'Gray',

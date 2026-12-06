@@ -2,8 +2,9 @@
 // See LICENSE.txt for license information.
 import {useIntl} from 'react-intl'
 import React from 'react'
-import {Link, useHistory} from 'react-router-dom'
+import {useHistory} from 'react-router-dom'
 
+import {Constants} from '../constants'
 import {IUser} from '../user'
 import {getMe} from '../store/users'
 import {useAppSelector} from '../store/hooks'
@@ -14,7 +15,7 @@ const AboutPage = () => {
     const regionalIntl = useIntl()
     const history = useHistory()
     const user = useAppSelector<IUser|null>(getMe)
-    
+
     const handleBackClick = (e: React.MouseEvent) => {
         e.preventDefault()
         if (user) {
@@ -30,7 +31,7 @@ const AboutPage = () => {
         <div className='AboutPage'>
             <div className='about-container'>
                 <div className='about-header'>
-                    <h1>ProjectBaser</h1>
+                    <h1>{Constants.productName}</h1>
                     <p className='tagline'>{regionalIntl.formatMessage({id: 'ui.your.collaborative.project.management.platform.a52c7fb', defaultMessage: 'Your collaborative project management platform'})}</p>
                 </div>
 

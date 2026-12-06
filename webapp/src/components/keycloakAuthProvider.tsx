@@ -8,17 +8,15 @@ import {
     initKeycloak,
     keycloakLogin,
     keycloakLogout,
-    isKeycloakAuthenticated,
     getKeycloakToken,
     hasKeycloakRole,
-    getKeycloakUserInfo,
-    refreshKeycloakToken,
 } from '../services/keycloak'
 import client from '../octoClient'
 import {useAppDispatch} from '../store/hooks'
 import {setMe} from '../store/users'
 import {IUser} from '../user'
 import {getPendingScaleWorkspaceCode, removeScaleWorkspaceCodeFromURL} from '../scaleWorkspace'
+import {Utils} from '../utils'
 import {UserSettings} from '../userSettings'
 
 // Required role for accessing this application
@@ -72,14 +70,16 @@ export const KeycloakAuthProvider: React.FC<KeycloakAuthProviderProps> = ({child
                     return response.user
                 }
                 return null
-            } catch (error) {
-                console.error('Backend login failed:', error)
+            } catch {
+                Utils.logError('Backend login failed')
                 return null
             }
         }
 
         const initAuth = async () => {
-            if (!isMounted) return
+            if (!isMounted) {
+                return
+            }
 
             setIsLoading(true)
 
@@ -87,12 +87,15 @@ export const KeycloakAuthProvider: React.FC<KeycloakAuthProviderProps> = ({child
                 // Initialize Keycloak
                 const authenticated = await initKeycloak()
 
-                if (!isMounted) return
+                if (!isMounted) {
+                    return
+                }
 
                 if (authenticated) {
                     // Check for required role
                     if (!hasKeycloakRole(REQUIRED_ROLE)) {
-                        console.warn('User does not have required role:', REQUIRED_ROLE)
+                        Utils.logWarn(`User does not have required role: ${REQUIRED_ROLE}`)
+
                         // Redirect to access denied page
                         window.location.href = ACCESS_DENIED_URL
                         return
@@ -102,7 +105,9 @@ export const KeycloakAuthProvider: React.FC<KeycloakAuthProviderProps> = ({child
                     const token = getKeycloakToken()
                     if (token) {
                         const loggedInUser = await handleBackendLogin(token)
-                        if (!isMounted) return
+                        if (!isMounted) {
+                            return
+                        }
 
                         if (loggedInUser) {
                             setUser(loggedInUser)
@@ -128,7 +133,8 @@ export const KeycloakAuthProvider: React.FC<KeycloakAuthProviderProps> = ({child
                             }
                         } else {
                             // Backend login failed
-                            console.error('Backend authentication failed')
+                            Utils.logError('Backend authentication failed')
+
                             // Don't redirect to login again - just show error state
                         }
                     }
@@ -137,8 +143,8 @@ export const KeycloakAuthProvider: React.FC<KeycloakAuthProviderProps> = ({child
                 if (isMounted) {
                     setIsInitialized(true)
                 }
-            } catch (error) {
-                console.error('Authentication initialization failed:', error)
+            } catch {
+                Utils.logError('Authentication initialization failed')
                 if (isMounted) {
                     setIsInitialized(true)
                 }
@@ -196,25 +202,30 @@ export const KeycloakAuthProvider: React.FC<KeycloakAuthProviderProps> = ({child
     // Show loading state while initializing
     if (!isInitialized) {
         return (
-            <div className="keycloak-loading" style={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                height: '100vh',
-                backgroundColor: '#1e1e2e',
-                color: '#cdd6f4',
-                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-            }}>
+            <div
+                className='keycloak-loading'
+                style={{
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    height: '100vh',
+                    backgroundColor: '#1e1e2e',
+                    color: '#cdd6f4',
+                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                }}
+            >
                 <div style={{textAlign: 'center'}}>
-                    <div style={{
-                        width: '40px',
-                        height: '40px',
-                        border: '3px solid #45475a',
-                        borderTopColor: '#89b4fa',
-                        borderRadius: '50%',
-                        animation: 'spin 1s linear infinite',
-                        margin: '0 auto 16px',
-                    }} />
+                    <div
+                        style={{
+                            width: '40px',
+                            height: '40px',
+                            border: '3px solid #45475a',
+                            borderTopColor: '#89b4fa',
+                            borderRadius: '50%',
+                            animation: 'spin 1s linear infinite',
+                            margin: '0 auto 16px',
+                        }}
+                    />
                     <style>
                         {`
                             @keyframes spin {
@@ -250,7 +261,7 @@ export const useKeycloakAuth = (): KeycloakAuthContextType => {
  * HOC to require authentication for a component
  */
 export const withKeycloakAuth = <P extends object>(
-    WrappedComponent: React.ComponentType<P>
+    WrappedComponent: React.ComponentType<P>,
 ): React.FC<P> => {
     const WithAuth: React.FC<P> = (props) => {
         const {isAuthenticated, isInitialized, login} = useKeycloakAuth()
@@ -265,7 +276,7 @@ export const withKeycloakAuth = <P extends object>(
             return null
         }
 
-        return <WrappedComponent {...props} />
+        return <WrappedComponent {...props}/>
     }
 
     WithAuth.displayName = `withKeycloakAuth(${WrappedComponent.displayName || WrappedComponent.name || 'Component'})`

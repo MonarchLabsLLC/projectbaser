@@ -50,7 +50,7 @@ const BoardTemplateSelector = (props: Props) => {
     const history = useHistory()
     const match = useRouteMatch<{teamId?: string, boardId: string, viewId?: string}>()
     const me = useAppSelector<IUser|null>(getMe)
-    
+
     // Get team ID from route, Redux store, or octoClient (in that priority order)
     const teamId = match.params.teamId || currentTeam?.id || octoClient.teamId
 
@@ -108,12 +108,12 @@ const BoardTemplateSelector = (props: Props) => {
 
     const handleUseTemplate = async () => {
         if (!activeTemplate) {
-            console.error('No template selected')
+            Utils.logError('No template selected')
             return
         }
 
         if (!teamId || teamId === Constants.globalTeamId) {
-            console.error('No valid team ID available')
+            Utils.logError('No valid team ID available')
             return
         }
 
@@ -130,8 +130,8 @@ const BoardTemplateSelector = (props: Props) => {
                     resetTour()
                 }
             }
-        } catch (error) {
-            console.error('Failed to create board from template:', error)
+        } catch {
+            Utils.logError('Failed to create board from template')
         }
     }
 
@@ -215,7 +215,7 @@ const BoardTemplateSelector = (props: Props) => {
                                 icon={<CompassIcon icon='kanban'/>}
                                 onClick={async () => {
                                     if (!teamId) {
-                                        console.error('No valid team ID available')
+                                        Utils.logError('No valid team ID available')
                                         return
                                     }
                                     const boardsAndBlocks = await mutator.addEmptyBoard(teamId, intl, showBoard, () => showBoard(currentBoardId))

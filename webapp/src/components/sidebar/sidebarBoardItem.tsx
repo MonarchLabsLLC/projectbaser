@@ -199,15 +199,15 @@ const SidebarBoardItem = (props: Props) => {
         if (!board.icon) {
             return <CompassIcon icon='product-boards'/>
         }
-        
+
         const iconName = convertEmojiToLucideIcon(board.icon)
         const IconComponent = (LucideIcons as any)[iconName]
-        
+
         if (IconComponent) {
-            return <IconComponent size={16} />
+            return <IconComponent size={16}/>
         }
-        
-        return <LucideIcons.Circle size={16} />
+
+        return <LucideIcons.Circle size={16}/>
     }
 
     const title = board.title || intl.formatMessage({id: 'Sidebar.untitled-board', defaultMessage: '(Untitled Board)'})

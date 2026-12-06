@@ -82,7 +82,10 @@ const FocalboardRouter = (props: Props): JSX.Element => {
         <Router history={browserHistory}>
             <GlobalErrorRedirect/>
             <Switch>
-                <FBRoute exact={true} path='/'>
+                <FBRoute
+                    exact={true}
+                    path='/'
+                >
                     <LandingRedirect/>
                 </FBRoute>
 

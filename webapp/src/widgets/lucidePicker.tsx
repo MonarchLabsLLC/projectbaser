@@ -15,8 +15,8 @@ const LucidePicker: FC<Props> = (props: Props): JSX.Element => {
     const regionalIntl = useIntl()
     const [searchTerm, setSearchTerm] = useState('')
 
-    const filteredIcons = lucideIconList.filter(iconName =>
-        iconName.toLowerCase().includes(searchTerm.toLowerCase())
+    const filteredIcons = lucideIconList.filter((iconName) =>
+        iconName.toLowerCase().includes(searchTerm.toLowerCase()),
     )
 
     const handleIconClick = (iconName: string) => {
@@ -40,8 +40,10 @@ const LucidePicker: FC<Props> = (props: Props): JSX.Element => {
             <div className='lucide-picker-grid'>
                 {filteredIcons.map((iconName) => {
                     const IconComponent = (LucideIcons as any)[iconName]
-                    if (!IconComponent) return null
-                    
+                    if (!IconComponent) {
+                        return null
+                    }
+
                     return (
                         <button
                             key={iconName}
@@ -49,7 +51,7 @@ const LucidePicker: FC<Props> = (props: Props): JSX.Element => {
                             onClick={() => handleIconClick(iconName)}
                             title={iconName}
                         >
-                            <IconComponent size={20} />
+                            <IconComponent size={20}/>
                         </button>
                     )
                 })}

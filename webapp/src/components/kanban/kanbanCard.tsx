@@ -17,12 +17,13 @@ import {
     Wifi, Bluetooth, Battery, Cpu, HardDrive, Monitor, Printer, Smartphone,
     Tablet, Watch, Play, Pause, StopCircle, SkipForward, SkipBack,
     Volume, VolumeX, Sun, Moon, Cloud, CloudRain, Wind, Thermometer,
+
     // Additional icons from emoji mapping
     Hand, Move, CheckCircle2, AlertTriangle, Flame, Sparkles, CalendarDays,
     CalendarCheck, BarChart3, TrendingDown, Film, Sliders, Glasses,
     BookOpen, Laptop, Key, Trash2, Edit3, Banknote, PenTool, Microscope,
     Compass, Mountain, PartyPopper, Car, Inbox, Timer, Hourglass,
-    FolderOpen, Rocket, Handshake, TestTube, Building, Plug, Frame, 
+    FolderOpen, Rocket, Handshake, TestTube, Building, Plug, Frame,
     CloudRainWind, Trees, Bug, Bird, Cat, Construction,
 } from 'lucide-react'
 
@@ -45,27 +46,169 @@ import CardActionsMenuIcon from '../cardActionsMenu/cardActionsMenuIcon'
 import {convertEmojiToLucideIcon} from '../../lucideIconList'
 
 const LucideIcons: Record<string, any> = {
-    Circle, CheckSquare, Calendar, Clock, FileText, Image, Link, Tag, User, Users,
-    Folder, File, Archive, Bookmark, Bell, Flag, Star, Heart, Target, TrendingUp,
-    BarChart, PieChart, Activity, Briefcase, ShoppingCart, DollarSign, CreditCard,
-    MapPin, Globe, Mail, Phone, MessageSquare, Send, Paperclip, Download, Upload,
-    Settings, Wrench, Search, Filter, Eye, Lock, Unlock, Shield, AlertCircle,
-    CheckCircle, XCircle, Info, HelpCircle, Home, Menu, ChevronRight, ChevronDown,
-    Plus, Minus, X, Check, Edit, Trash, Copy, Clipboard, Share, ExternalLink,
-    Zap, Code, Terminal, Box, Package, Layers, Grid, List, LayoutGrid, Columns,
-    AlignLeft, AlignCenter, AlignRight, AlignJustify, Bold, Italic, Underline,
-    Hash, AtSign, Percent, Smile, ThumbsUp, Award, Gift, Trophy, Lightbulb,
-    Book, GraduationCap, Palette, Music, Video, Camera, Mic, Speaker,
-    Wifi, Bluetooth, Battery, Cpu, HardDrive, Monitor, Printer, Smartphone,
-    Tablet, Watch, Play, Pause, StopCircle, SkipForward, SkipBack,
-    Volume, VolumeX, Sun, Moon, Cloud, CloudRain, Wind, Thermometer,
+    Circle,
+    CheckSquare,
+    Calendar,
+    Clock,
+    FileText,
+    Image,
+    Link,
+    Tag,
+    User,
+    Users,
+    Folder,
+    File,
+    Archive,
+    Bookmark,
+    Bell,
+    Flag,
+    Star,
+    Heart,
+    Target,
+    TrendingUp,
+    BarChart,
+    PieChart,
+    Activity,
+    Briefcase,
+    ShoppingCart,
+    DollarSign,
+    CreditCard,
+    MapPin,
+    Globe,
+    Mail,
+    Phone,
+    MessageSquare,
+    Send,
+    Paperclip,
+    Download,
+    Upload,
+    Settings,
+    Wrench,
+    Search,
+    Filter,
+    Eye,
+    Lock,
+    Unlock,
+    Shield,
+    AlertCircle,
+    CheckCircle,
+    XCircle,
+    Info,
+    HelpCircle,
+    Home,
+    Menu,
+    ChevronRight,
+    ChevronDown,
+    Plus,
+    Minus,
+    X,
+    Check,
+    Edit,
+    Trash,
+    Copy,
+    Clipboard,
+    Share,
+    ExternalLink,
+    Zap,
+    Code,
+    Terminal,
+    Box,
+    Package,
+    Layers,
+    Grid,
+    List,
+    LayoutGrid,
+    Columns,
+    AlignLeft,
+    AlignCenter,
+    AlignRight,
+    AlignJustify,
+    Bold,
+    Italic,
+    Underline,
+    Hash,
+    AtSign,
+    Percent,
+    Smile,
+    ThumbsUp,
+    Award,
+    Gift,
+    Trophy,
+    Lightbulb,
+    Book,
+    GraduationCap,
+    Palette,
+    Music,
+    Video,
+    Camera,
+    Mic,
+    Speaker,
+    Wifi,
+    Bluetooth,
+    Battery,
+    Cpu,
+    HardDrive,
+    Monitor,
+    Printer,
+    Smartphone,
+    Tablet,
+    Watch,
+    Play,
+    Pause,
+    StopCircle,
+    SkipForward,
+    SkipBack,
+    Volume,
+    VolumeX,
+    Sun,
+    Moon,
+    Cloud,
+    CloudRain,
+    Wind,
+    Thermometer,
+
     // Additional icons from emoji mapping
-    Hand, Move, CheckCircle2, AlertTriangle, Flame, Sparkles, CalendarDays,
-    CalendarCheck, BarChart3, TrendingDown, Film, Sliders, Glasses,
-    BookOpen, Laptop, Key, Trash2, Edit3, Banknote, PenTool, Microscope,
-    Compass, Mountain, PartyPopper, Car, Inbox, Timer, Hourglass,
-    FolderOpen, Rocket, Handshake, TestTube, Building, Plug, Frame,
-    CloudRainWind, Trees, Bug, Bird, Cat, Construction,
+    Hand,
+    Move,
+    CheckCircle2,
+    AlertTriangle,
+    Flame,
+    Sparkles,
+    CalendarDays,
+    CalendarCheck,
+    BarChart3,
+    TrendingDown,
+    Film,
+    Sliders,
+    Glasses,
+    BookOpen,
+    Laptop,
+    Key,
+    Trash2,
+    Edit3,
+    Banknote,
+    PenTool,
+    Microscope,
+    Compass,
+    Mountain,
+    PartyPopper,
+    Car,
+    Inbox,
+    Timer,
+    Hourglass,
+    FolderOpen,
+    Rocket,
+    Handshake,
+    TestTube,
+    Building,
+    Plug,
+    Frame,
+    CloudRainWind,
+    Trees,
+    Bug,
+    Bird,
+    Cat,
+    Construction,
 }
 
 export const OnboardingCardClassName = 'onboardingCard'
@@ -97,7 +240,7 @@ const KanbanCard = (props: Props) => {
     // Disable react-dnd's default drag preview (prevent ghost card)
     React.useEffect(() => {
         if (preview) {
-            preview(getEmptyImage(), { captureDraggingState: true })
+            preview(getEmptyImage(), {captureDraggingState: true})
         }
     }, [preview])
 
@@ -105,37 +248,39 @@ const KanbanCard = (props: Props) => {
     const dragStateRef = React.useRef<{
         lastX: number
         floatingElement: HTMLElement | null
-    }>({ lastX: 0, floatingElement: null })
+    }>({lastX: 0, floatingElement: null})
 
     // Create custom floating drag preview with directional tilt
     const handleDragStart = useCallback((e: React.DragEvent<HTMLDivElement>) => {
-        if (!cardRef.current) return
-        
+        if (!cardRef.current) {
+            return
+        }
+
         // Track initial position
         dragStateRef.current.lastX = e.clientX
-        
+
         // Create an invisible 1x1 element to completely hide default drag ghost
         const invisibleDiv = document.createElement('div')
         invisibleDiv.style.cssText = 'position: absolute; width: 1px; height: 1px; opacity: 0;'
         document.body.appendChild(invisibleDiv)
-        
+
         // Set the invisible element as drag image to hide browser's ghost
         if (e.dataTransfer) {
             e.dataTransfer.effectAllowed = 'move'
             e.dataTransfer.setDragImage(invisibleDiv, 0, 0)
         }
-        
+
         // Remove invisible element after a moment
         setTimeout(() => {
             if (invisibleDiv.parentElement) {
                 document.body.removeChild(invisibleDiv)
             }
         }, 0)
-        
+
         // Create floating element that follows cursor
         const floatingCard = cardRef.current.cloneNode(true) as HTMLElement
         floatingCard.id = 'drag-preview-floating'
-        floatingCard.className = floatingCard.className + ' floating-drag-preview'
+        floatingCard.className += ' floating-drag-preview'
         floatingCard.style.cssText = `
             position: fixed;
             left: ${e.clientX}px;
@@ -148,7 +293,7 @@ const KanbanCard = (props: Props) => {
             z-index: 10000;
             width: ${cardRef.current.offsetWidth}px;
         `
-        
+
         document.body.appendChild(floatingCard)
         dragStateRef.current.floatingElement = floatingCard
     }, [])
@@ -156,20 +301,24 @@ const KanbanCard = (props: Props) => {
     // Update position and tilt based on drag direction
     const handleDrag = useCallback((e: React.DragEvent<HTMLDivElement>) => {
         const floatingEl = dragStateRef.current.floatingElement
-        if (!floatingEl) return
-        
+        if (!floatingEl) {
+            return
+        }
+
         // Skip if coordinates are 0 (happens at the end of drag)
-        if (e.clientX === 0 && e.clientY === 0) return
-        
+        if (e.clientX === 0 && e.clientY === 0) {
+            return
+        }
+
         const deltaX = e.clientX - dragStateRef.current.lastX
-        
+
         // Only update if we have valid movement
         if (Math.abs(deltaX) > 0) {
             dragStateRef.current.lastX = e.clientX
-            
+
             // Determine rotation based on horizontal movement direction
             const rotation = deltaX > 0 ? 5 : -5
-            
+
             // Update position and rotation
             floatingEl.style.left = `${e.clientX}px`
             floatingEl.style.top = `${e.clientY}px`
@@ -276,7 +425,7 @@ const KanbanCard = (props: Props) => {
                             {(() => {
                                 const iconName = convertEmojiToLucideIcon(card.fields.icon)
                                 const IconComponent = LucideIcons[iconName]
-                                return IconComponent ? <IconComponent size={16} /> : <LucideIcons.Circle size={16} />
+                                return IconComponent ? <IconComponent size={16}/> : <LucideIcons.Circle size={16}/>
                             })()}
                         </div>
                     ) : undefined }
