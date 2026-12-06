@@ -1,9 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {Board} from '../../src/blocks/board'
-import {UserConfigPatch} from '../../src/user'
-import {versionProperty} from '../../src/store/users'
+import type {Board} from '../../src/blocks/board'
+import type {UserConfigPatch} from '../../src/user'
 
 Cypress.Commands.add('apiRegisterUser', (data: Cypress.UserData, token?: string, failOnError?: boolean) => {
     return cy.request({
@@ -92,7 +91,7 @@ Cypress.Commands.add('apiSkipTour', (userID: string) => {
     const body: UserConfigPatch = {
         updatedFields: {
             welcomePageViewed: '1',
-            [versionProperty]: 'true',
+            version72MessageCanceled: 'true',
         },
     }
 
