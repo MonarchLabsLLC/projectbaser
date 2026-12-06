@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'https://projectbaser.com'
@@ -228,6 +228,13 @@ class Page(HTMLParser):
 
 
 def decorate(source, locale, route):
+    def localize_boards_link(match):
+        parts = urlsplit(unescape(match[1]))
+        query = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True) if key != 'lang']
+        query.append(('lang', locale))
+        return 'href="' + escape(urlunsplit(parts._replace(query=urlencode(query))), quote=True) + '"'
+
+    source = re.sub(r'href="(https://go\.pipeleads\.ai/pm/boards(?:[?#][^"]*)?)"', localize_boards_link, source)
     alternates = [f'<link rel="alternate" hreflang="{TAGS[code]}" href="{HOST}{locale_route(code, route)}">' for code in LOCALES]
     alternates.append(f'<link rel="alternate" hreflang="x-default" href="{HOST}{route}">')
     links = ''.join(f'<a href="{locale_route(code, route)}" lang="{TAGS[code]}" hreflang="{TAGS[code]}" data-language="{code}">{FLAGS[code]} {name}</a>' for code, name in LOCALES.items())

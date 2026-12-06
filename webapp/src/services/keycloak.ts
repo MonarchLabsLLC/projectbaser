@@ -50,6 +50,22 @@ export const initKeycloak = async (): Promise<boolean> => {
     }
 }
 
+const publicLoginLanguages = ['en', 'fr', 'es', 'de', 'it']
+
+function loginLanguage(): string | undefined {
+    const requested = new URLSearchParams(window.location.search).get('lang')
+    if (requested && publicLoginLanguages.includes(requested)) {
+        return requested
+    }
+
+    try {
+        const saved = localStorage.getItem('projectbaser-public-language')
+        return saved && publicLoginLanguages.includes(saved) ? saved : undefined
+    } catch {
+        return undefined
+    }
+}
+
 /**
  * Login via Keycloak - redirects to Keycloak login page. A local return path
  * is used only to keep a short-lived workspace launch code in the URL.
@@ -58,6 +74,7 @@ export const keycloakLogin = (redirectPath?: string): void => {
     const safePath = redirectPath && redirectPath.startsWith('/') && !redirectPath.startsWith('//') ? redirectPath : '/'
     keycloak.login({
         redirectUri: window.location.origin + safePath,
+        locale: loginLanguage(),
     })
 }
 
