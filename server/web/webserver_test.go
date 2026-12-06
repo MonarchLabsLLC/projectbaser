@@ -1,12 +1,48 @@
 package web
 
 import (
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 )
+
+func TestLocalizedMarketingRoutes(t *testing.T) {
+	root := t.TempDir()
+	landing := filepath.Join(root, "static", "landing")
+	require.NoError(t, os.MkdirAll(landing, 0755))
+	require.NoError(t, os.WriteFile(filepath.Join(root, "index.html"), []byte("<html>app</html>"), 0600))
+	require.NoError(t, os.WriteFile(filepath.Join(landing, "fr.html"), []byte(`<html lang="fr"></html>`), 0600))
+	require.NoError(t, os.WriteFile(filepath.Join(landing, "robots.txt"), []byte("Sitemap: https://projectbaser.com/sitemap.xml"), 0600))
+	require.NoError(t, os.WriteFile(filepath.Join(landing, "sitemap.xml"), []byte("<urlset/>"), 0600))
+	ws := NewServer(root, "https://projectbaser.com", -1, false, true, &mlog.Logger{})
+	ws.registerRoutes()
+
+	for _, test := range []struct {
+		host, path, contents, language string
+	}{
+		{"projectbaser.com", "/fr/", `lang="fr"`, "fr"},
+		{"www.projectbaser.com", "/robots.txt", "Sitemap: https://projectbaser.com/sitemap.xml", ""},
+		{"projectbaser.com", "/sitemap.xml", "<urlset/>", ""},
+		{"tenant.example.org", "/fr/", "<html>app</html>", ""},
+		{"tenant.projectbaser.com", "/robots.txt", "<html>app</html>", ""},
+		{"tenant.projectbaser.com", "/sitemap.xml", "<html>app</html>", ""},
+	} {
+		t.Run(test.host+test.path, func(t *testing.T) {
+			request := httptest.NewRequest(http.MethodGet, "https://"+test.host+test.path, nil)
+			response := httptest.NewRecorder()
+			ws.Router().ServeHTTP(response, request)
+			require.Equal(t, http.StatusOK, response.Code)
+			require.Equal(t, test.language, response.Header().Get("Content-Language"))
+			require.Contains(t, response.Body.String(), test.contents)
+		})
+	}
+}
 
 func Test_NewServer(t *testing.T) {
 	tests := []struct {

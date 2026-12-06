@@ -3,6 +3,7 @@ package web
 import (
         "errors"
         "fmt"
+        "net"
         "net/http"
         "net/url"
         "os"
@@ -85,16 +86,32 @@ func (ws *Server) AddRoutes(rs RoutedService) {
 }
 
 func (ws *Server) registerRoutes() {
-        // Only the four explicit product language URLs serve localized marketing.
+        marketingHost := func(r *http.Request, _ *mux.RouteMatch) bool {
+                hostname := r.Host
+                if host, _, err := net.SplitHostPort(hostname); err == nil {
+                        hostname = host
+                }
+                hostname = strings.ToLower(hostname)
+                return hostname == "projectbaser.com" || hostname == "www.projectbaser.com"
+        }
+        marketingFile := func(file string) http.HandlerFunc {
+                return func(w http.ResponseWriter, r *http.Request) {
+                        w.Header().Set("Cache-Control", "public, max-age=300")
+                        http.ServeFile(w, r, filepath.Join(ws.rootPath, "static", "landing", file))
+                }
+        }
+        for _, file := range []string{"robots.txt", "sitemap.xml"} {
+                ws.Router().MatcherFunc(marketingHost).Path("/"+file).HandlerFunc(marketingFile(file)).Methods("GET", "HEAD")
+        }
         for _, code := range []string{"fr", "es", "de", "it"} {
                 locale := code
+                file := marketingFile(locale + ".html")
                 serve := func(w http.ResponseWriter, r *http.Request) {
                         w.Header().Set("Content-Language", locale)
-                        w.Header().Set("Cache-Control", "public, max-age=300")
-                        http.ServeFile(w, r, filepath.Join(ws.rootPath, "static", "landing", locale+".html"))
+                        file(w, r)
                 }
-                ws.Router().HandleFunc("/"+locale, serve).Methods("GET", "HEAD")
-                ws.Router().HandleFunc("/"+locale+"/", serve).Methods("GET", "HEAD")
+                ws.Router().MatcherFunc(marketingHost).Path("/"+locale).HandlerFunc(serve).Methods("GET", "HEAD")
+                ws.Router().MatcherFunc(marketingHost).Path("/"+locale+"/").HandlerFunc(serve).Methods("GET", "HEAD")
         }
         // Serve static files with no-cache headers to prevent aggressive browser caching
         staticHandler := http.StripPrefix(ws.basePrefix+"/static/", http.FileServer(http.Dir(filepath.Join(ws.rootPath, "static"))))

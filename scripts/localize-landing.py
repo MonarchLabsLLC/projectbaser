@@ -220,6 +220,25 @@ def decorate(source, locale, route):
     nav = f'<nav aria-label="{LANGUAGE_LABELS[locale]}" style="padding:1rem;text-align:center">{links}</nav>'
     return source.replace("</head>", "\n".join(alternates)+"\n</head>", 1).replace("</body>", nav+"\n</body>", 1)
 
+def write_sitemap(public):
+    home_pages = {code: HOST + locale_route(code, "/") for code in LOCALES}
+    alternates = {**home_pages, "x-default": home_pages["en"]}
+    alternate_links = "\n".join(
+        f'    <xhtml:link rel="alternate" hreflang="{code}" href="{url}" />'
+        for code, url in alternates.items()
+    )
+    entries = "\n".join(
+        f"  <url>\n    <loc>{url}</loc>\n{alternate_links}\n  </url>"
+        for url in home_pages.values()
+    )
+    (public / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + entries + "\n</urlset>\n",
+        encoding="utf-8",
+    )
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--extract", type=Path)
@@ -234,6 +253,7 @@ def main():
         page=re.sub(r'(?<=[\x22\x27( ])\./', "/static/landing/", source)
         rendered=Page(page,"/",locale,catalog,{"/"}).html()
         (public/f"{locale}.html").write_text(decorate(rendered,locale,"/"))
+    write_sitemap(public)
 
 if __name__=="__main__":
     main()

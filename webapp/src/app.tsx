@@ -38,6 +38,17 @@ const App = (props: Props): JSX.Element => {
     }, [])
 
     useEffect(() => {
+        const doc = document.documentElement
+        const previous = {lang: doc.lang, dir: doc.dir}
+        doc.lang = language.replaceAll('_', '-')
+        doc.dir = /^(ar|fa|he|ur)([-_]|$)/i.test(language) ? 'rtl' : 'ltr'
+        return () => {
+            doc.lang = previous.lang
+            doc.dir = previous.dir
+        }
+    }, [language])
+
+    useEffect(() => {
         if (me) {
             TelemetryClient.setUser(me)
         }
@@ -60,7 +71,7 @@ const App = (props: Props): JSX.Element => {
                 })
                 if (!response.ok) return
                 const {uiLocale} = await response.json()
-                const lang = typeof uiLocale === 'string' && uiLocale.split('-')[0]
+                const lang = typeof uiLocale === 'string' ? uiLocale.split('-')[0] : ''
                 if (!controller.signal.aborted && current === getKeycloakToken() && ['en', 'fr', 'es', 'de', 'it'].includes(lang)) {
                     dispatch(setLanguage(lang))
                 }
