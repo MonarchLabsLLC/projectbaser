@@ -50,12 +50,20 @@ func TestLogin(t *testing.T) {
 
 	for _, test := range testcases {
 		t.Run(test.title, func(t *testing.T) {
+			if test.email != "" && !test.isError {
+				login, err := th.App.LoginWithTeam(test.userName, test.email, test.password, test.mfa)
+				require.NoError(t, err)
+				require.NotEmpty(t, login.Token)
+				require.Equal(t, "fixture-team", login.TeamID)
+				return
+			}
+
 			token, err := th.App.Login(test.userName, test.email, test.password, test.mfa)
 			if test.isError {
 				require.Error(t, err)
 			} else {
 				require.NoError(t, err)
-				require.NotNil(t, token)
+				require.NotEmpty(t, token)
 			}
 		})
 	}

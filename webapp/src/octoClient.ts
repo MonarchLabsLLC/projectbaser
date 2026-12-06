@@ -77,9 +77,11 @@ class OctoClient {
      * Handle 401 Unauthorized responses by clearing session and triggering re-auth.
      * This prevents the refresh loop issue when Keycloak offline sessions expire.
      */
-    private handleUnauthorized(): void {
-        if (isRedirectingToAuth) {
-            return // Prevent multiple redirects
+    private handleUnauthorized(authorization: string | null): void {
+        // Only the still-active session whose bearer was rejected should sign out.
+        const token = this.token
+        if (isRedirectingToAuth || !token || authorization !== `Bearer ${token}`) {
+            return
         }
 
         isRedirectingToAuth = true
@@ -103,10 +105,18 @@ class OctoClient {
         const response = await fetch(url, options)
 
         if (response.status === 401) {
-            this.handleUnauthorized()
+            this.handleUnauthorized(new Headers(options?.headers).get('Authorization'))
         }
 
         return response
+    }
+
+    private rememberSessionTeam(teamId?: string): void {
+        if (teamId) {
+            localStorage.setItem('focalboardTeamId', teamId)
+            UserSettings.setLastTeamID(teamId)
+            this.teamId = teamId
+        }
     }
 
     async login(username: string, password: string): Promise<boolean> {
@@ -121,9 +131,10 @@ class OctoClient {
             return false
         }
 
-        const responseJson = (await this.getJson(response, {})) as {token?: string}
+        const responseJson = (await this.getJson(response, {})) as {token?: string, teamId?: string}
         if (responseJson.token) {
             localStorage.setItem('focalboardSessionId', responseJson.token)
+            this.rememberSessionTeam(responseJson.teamId)
             return true
         }
         return false
@@ -173,11 +184,7 @@ class OctoClient {
         if (responseJson.token && responseJson.user) {
             // Store the new session token
             localStorage.setItem('focalboardSessionId', responseJson.token)
-            if (responseJson.teamId) {
-                localStorage.setItem('focalboardTeamId', responseJson.teamId)
-                UserSettings.setLastTeamID(responseJson.teamId)
-                this.teamId = responseJson.teamId
-            }
+            this.rememberSessionTeam(responseJson.teamId)
             return {
                 token: responseJson.token,
                 user: responseJson.user,
@@ -737,13 +744,13 @@ class OctoClient {
         delete headers['Content-Type']
 
         xhr.setRequestHeader('Accept', 'application/json')
-        xhr.setRequestHeader('Authorization', this.token ? 'Bearer ' + this.token : '')
+        xhr.setRequestHeader('Authorization', headers.Authorization)
         xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest')
 
         // Handle 401 in XHR response
         xhr.onload = () => {
             if (xhr.status === 401) {
-                this.handleUnauthorized()
+                this.handleUnauthorized(headers.Authorization)
             }
         }
 

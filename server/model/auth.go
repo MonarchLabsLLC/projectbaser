@@ -58,6 +58,8 @@ type LoginResponse struct {
 	// Session token
 	// required: true
 	Token string `json:"token"`
+	// Primary workspace assigned by the server to this session.
+	TeamID string `json:"teamId,omitempty"`
 }
 
 func LoginResponseFromJSON(data io.Reader) (*LoginResponse, error) {

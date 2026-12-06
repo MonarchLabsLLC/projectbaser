@@ -78,15 +78,24 @@ func (a *App) GetUsersList(userIDs []string) ([]*model.User, error) {
         return users, nil
 }
 
-// Login create a new user session if the authentication data is valid.
+// Login creates a session and returns its token.
 func (a *App) Login(username, email, password, mfaToken string) (string, error) {
+	login, err := a.LoginWithTeam(username, email, password, mfaToken)
+	if err != nil {
+		return "", err
+	}
+	return login.Token, nil
+}
+
+// LoginWithTeam returns the primary workspace assigned to the new native session.
+func (a *App) LoginWithTeam(username, email, password, mfaToken string) (*model.LoginResponse, error) {
         var user *model.User
         if username != "" {
                 var err error
                 user, err = a.store.GetUserByUsername(username)
                 if err != nil && !model.IsErrNotFound(err) {
                         a.metrics.IncrementLoginFailCount(1)
-                        return "", errors.Wrap(err, "invalid username or password")
+                        return nil, errors.Wrap(err, "invalid username or password")
                 }
         }
 
@@ -95,19 +104,19 @@ func (a *App) Login(username, email, password, mfaToken string) (string, error) 
                 user, err = a.store.GetUserByEmail(email)
                 if err != nil && model.IsErrNotFound(err) {
                         a.metrics.IncrementLoginFailCount(1)
-                        return "", errors.Wrap(err, "invalid username or password")
+                        return nil, errors.Wrap(err, "invalid username or password")
                 }
         }
 
         if user == nil {
                 a.metrics.IncrementLoginFailCount(1)
-                return "", errors.New("invalid username or password")
+                return nil, errors.New("invalid username or password")
         }
 
         if !auth.ComparePassword(user.Password, password) {
                 a.metrics.IncrementLoginFailCount(1)
                 a.logger.Debug("Invalid password for user", mlog.String("userID", user.ID))
-                return "", errors.New("invalid username or password")
+                return nil, errors.New("invalid username or password")
         }
 
         authService := user.AuthService
@@ -121,7 +130,7 @@ func (a *App) Login(username, email, password, mfaToken string) (string, error) 
                 a.logger.Warn("User has no team assigned, cannot login", 
                         mlog.String("userID", user.ID),
                         mlog.Err(err))
-                return "", errors.New("User is not assigned to any team. Please contact support.")
+                return nil, errors.New("User is not assigned to any team. Please contact support.")
         }
 
         session := model.Session{
@@ -135,7 +144,7 @@ func (a *App) Login(username, email, password, mfaToken string) (string, error) 
         }
         err = a.store.CreateSession(&session)
         if err != nil {
-                return "", errors.Wrap(err, "unable to create session")
+                return nil, errors.Wrap(err, "unable to create session")
         }
 
         a.metrics.IncrementLoginCount(1)
@@ -145,7 +154,7 @@ func (a *App) Login(username, email, password, mfaToken string) (string, error) 
                 mlog.String("teamID", team.ID))
 
         // TODO: MFA verification
-        return session.Token, nil
+        return &model.LoginResponse{Token: session.Token, TeamID: team.ID}, nil
 }
 
 // Logout invalidates the user session.

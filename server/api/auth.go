@@ -84,12 +84,12 @@ func (a *API) handleLogin(w http.ResponseWriter, r *http.Request) {
 	auditRec.AddMeta("type", loginData.Type)
 
 	if loginData.Type == "normal" {
-		token, err := a.app.Login(loginData.Username, loginData.Email, loginData.Password, loginData.MfaToken)
+		login, err := a.app.LoginWithTeam(loginData.Username, loginData.Email, loginData.Password, loginData.MfaToken)
 		if err != nil {
 			a.errorResponse(w, r, model.NewErrUnauthorized("incorrect login"))
 			return
 		}
-		json, err := json.Marshal(model.LoginResponse{Token: token})
+		json, err := json.Marshal(login)
 		if err != nil {
 			a.errorResponse(w, r, err)
 			return
