@@ -1,8 +1,8 @@
 package integrationtests
 
 import (
+	"fmt"
 	"math"
-	"os"
 	"strconv"
 	"testing"
 
@@ -18,15 +18,37 @@ var (
 )
 
 func setupTestHelperForCompliance(t *testing.T, complianceLicense bool) (*TestHelper, Clients) {
-	os.Setenv("FOCALBOARD_UNIT_TESTING_COMPLIANCE", strconv.FormatBool(complianceLicense))
+	t.Setenv("FOCALBOARD_UNIT_TESTING_COMPLIANCE", strconv.FormatBool(complianceLicense))
 
 	th := SetupTestHelperPluginMode(t)
 	clients := setupClients(th)
 
-	th.Client = clients.TeamMember
-	th.Client2 = clients.TeamMember
-
 	return th, clients
+}
+
+// Seed the history through the application. The compliance requests below exercise
+// the real plugin authentication, license and system permission checks.
+func createComplianceBoards(th *TestHelper, count int) []*model.Board {
+	th.T.Helper()
+	boards := make([]*model.Board, 0, count)
+	for i := 0; i < count; i++ {
+		board, err := th.Server.App().CreateBoard(&model.Board{TeamID: testTeamID, Type: model.BoardTypeOpen}, userTeamMember, true)
+		require.NoError(th.T, err)
+		boards = append(boards, board)
+	}
+	return boards
+}
+
+func createComplianceCards(th *TestHelper, count int) (*model.Board, []*model.Card) {
+	th.T.Helper()
+	board := createComplianceBoards(th, 1)[0]
+	cards := make([]*model.Card, 0, count)
+	for i := 0; i < count; i++ {
+		card, err := th.Server.App().CreateCard(&model.Card{Title: fmt.Sprintf("test card %d", i+1)}, board.ID, userTeamMember, true)
+		require.NoError(th.T, err)
+		cards = append(cards, card)
+	}
+	return board, cards
 }
 
 func TestGetBoardsForCompliance(t *testing.T) {
@@ -34,7 +56,7 @@ func TestGetBoardsForCompliance(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, false)
 		defer th.TearDown()
 
-		_ = th.CreateBoards(testTeamID, model.BoardTypeOpen, 2)
+		createComplianceBoards(th, 2)
 
 		bcr, resp := clients.Admin.GetBoardsForCompliance(testTeamID, 0, 0)
 
@@ -46,8 +68,7 @@ func TestGetBoardsForCompliance(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, true)
 		defer th.TearDown()
 
-		_ = th.CreateBoards(testTeamID, model.BoardTypeOpen, 2)
-		th.Logout(th.Client)
+		createComplianceBoards(th, 2)
 
 		bcr, resp := clients.Anon.GetBoardsForCompliance(testTeamID, 0, 0)
 
@@ -59,7 +80,7 @@ func TestGetBoardsForCompliance(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, true)
 		defer th.TearDown()
 
-		_ = th.CreateBoards(testTeamID, model.BoardTypeOpen, 2)
+		createComplianceBoards(th, 2)
 
 		bcr, resp := clients.TeamMember.GetBoardsForCompliance(testTeamID, 0, 0)
 
@@ -72,7 +93,7 @@ func TestGetBoardsForCompliance(t *testing.T) {
 		defer th.TearDown()
 
 		const count = 10
-		_ = th.CreateBoards(testTeamID, model.BoardTypeOpen, count)
+		createComplianceBoards(th, count)
 
 		bcr, resp := clients.Admin.GetBoardsForCompliance(testTeamID, 0, 0)
 		th.CheckOK(resp)
@@ -86,7 +107,7 @@ func TestGetBoardsForCompliance(t *testing.T) {
 
 		const count = 20
 		const perPage = 3
-		_ = th.CreateBoards(testTeamID, model.BoardTypeOpen, count)
+		createComplianceBoards(th, count)
 
 		boards := make([]*model.Board, 0, count)
 		page := 0
@@ -107,7 +128,7 @@ func TestGetBoardsForCompliance(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, true)
 		defer th.TearDown()
 
-		_ = th.CreateBoards(testTeamID, model.BoardTypeOpen, 2)
+		createComplianceBoards(th, 2)
 
 		bcr, resp := clients.Admin.GetBoardsForCompliance(utils.NewID(utils.IDTypeTeam), 0, 0)
 
@@ -121,7 +142,7 @@ func TestGetBoardsComplianceHistory(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, false)
 		defer th.TearDown()
 
-		_ = th.CreateBoards(testTeamID, model.BoardTypeOpen, 2)
+		createComplianceBoards(th, 2)
 
 		bchr, resp := clients.Admin.GetBoardsComplianceHistory(utils.GetMillis()-OneDay, true, testTeamID, 0, 0)
 
@@ -133,8 +154,7 @@ func TestGetBoardsComplianceHistory(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, true)
 		defer th.TearDown()
 
-		_ = th.CreateBoards(testTeamID, model.BoardTypeOpen, 2)
-		th.Logout(th.Client)
+		createComplianceBoards(th, 2)
 
 		bchr, resp := clients.Anon.GetBoardsComplianceHistory(utils.GetMillis()-OneDay, true, testTeamID, 0, 0)
 
@@ -146,7 +166,7 @@ func TestGetBoardsComplianceHistory(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, true)
 		defer th.TearDown()
 
-		_ = th.CreateBoards(testTeamID, model.BoardTypeOpen, 2)
+		createComplianceBoards(th, 2)
 
 		bchr, resp := clients.TeamMember.GetBoardsComplianceHistory(utils.GetMillis()-OneDay, true, testTeamID, 0, 0)
 
@@ -159,15 +179,10 @@ func TestGetBoardsComplianceHistory(t *testing.T) {
 		defer th.TearDown()
 
 		const count = 10
-		boards := th.CreateBoards(testTeamID, model.BoardTypeOpen, count)
+		boards := createComplianceBoards(th, count)
 
-		deleted, resp := th.Client.DeleteBoard(boards[0].ID)
-		th.CheckOK(resp)
-		require.True(t, deleted)
-
-		deleted, resp = th.Client.DeleteBoard(boards[1].ID)
-		th.CheckOK(resp)
-		require.True(t, deleted)
+		require.NoError(t, th.Server.App().DeleteBoard(boards[0].ID, userTeamMember))
+		require.NoError(t, th.Server.App().DeleteBoard(boards[1].ID, userTeamMember))
 
 		bchr, resp := clients.Admin.GetBoardsComplianceHistory(utils.GetMillis()-OneDay, false, testTeamID, 0, 0)
 		th.CheckOK(resp)
@@ -180,15 +195,10 @@ func TestGetBoardsComplianceHistory(t *testing.T) {
 		defer th.TearDown()
 
 		const count = 10
-		boards := th.CreateBoards(testTeamID, model.BoardTypeOpen, count)
+		boards := createComplianceBoards(th, count)
 
-		deleted, resp := th.Client.DeleteBoard(boards[0].ID)
-		th.CheckOK(resp)
-		require.True(t, deleted)
-
-		deleted, resp = th.Client.DeleteBoard(boards[1].ID)
-		th.CheckOK(resp)
-		require.True(t, deleted)
+		require.NoError(t, th.Server.App().DeleteBoard(boards[0].ID, userTeamMember))
+		require.NoError(t, th.Server.App().DeleteBoard(boards[1].ID, userTeamMember))
 
 		bchr, resp := clients.Admin.GetBoardsComplianceHistory(utils.GetMillis()-OneDay, true, testTeamID, 0, 0)
 		th.CheckOK(resp)
@@ -202,7 +212,7 @@ func TestGetBoardsComplianceHistory(t *testing.T) {
 
 		const count = 20
 		const perPage = 3
-		_ = th.CreateBoards(testTeamID, model.BoardTypeOpen, count)
+		createComplianceBoards(th, count)
 
 		boardHistory := make([]*model.BoardHistory, 0, count)
 		page := 0
@@ -223,7 +233,7 @@ func TestGetBoardsComplianceHistory(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, true)
 		defer th.TearDown()
 
-		_ = th.CreateBoards(testTeamID, model.BoardTypeOpen, 2)
+		createComplianceBoards(th, 2)
 
 		bchr, resp := clients.Admin.GetBoardsComplianceHistory(utils.GetMillis()-OneDay, true, utils.NewID(utils.IDTypeTeam), 0, 0)
 
@@ -237,7 +247,7 @@ func TestGetBlocksComplianceHistory(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, false)
 		defer th.TearDown()
 
-		board, _ := th.CreateBoardAndCards(testTeamID, model.BoardTypeOpen, 2)
+		board, _ := createComplianceCards(th, 2)
 
 		bchr, resp := clients.Admin.GetBlocksComplianceHistory(utils.GetMillis()-OneDay, true, testTeamID, board.ID, 0, 0)
 
@@ -249,7 +259,7 @@ func TestGetBlocksComplianceHistory(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, true)
 		defer th.TearDown()
 
-		board, _ := th.CreateBoardAndCards(testTeamID, model.BoardTypeOpen, 2)
+		board, _ := createComplianceCards(th, 2)
 
 		bchr, resp := clients.Anon.GetBlocksComplianceHistory(utils.GetMillis()-OneDay, true, testTeamID, board.ID, 0, 0)
 
@@ -261,7 +271,7 @@ func TestGetBlocksComplianceHistory(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, true)
 		defer th.TearDown()
 
-		board, _ := th.CreateBoardAndCards(testTeamID, model.BoardTypeOpen, 2)
+		board, _ := createComplianceCards(th, 2)
 
 		bchr, resp := clients.TeamMember.GetBlocksComplianceHistory(utils.GetMillis()-OneDay, true, testTeamID, board.ID, 0, 0)
 
@@ -274,15 +284,10 @@ func TestGetBlocksComplianceHistory(t *testing.T) {
 		defer th.TearDown()
 
 		const count = 10
-		board, cards := th.CreateBoardAndCards(testTeamID, model.BoardTypeOpen, count)
+		board, cards := createComplianceCards(th, count)
 
-		deleted, resp := th.Client.DeleteBlock(board.ID, cards[0].ID, true)
-		th.CheckOK(resp)
-		require.True(t, deleted)
-
-		deleted, resp = th.Client.DeleteBlock(board.ID, cards[1].ID, true)
-		th.CheckOK(resp)
-		require.True(t, deleted)
+		require.NoError(t, th.Server.App().DeleteBlock(cards[0].ID, userTeamMember))
+		require.NoError(t, th.Server.App().DeleteBlock(cards[1].ID, userTeamMember))
 
 		bchr, resp := clients.Admin.GetBlocksComplianceHistory(utils.GetMillis()-OneDay, false, testTeamID, board.ID, 0, 0)
 		th.CheckOK(resp)
@@ -295,15 +300,10 @@ func TestGetBlocksComplianceHistory(t *testing.T) {
 		defer th.TearDown()
 
 		const count = 10
-		board, cards := th.CreateBoardAndCards(testTeamID, model.BoardTypeOpen, count)
+		board, cards := createComplianceCards(th, count)
 
-		deleted, resp := th.Client.DeleteBlock(board.ID, cards[0].ID, true)
-		th.CheckOK(resp)
-		require.True(t, deleted)
-
-		deleted, resp = th.Client.DeleteBlock(board.ID, cards[1].ID, true)
-		th.CheckOK(resp)
-		require.True(t, deleted)
+		require.NoError(t, th.Server.App().DeleteBlock(cards[0].ID, userTeamMember))
+		require.NoError(t, th.Server.App().DeleteBlock(cards[1].ID, userTeamMember))
 
 		bchr, resp := clients.Admin.GetBlocksComplianceHistory(utils.GetMillis()-OneDay, true, testTeamID, board.ID, 0, 0)
 		th.CheckOK(resp)
@@ -317,7 +317,7 @@ func TestGetBlocksComplianceHistory(t *testing.T) {
 
 		const count = 20
 		const perPage = 3
-		board, _ := th.CreateBoardAndCards(testTeamID, model.BoardTypeOpen, count)
+		board, _ := createComplianceCards(th, count)
 
 		blockHistory := make([]*model.BlockHistory, 0, count)
 		page := 0
@@ -338,7 +338,7 @@ func TestGetBlocksComplianceHistory(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, true)
 		defer th.TearDown()
 
-		board, _ := th.CreateBoardAndCards(testTeamID, model.BoardTypeOpen, 2)
+		board, _ := createComplianceCards(th, 2)
 
 		bchr, resp := clients.Admin.GetBlocksComplianceHistory(utils.GetMillis()-OneDay, true, utils.NewID(utils.IDTypeTeam), board.ID, 0, 0)
 
@@ -350,7 +350,7 @@ func TestGetBlocksComplianceHistory(t *testing.T) {
 		th, clients := setupTestHelperForCompliance(t, true)
 		defer th.TearDown()
 
-		_, _ = th.CreateBoardAndCards(testTeamID, model.BoardTypeOpen, 2)
+		createComplianceCards(th, 2)
 
 		bchr, resp := clients.Admin.GetBlocksComplianceHistory(utils.GetMillis()-OneDay, true, testTeamID, utils.NewID(utils.IDTypeBoard), 0, 0)
 
