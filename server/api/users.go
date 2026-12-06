@@ -193,7 +193,13 @@ func (a *API) handleGetMe(w http.ResponseWriter, r *http.Request) {
 	}
 
 	user.Sanitize(map[string]bool{})
-	userData, err := json.Marshal(user)
+	// Navigation after a page reload must use the authenticated workspace.
+	// The query's teamID only supplies context for the permission fields above.
+	result := struct {
+		*model.User
+		SessionTeamID string `json:"sessionTeamId,omitempty"`
+	}{User: user, SessionTeamID: getTeamID(r)}
+	userData, err := json.Marshal(result)
 	if err != nil {
 		a.errorResponse(w, r, err)
 		return

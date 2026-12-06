@@ -3,18 +3,19 @@
 import {useEffect} from 'react'
 import {useHistory} from 'react-router-dom'
 
-import {getLoggedIn} from '../store/users'
+import {getLoggedIn, getMe} from '../store/users'
 import {useAppSelector} from '../store/hooks'
 import {UserSettings} from '../userSettings'
 
 const LandingRedirect = (): JSX.Element | null => {
     const loggedIn = useAppSelector<boolean|null>(getLoggedIn)
+    const sessionTeamId = useAppSelector(getMe)?.sessionTeamId
     const history = useHistory()
 
     useEffect(() => {
         if (loggedIn === true) {
             // User is logged in, redirect to their team dashboard
-            const teamId = localStorage.getItem('focalboardTeamId') || UserSettings.lastTeamId || '0'
+            const teamId = sessionTeamId || localStorage.getItem('focalboardTeamId') || UserSettings.lastTeamId || '0'
             history.replace(`/team/${teamId}`)
         } else if (loggedIn === false) {
             // User is not logged in, show landing page
@@ -22,7 +23,7 @@ const LandingRedirect = (): JSX.Element | null => {
         }
 
         // If loggedIn is null, we're still checking, so wait
-    }, [loggedIn, history])
+    }, [loggedIn, sessionTeamId, history])
 
     return null
 }

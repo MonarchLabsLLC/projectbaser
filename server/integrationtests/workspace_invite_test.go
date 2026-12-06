@@ -54,6 +54,15 @@ func TestWorkspaceInvitation(t *testing.T) {
 	th.CheckOK(response)
 	require.NotEqual(t, first.SignupToken, team.SignupToken)
 
+	current, err := owner.DoAPIGet("/users/me?teamID=other-team", "")
+	require.NoError(t, err)
+	var me struct {
+		SessionTeamID string `json:"sessionTeamId"`
+	}
+	require.NoError(t, json.NewDecoder(current.Body).Decode(&me))
+	current.Body.Close()
+	require.Equal(t, testTeamID, me.SessionTeamID)
+
 	root, response := member.GetTeam(model.GlobalTeamID)
 	th.CheckOK(response)
 	require.Empty(t, root.SignupToken)

@@ -89,6 +89,11 @@ describe('Login actions', () => {
         cy.get('#login-oldpassword').type(password)
         cy.get('#login-newpassword').type(newPassword)
         cy.get('button').contains('Change password').click()
+        // The authenticated profile also restores the right workspace on a fresh browser.
+        cy.window().then((win) => {
+            win.localStorage.removeItem('focalboardTeamId')
+            win.localStorage.removeItem('lastTeamId')
+        })
         cy.get('.succeeded').click()
         workspaceIsAvailable()
         logoutUser()
@@ -115,6 +120,7 @@ describe('Login actions', () => {
         // Copy invite link
         cy.log('**Copy invite link**')
         loginUser(password)
+        cy.uiCreateNewBoard('Owner private board')
         cy.get('.Sidebar .SidebarUserMenu').click()
         cy.get('.menu-name').contains('Invite users').click()
         cy.get('.Button').contains('Copy link').click()
