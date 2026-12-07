@@ -3,7 +3,7 @@ package app
 import (
 	"archive/zip"
 	"bytes"
-	"errors"
+	"io"
 	"testing"
 
 	"github.com/mattermost/focalboard/server/model"
@@ -23,7 +23,7 @@ func TestExportArchiveWriterCompletion(t *testing.T) {
 	require.Len(t, archive.File, 1)
 	require.Equal(t, "version.json", archive.File[0].Name)
 
-	writeErr := errors.New("could not finish ZIP")
+	writeErr := io.ErrClosedPipe
 	err = app.ExportArchive(failingArchiveWriter{writeErr}, model.ExportArchiveOptions{})
 	require.ErrorIs(t, err, writeErr)
 }
