@@ -22,7 +22,7 @@ export const storeLanguage = createAsyncThunk(
 
 const languageSlice = createSlice({
     name: 'language',
-    initialState: {value: 'en'} as {value: string},
+    initialState: {value: getCurrentLanguage()} as {value: string},
     reducers: {
         setLanguage: (state, action: PayloadAction<string>) => {
             state.value = action.payload
@@ -38,6 +38,7 @@ const languageSlice = createSlice({
     },
 })
 
+export const {setLanguage} = languageSlice.actions
 export const {reducer} = languageSlice
 
 export function getLanguage(state: RootState): string {

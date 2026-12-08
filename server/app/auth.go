@@ -1,252 +1,261 @@
 package app
 
 import (
-        "strings"
+	"strings"
 
-        "github.com/mattermost/focalboard/server/model"
-        "github.com/mattermost/focalboard/server/services/auth"
-        "github.com/mattermost/focalboard/server/utils"
+	"github.com/mattermost/focalboard/server/model"
+	"github.com/mattermost/focalboard/server/services/auth"
+	"github.com/mattermost/focalboard/server/utils"
 
-        "github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/mattermost/mattermost/server/public/shared/mlog"
 
-        "github.com/pkg/errors"
+	"github.com/pkg/errors"
 )
 
 const (
-        DaysPerMonth     = 30
-        DaysPerWeek      = 7
-        HoursPerDay      = 24
-        MinutesPerHour   = 60
-        SecondsPerMinute = 60
+	DaysPerMonth     = 30
+	DaysPerWeek      = 7
+	HoursPerDay      = 24
+	MinutesPerHour   = 60
+	SecondsPerMinute = 60
 )
 
 // GetSession Get a user active session and refresh the session if is needed.
 func (a *App) GetSession(token string) (*model.Session, error) {
-        return a.auth.GetSession(token)
+	return a.auth.GetSession(token)
 }
 
 // IsValidReadToken validates the read token for a block.
 func (a *App) IsValidReadToken(boardID string, readToken string) (bool, error) {
-        return a.auth.IsValidReadToken(boardID, readToken)
+	return a.auth.IsValidReadToken(boardID, readToken)
 }
 
 // GetRegisteredUserCount returns the number of registered users.
 func (a *App) GetRegisteredUserCount() (int, error) {
-        return a.store.GetRegisteredUserCount()
+	return a.store.GetRegisteredUserCount()
 }
 
 // GetDailyActiveUsers returns the number of daily active users.
 func (a *App) GetDailyActiveUsers() (int, error) {
-        secondsAgo := int64(SecondsPerMinute * MinutesPerHour * HoursPerDay)
-        return a.store.GetActiveUserCount(secondsAgo)
+	secondsAgo := int64(SecondsPerMinute * MinutesPerHour * HoursPerDay)
+	return a.store.GetActiveUserCount(secondsAgo)
 }
 
 // GetWeeklyActiveUsers returns the number of weekly active users.
 func (a *App) GetWeeklyActiveUsers() (int, error) {
-        secondsAgo := int64(SecondsPerMinute * MinutesPerHour * HoursPerDay * DaysPerWeek)
-        return a.store.GetActiveUserCount(secondsAgo)
+	secondsAgo := int64(SecondsPerMinute * MinutesPerHour * HoursPerDay * DaysPerWeek)
+	return a.store.GetActiveUserCount(secondsAgo)
 }
 
 // GetMonthlyActiveUsers returns the number of monthly active users.
 func (a *App) GetMonthlyActiveUsers() (int, error) {
-        secondsAgo := int64(SecondsPerMinute * MinutesPerHour * HoursPerDay * DaysPerMonth)
-        return a.store.GetActiveUserCount(secondsAgo)
+	secondsAgo := int64(SecondsPerMinute * MinutesPerHour * HoursPerDay * DaysPerMonth)
+	return a.store.GetActiveUserCount(secondsAgo)
 }
 
 // GetUser gets an existing active user by id.
 func (a *App) GetUser(id string) (*model.User, error) {
-        if len(id) < 1 {
-                return nil, errors.New("no user ID")
-        }
+	if len(id) < 1 {
+		return nil, errors.New("no user ID")
+	}
 
-        user, err := a.store.GetUserByID(id)
-        if err != nil {
-                return nil, errors.Wrap(err, "unable to find user")
-        }
-        return user, nil
+	user, err := a.store.GetUserByID(id)
+	if err != nil {
+		return nil, errors.Wrap(err, "unable to find user")
+	}
+	return user, nil
 }
 
 func (a *App) GetUsersList(userIDs []string) ([]*model.User, error) {
-        if len(userIDs) == 0 {
-                return nil, errors.New("No User IDs")
-        }
+	if len(userIDs) == 0 {
+		return nil, errors.New("No User IDs")
+	}
 
-        users, err := a.store.GetUsersList(userIDs, a.config.ShowEmailAddress, a.config.ShowFullName)
-        if err != nil {
-                return nil, errors.Wrap(err, "unable to find users")
-        }
-        return users, nil
+	users, err := a.store.GetUsersList(userIDs, a.config.ShowEmailAddress, a.config.ShowFullName)
+	if err != nil {
+		return nil, errors.Wrap(err, "unable to find users")
+	}
+	return users, nil
 }
 
-// Login create a new user session if the authentication data is valid.
+// Login creates a session and returns its token.
 func (a *App) Login(username, email, password, mfaToken string) (string, error) {
-        var user *model.User
-        if username != "" {
-                var err error
-                user, err = a.store.GetUserByUsername(username)
-                if err != nil && !model.IsErrNotFound(err) {
-                        a.metrics.IncrementLoginFailCount(1)
-                        return "", errors.Wrap(err, "invalid username or password")
-                }
-        }
+	login, err := a.LoginWithTeam(username, email, password, mfaToken)
+	if err != nil {
+		return "", err
+	}
+	return login.Token, nil
+}
 
-        if user == nil && email != "" {
-                var err error
-                user, err = a.store.GetUserByEmail(email)
-                if err != nil && model.IsErrNotFound(err) {
-                        a.metrics.IncrementLoginFailCount(1)
-                        return "", errors.Wrap(err, "invalid username or password")
-                }
-        }
+// LoginWithTeam returns the primary workspace assigned to the new native session.
+func (a *App) LoginWithTeam(username, email, password, mfaToken string) (*model.LoginResponse, error) {
+	var user *model.User
+	if username != "" {
+		var err error
+		user, err = a.store.GetUserByUsername(username)
+		if err != nil && !model.IsErrNotFound(err) {
+			a.metrics.IncrementLoginFailCount(1)
+			return nil, errors.Wrap(err, "invalid username or password")
+		}
+	}
 
-        if user == nil {
-                a.metrics.IncrementLoginFailCount(1)
-                return "", errors.New("invalid username or password")
-        }
+	if user == nil && email != "" {
+		var err error
+		user, err = a.store.GetUserByEmail(email)
+		if err != nil && model.IsErrNotFound(err) {
+			a.metrics.IncrementLoginFailCount(1)
+			return nil, errors.Wrap(err, "invalid username or password")
+		}
+	}
 
-        if !auth.ComparePassword(user.Password, password) {
-                a.metrics.IncrementLoginFailCount(1)
-                a.logger.Debug("Invalid password for user", mlog.String("userID", user.ID))
-                return "", errors.New("invalid username or password")
-        }
+	if user == nil {
+		a.metrics.IncrementLoginFailCount(1)
+		return nil, errors.New("invalid username or password")
+	}
 
-        authService := user.AuthService
-        if authService == "" {
-                authService = "native"
-        }
+	if !auth.ComparePassword(user.Password, password) {
+		a.metrics.IncrementLoginFailCount(1)
+		a.logger.Debug("Invalid password for user", mlog.String("userID", user.ID))
+		return nil, errors.New("invalid username or password")
+	}
 
-        // Get user's primary team for session context
-        team, err := a.store.GetPrimaryTeamForUser(user.ID)
-        if err != nil {
-                a.logger.Warn("User has no team assigned, cannot login", 
-                        mlog.String("userID", user.ID),
-                        mlog.Err(err))
-                return "", errors.New("User is not assigned to any team. Please contact support.")
-        }
+	authService := user.AuthService
+	if authService == "" {
+		authService = "native"
+	}
 
-        session := model.Session{
-                ID:          utils.NewID(utils.IDTypeSession),
-                Token:       utils.NewID(utils.IDTypeToken),
-                UserID:      user.ID,
-                AuthService: authService,
-                Props:       map[string]interface{}{
-                        "team_id": team.ID,
-                },
-        }
-        err = a.store.CreateSession(&session)
-        if err != nil {
-                return "", errors.Wrap(err, "unable to create session")
-        }
+	// Get user's primary team for session context
+	team, err := a.store.GetPrimaryTeamForUser(user.ID)
+	if err != nil {
+		a.logger.Warn("User has no team assigned, cannot login",
+			mlog.String("userID", user.ID),
+			mlog.Err(err))
+		return nil, errors.New("User is not assigned to any team. Please contact support.")
+	}
 
-        a.metrics.IncrementLoginCount(1)
+	session := model.Session{
+		ID:          utils.NewID(utils.IDTypeSession),
+		Token:       utils.NewID(utils.IDTypeToken),
+		UserID:      user.ID,
+		AuthService: authService,
+		Props: map[string]interface{}{
+			"team_id": team.ID,
+		},
+	}
+	err = a.store.CreateSession(&session)
+	if err != nil {
+		return nil, errors.Wrap(err, "unable to create session")
+	}
 
-        a.logger.Info("User logged in successfully", 
-                mlog.String("userID", user.ID),
-                mlog.String("teamID", team.ID))
+	a.metrics.IncrementLoginCount(1)
 
-        // TODO: MFA verification
-        return session.Token, nil
+	a.logger.Info("User logged in successfully",
+		mlog.String("userID", user.ID),
+		mlog.String("teamID", team.ID))
+
+	// TODO: MFA verification
+	return &model.LoginResponse{Token: session.Token, TeamID: team.ID}, nil
 }
 
 // Logout invalidates the user session.
 func (a *App) Logout(sessionID string) error {
-        err := a.store.DeleteSession(sessionID)
-        if err != nil {
-                return errors.Wrap(err, "unable to delete the session")
-        }
+	err := a.store.DeleteSession(sessionID)
+	if err != nil {
+		return errors.Wrap(err, "unable to delete the session")
+	}
 
-        a.metrics.IncrementLogoutCount(1)
+	a.metrics.IncrementLogoutCount(1)
 
-        return nil
+	return nil
 }
 
 // RegisterUser creates a new user if the provided data is valid.
 func (a *App) RegisterUser(username, email, password string) error {
-        var user *model.User
-        if username != "" {
-                var err error
-                user, err = a.store.GetUserByUsername(username)
-                if err != nil && !model.IsErrNotFound(err) {
-                        return err
-                }
-                if user != nil {
-                        return errors.New("The username already exists")
-                }
-        }
+	var user *model.User
+	if username != "" {
+		var err error
+		user, err = a.store.GetUserByUsername(username)
+		if err != nil && !model.IsErrNotFound(err) {
+			return err
+		}
+		if user != nil {
+			return errors.New("The username already exists")
+		}
+	}
 
-        if user == nil && email != "" {
-                var err error
-                user, err = a.store.GetUserByEmail(email)
-                if err != nil && !model.IsErrNotFound(err) {
-                        return err
-                }
-                if user != nil {
-                        return errors.New("The email already exists")
-                }
-        }
+	if user == nil && email != "" {
+		var err error
+		user, err = a.store.GetUserByEmail(email)
+		if err != nil && !model.IsErrNotFound(err) {
+			return err
+		}
+		if user != nil {
+			return errors.New("The email already exists")
+		}
+	}
 
-        // TODO: Move this into the config
-        passwordSettings := auth.PasswordSettings{
-                MinimumLength: 6,
-        }
+	// TODO: Move this into the config
+	passwordSettings := auth.PasswordSettings{
+		MinimumLength: 6,
+	}
 
-        err := auth.IsPasswordValid(password, passwordSettings)
-        if err != nil {
-                return errors.Wrap(err, "Invalid password")
-        }
+	err := auth.IsPasswordValid(password, passwordSettings)
+	if err != nil {
+		return errors.Wrap(err, "Invalid password")
+	}
 
-        userID := utils.NewID(utils.IDTypeUser)
-        teamID := utils.NewID(utils.IDTypeToken)
+	userID := utils.NewID(utils.IDTypeUser)
+	teamID := utils.NewID(utils.IDTypeToken)
 
-        // Create new user
-        _, err = a.store.CreateUser(&model.User{
-                ID:          userID,
-                Username:    username,
-                Email:       email,
-                Password:    auth.HashPassword(password),
-                MfaSecret:   "",
-                AuthService: a.config.AuthMode,
-                AuthData:    "",
-        })
-        if err != nil {
-                return errors.Wrap(err, "Unable to create the new user")
-        }
+	// Create new user
+	_, err = a.store.CreateUser(&model.User{
+		ID:          userID,
+		Username:    username,
+		Email:       email,
+		Password:    auth.HashPassword(password),
+		MfaSecret:   "",
+		AuthService: a.config.AuthMode,
+		AuthData:    "",
+	})
+	if err != nil {
+		return errors.Wrap(err, "Unable to create the new user")
+	}
 
-        // Create new team/organization for this user
-        team := &model.Team{
-                ID:         teamID,
-                Title:      username + "'s Organization",
-                ModifiedBy: userID,
-                Settings:   map[string]interface{}{},
-        }
-        _, err = a.store.CreateTeam(team)
-        if err != nil {
-                a.logger.Error("Failed to create team for new user", mlog.String("userID", userID), mlog.Err(err))
-                return errors.Wrap(err, "Unable to create team for user")
-        }
+	// Create new team/organization for this user
+	team := &model.Team{
+		ID:         teamID,
+		Title:      username + "'s Organization",
+		ModifiedBy: userID,
+		Settings:   map[string]interface{}{},
+	}
+	_, err = a.store.CreateTeam(team)
+	if err != nil {
+		a.logger.Error("Failed to create team for new user", mlog.String("userID", userID), mlog.Err(err))
+		return errors.Wrap(err, "Unable to create team for user")
+	}
 
-        // Add user to their team as owner
-        err = a.store.AddUserToTeam(teamID, userID, "owner")
-        if err != nil {
-                a.logger.Error("Failed to add user to team", mlog.String("userID", userID), mlog.String("teamID", teamID), mlog.Err(err))
-                return errors.Wrap(err, "Unable to add user to team")
-        }
+	// Add user to their team as owner
+	err = a.store.AddUserToTeam(teamID, userID, "owner")
+	if err != nil {
+		a.logger.Error("Failed to add user to team", mlog.String("userID", userID), mlog.String("teamID", teamID), mlog.Err(err))
+		return errors.Wrap(err, "Unable to add user to team")
+	}
 
-        a.logger.Info("Created new user with dedicated team", 
-                mlog.String("userID", userID), 
-                mlog.String("teamID", teamID),
-                mlog.String("username", username))
+	a.logger.Info("Created new user with dedicated team",
+		mlog.String("userID", userID),
+		mlog.String("teamID", teamID),
+		mlog.String("username", username))
 
-        return nil
+	return nil
 }
 
 func (a *App) UpdateUserPassword(username, password string) error {
-        err := a.store.UpdateUserPassword(username, auth.HashPassword(password))
-        if err != nil {
-                return err
-        }
+	err := a.store.UpdateUserPassword(username, auth.HashPassword(password))
+	if err != nil {
+		return err
+	}
 
-        return nil
+	return nil
 }
 
 func (a *App) ChangePassword(userID, oldPassword, newPassword string) error {

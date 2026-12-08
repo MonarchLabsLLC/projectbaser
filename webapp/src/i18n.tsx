@@ -1,70 +1,50 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import messages_ca from '../i18n/ca.json'
-import messages_de from '../i18n/de.json'
-import messages_el from '../i18n/el.json'
-import messages_en from '../i18n/en.json'
-import messages_es from '../i18n/es.json'
-import messages_fr from '../i18n/fr.json'
-import messages_id from '../i18n/id.json'
-import messages_it from '../i18n/it.json'
-import messages_ja from '../i18n/ja.json'
-import messages_nl from '../i18n/nl.json'
-import messages_oc from '../i18n/oc.json'
-import messages_ptBr from '../i18n/pt_BR.json'
-import messages_ru from '../i18n/ru.json'
-import messages_sv from '../i18n/sv.json'
-import messages_tr from '../i18n/tr.json'
-import messages_zhHans from '../i18n/zh_Hans.json'
-import messages_zhHant from '../i18n/zh_Hant.json'
+import {useEffect, useState} from 'react'
 
+import messages_en from '../i18n/en.json'
+
+import {localeLoaders} from './localeLoaders'
 import {UserSettings} from './userSettings'
 
-const supportedLanguages = ['ca', 'de', 'el', 'en', 'es', 'fr', 'id', 'it', 'ja', 'nl', 'oc', 'pt-br', 'ru', 'sv', 'tr', 'zh-cn', 'zh-tw']
+type Messages = Record<string, string>
+const loaders: Record<string, () => Promise<{default: Messages}>> = localeLoaders
+const supportedLanguages = ['en', ...Object.keys(loaders)]
+const loaded: Record<string, Messages> = {en: messages_en}
+const pending = new Map<string, Promise<void>>()
 
-export function getMessages(lang: string): {[key: string]: string} {
-    switch (lang) {
-    case 'ca':
-        return messages_ca
-    case 'de':
-        return messages_de
-    case 'el':
-        return messages_el
-    case 'es':
-        return messages_es
-    case 'fr':
-        return messages_fr
-    case 'id':
-        return messages_id
-    case 'it':
-        return messages_it
-    case 'ja':
-        return messages_ja
-    case 'nl':
-        return messages_nl
-    case 'oc':
-        return messages_oc
-    case 'pt-br':
-        return messages_ptBr
-    case 'ru':
-        return messages_ru
-    case 'sv':
-        return messages_sv
-    case 'tr':
-        return messages_tr
-    case 'zh-cn':
-        return messages_zhHans
-    case 'zh-tw':
-        return messages_zhHant
-    }
-    return messages_en
+export function useMessages(language: string): Messages {
+    const [, redraw] = useState(0)
+    useEffect(() => {
+        if (loaded[language] || !loaders[language]) {
+            return undefined
+        }
+        let active = true
+        if (!pending.has(language)) {
+            pending.set(language, loaders[language]().then(({default: messages}) => {
+                loaded[language] = messages
+            }).catch(() => {
+                loaded[language] = messages_en
+            }).finally(() => pending.delete(language)))
+        }
+        pending.get(language)?.then(() => {
+            if (active) {
+                redraw((value) => value + 1)
+            }
+        })
+        return () => {
+            active = false
+        }
+    }, [language])
+    return loaded[language] || messages_en
 }
+
 export function getCurrentLanguage(): string {
     let lang = UserSettings.language
     if (!lang) {
-        if (supportedLanguages.includes(navigator.language)) {
-            lang = navigator.language
+        if (supportedLanguages.includes(navigator.language.toLowerCase())) {
+            lang = navigator.language.toLowerCase()
         } else if (supportedLanguages.includes(navigator.language.split(/[-_]/)[0])) {
             lang = navigator.language.split(/[-_]/)[0]
         } else {

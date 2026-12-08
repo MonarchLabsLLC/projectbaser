@@ -20,7 +20,12 @@ import (
 )
 
 const AppSlug = "projectbaser"
-const KeycloakTokenHeader = "X-Scale-Keycloak-Token"
+const (
+	scaleHeaderPrefix     = "X-Scale-"
+	KeycloakTokenHeader   = scaleHeaderPrefix + "Keycloak-Token"
+	workspaceClientHeader = scaleHeaderPrefix + "Workspace-Client"
+	workspaceSecretHeader = scaleHeaderPrefix + "Workspace-Secret"
+)
 
 const (
 	SessionPropContext     = "scale_workspace_context"
@@ -80,6 +85,17 @@ type Context struct {
 	ExpiresAt            string `json:"expiresAt"`
 }
 
+var (
+	errInvalidContext           = errors.New("invalid workspace context")
+	errInvalidContextExpiry     = errors.New("invalid workspace context expiry")
+	errMalformedContext         = errors.New("workspace context is malformed")
+	errMalformedExchange        = errors.New("workspace exchange response was malformed")
+	errMissingActorToken        = errors.New("missing actor keycloak token")
+	errMalformedAuthorization   = errors.New("workspace authorization response was malformed")
+	errExchangeRejected         = errors.New("workspace launch code rejected")
+	errAuthorizationUnavailable = errors.New("workspace authorization unavailable")
+)
+
 func ValidateContext(c *Context) error {
 	if c == nil || c.Version != 1 || c.Workspace.Type != "guest" ||
 		c.Membership.Role != "member" || c.Membership.Status != "active" ||
@@ -87,10 +103,10 @@ func ValidateContext(c *Context) error {
 		strings.TrimSpace(c.Actor.KeycloakSubject) == "" ||
 		strings.TrimSpace(c.Owner.KeycloakSubject) == "" ||
 		strings.TrimSpace(c.Workspace.ID) == "" {
-		return errors.New("invalid workspace context")
+		return errInvalidContext
 	}
 	if _, err := time.Parse(time.RFC3339, c.ExpiresAt); err != nil {
-		return errors.New("invalid workspace context expiry")
+		return errInvalidContextExpiry
 	}
 	return nil
 }
@@ -98,7 +114,7 @@ func ValidateContext(c *Context) error {
 func ParseContext(raw string) (*Context, error) {
 	var context Context
 	if err := json.Unmarshal([]byte(raw), &context); err != nil {
-		return nil, errors.New("workspace context is malformed")
+		return nil, errMalformedContext
 	}
 	if err := ValidateContext(&context); err != nil {
 		return nil, err
@@ -185,8 +201,8 @@ func appHeaders() (http.Header, error) {
 	}
 	headers := make(http.Header)
 	headers.Set("Content-Type", "application/json")
-	headers.Set("X-Scale-Workspace-Client", clientID)
-	headers.Set("X-Scale-Workspace-Secret", secret)
+	headers.Set(workspaceClientHeader, clientID)
+	headers.Set(workspaceSecretHeader, secret)
 	return headers, nil
 }
 
@@ -217,11 +233,11 @@ func ExchangeCode(ctx context.Context, code string) (*ExchangeResult, error) {
 	}
 	defer response.Body.Close()
 	if response.StatusCode < 200 || response.StatusCode >= 300 {
-		return nil, fmt.Errorf("workspace launch code rejected: %d", response.StatusCode)
+		return nil, fmt.Errorf("%w: %d", errExchangeRejected, response.StatusCode)
 	}
 	var result ExchangeResult
 	if err := json.NewDecoder(response.Body).Decode(&result); err != nil {
-		return nil, errors.New("workspace exchange response was malformed")
+		return nil, errMalformedExchange
 	}
 	if err := ValidateContext(result.Context); err != nil {
 		return nil, err
@@ -231,7 +247,7 @@ func ExchangeCode(ctx context.Context, code string) (*ExchangeResult, error) {
 
 func Authorize(ctx context.Context, workspaceID, keycloakToken string) (*AuthorizeResult, error) {
 	if strings.TrimSpace(keycloakToken) == "" {
-		return nil, errors.New("missing actor keycloak token")
+		return nil, errMissingActorToken
 	}
 	response, err := postJSON(ctx, HubURL()+"/api/workspaces/v1/authorize", map[string]string{"workspaceId": workspaceID}, keycloakToken)
 	if err != nil {
@@ -242,11 +258,11 @@ func Authorize(ctx context.Context, workspaceID, keycloakToken string) (*Authori
 		return nil, ErrAccessRevoked
 	}
 	if response.StatusCode < 200 || response.StatusCode >= 300 {
-		return nil, fmt.Errorf("workspace authorization unavailable: %d", response.StatusCode)
+		return nil, fmt.Errorf("%w: %d", errAuthorizationUnavailable, response.StatusCode)
 	}
 	var result AuthorizeResult
 	if err := json.NewDecoder(response.Body).Decode(&result); err != nil {
-		return nil, errors.New("workspace authorization response was malformed")
+		return nil, errMalformedAuthorization
 	}
 	if err := ValidateContext(result.Context); err != nil {
 		return nil, err

@@ -10,6 +10,7 @@
 		"deveditor": "cross-env NODE_ENV=dev webpack server --config webpack.editor.js",
 		"test": "jest",
 		"updatesnapshot": "jest --updateSnapshot",
+		"check:types": "tsc --noEmit && tsc --noEmit -p cypress",
 		"check": "eslint --ext .tsx,.ts . --quiet --cache && stylelint **/*.scss",
 		"fix": "eslint --ext .tsx,.ts . --quiet --fix --cache && stylelint --fix **/*.scss",
 		"fix:scss": "prettier --write './src/**/*.scss'",
@@ -81,10 +82,10 @@
 			}
 		},
 		"transform": {
-			"^.+\\.tsx?$": "@swc/jest"
+			"^.+\\.[jt]sx?$": "@swc/jest"
 		},
 		"transformIgnorePatterns": [
-			"/nanoevents/"
+			"/node_modules/(?!keycloak-js/)"
 		],
 		"maxWorkers": "50%",
 		"testEnvironment": "jsdom",
@@ -97,6 +98,7 @@
 	"devDependencies": {
 		"@formatjs/cli": "^4.8.2",
 		"@formatjs/ts-transformer": "^3.9.2",
+		"@swc/core": "1.2.210",
 		"@swc/jest": "^0.2.20",
 		"@testing-library/cypress": "^8.0.2",
 		"@testing-library/dom": "^8.11.4",
@@ -116,6 +118,7 @@
 		"@types/react-redux": "^7.1.23",
 		"@types/react-router-dom": "^5.3.3",
 		"@types/react-select": "^5.0.0",
+		"@types/react-transition-group": "4.4.5",
 		"@types/redux-mock-store": "^1.0.3",
 		"@typescript-eslint/eslint-plugin": "^5.16.0",
 		"@typescript-eslint/parser": "^5.16.0",

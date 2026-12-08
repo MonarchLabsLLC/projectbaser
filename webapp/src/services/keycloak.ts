@@ -5,6 +5,7 @@
 // The explicit ESM entry preserves the official adapter while keeping this legacy build compatible.
 import Keycloak, {KeycloakConfig, KeycloakInitOptions} from '../../node_modules/keycloak-js/lib/keycloak.js'
 
+import {Utils} from '../utils'
 import {UserSettings} from '../userSettings'
 
 // Keycloak configuration from environment variables or defaults
@@ -44,9 +45,25 @@ export const initKeycloak = async (): Promise<boolean> => {
         }
 
         return authenticated
-    } catch (error) {
-        console.error('Keycloak initialization failed:', error)
+    } catch {
+        Utils.logError('Keycloak initialization failed')
         return false
+    }
+}
+
+const publicLoginLanguages = ['en', 'fr', 'es', 'de', 'it']
+
+function loginLanguage(): string | undefined {
+    const requested = new URLSearchParams(window.location.search).get('lang')
+    if (requested && publicLoginLanguages.includes(requested)) {
+        return requested
+    }
+
+    try {
+        const saved = localStorage.getItem('projectbaser-public-language')
+        return saved && publicLoginLanguages.includes(saved) ? saved : undefined
+    } catch {
+        return undefined
     }
 }
 
@@ -58,6 +75,7 @@ export const keycloakLogin = (redirectPath?: string): void => {
     const safePath = redirectPath && redirectPath.startsWith('/') && !redirectPath.startsWith('//') ? redirectPath : '/'
     keycloak.login({
         redirectUri: window.location.origin + safePath,
+        locale: loginLanguage(),
     })
 }
 
@@ -122,8 +140,7 @@ export const getKeycloakTokenParsed = (): Keycloak['tokenParsed'] => {
 export const hasKeycloakRole = (role: string): boolean => {
     // Check resource access (client-specific roles)
     if (keycloak.tokenParsed?.resource_access) {
-        for (const clientId in keycloak.tokenParsed.resource_access) {
-            const client = keycloak.tokenParsed.resource_access[clientId] as {roles?: string[]}
+        for (const client of Object.values(keycloak.tokenParsed.resource_access)) {
             if (client?.roles?.includes(role)) {
                 return true
             }
@@ -145,13 +162,10 @@ export const hasKeycloakRole = (role: string): boolean => {
  */
 export const refreshKeycloakToken = async (minValidity = 30): Promise<boolean> => {
     try {
-        const refreshed = await keycloak.updateToken(minValidity)
-        if (refreshed) {
-            console.debug('Keycloak token refreshed')
-        }
-        return refreshed
-    } catch (error) {
-        console.error('Failed to refresh Keycloak token:', error)
+        return await keycloak.updateToken(minValidity)
+    } catch {
+        Utils.logError('Failed to refresh Keycloak token')
+
         // Token refresh failed, redirect to login
         keycloakLogin()
         return false
@@ -176,7 +190,6 @@ const setupTokenRefresh = (): void => {
 
     // Also refresh on token expiry event
     keycloak.onTokenExpired = () => {
-        console.debug('Keycloak token expired, refreshing...')
         refreshKeycloakToken(0)
     }
 }

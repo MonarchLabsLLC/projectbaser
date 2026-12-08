@@ -40,6 +40,7 @@ type Props = {
 }
 
 const BoardTemplateSelector = (props: Props) => {
+    const regionalIntl = useIntl()
     const globalTemplates = useAppSelector<Board[]>(getGlobalTemplates) || []
     const currentBoardId = useAppSelector<string>(getCurrentBoardId) || null
     const currentTeam = useAppSelector<Team|null>(getCurrentTeam)
@@ -49,7 +50,7 @@ const BoardTemplateSelector = (props: Props) => {
     const history = useHistory()
     const match = useRouteMatch<{teamId?: string, boardId: string, viewId?: string}>()
     const me = useAppSelector<IUser|null>(getMe)
-    
+
     // Get team ID from route, Redux store, or octoClient (in that priority order)
     const teamId = match.params.teamId || currentTeam?.id || octoClient.teamId
 
@@ -63,10 +64,10 @@ const BoardTemplateSelector = (props: Props) => {
     }, [match, history, onClose])
 
     useEffect(() => {
-        if (octoClient.teamId !== Constants.globalTeamId && globalTemplates.length === 0) {
-            dispatch(fetchGlobalTemplates())
+        if (octoClient.teamId !== Constants.globalTeamId) {
+            dispatch(fetchGlobalTemplates(intl.locale))
         }
-    }, [octoClient.teamId])
+    }, [octoClient.teamId, intl.locale])
 
     const onBoardTemplateDelete = useCallback((template: Board) => {
         TelemetryClient.trackEvent(TelemetryCategory, TelemetryActions.DeleteBoardTemplate, {board: template.id})
@@ -107,12 +108,12 @@ const BoardTemplateSelector = (props: Props) => {
 
     const handleUseTemplate = async () => {
         if (!activeTemplate) {
-            console.error('No template selected')
+            Utils.logError('No template selected')
             return
         }
 
         if (!teamId || teamId === Constants.globalTeamId) {
-            console.error('No valid team ID available')
+            Utils.logError('No valid team ID available')
             return
         }
 
@@ -125,12 +126,12 @@ const BoardTemplateSelector = (props: Props) => {
             if (boardsAndBlocks && boardsAndBlocks.boards && boardsAndBlocks.boards.length > 0) {
                 const board = boardsAndBlocks.boards[0]
                 await mutator.updateBoard({...board, channelId: props.channelId || ''}, board, 'linked channel')
-                if (activeTemplate.title === OnboardingBoardTitle) {
+                if (activeTemplate.title === OnboardingBoardTitle || activeTemplate.properties.trackingTemplateId === '65aba997282f3ac457cd66736fb86915') {
                     resetTour()
                 }
             }
-        } catch (error) {
-            console.error('Failed to create board from template:', error)
+        } catch {
+            Utils.logError('Failed to create board from template')
         }
     }
 
@@ -160,7 +161,7 @@ const BoardTemplateSelector = (props: Props) => {
                             size='medium'
                             onClick={onClose}
                             icon={<CloseIcon/>}
-                            title={'Close'}
+                            title={regionalIntl.formatMessage({id: 'ui.close.7d9eb7a', defaultMessage: 'Close'})}
                         />}
                 </div>
                 <div className='header'>
@@ -214,7 +215,7 @@ const BoardTemplateSelector = (props: Props) => {
                                 icon={<CompassIcon icon='kanban'/>}
                                 onClick={async () => {
                                     if (!teamId) {
-                                        console.error('No valid team ID available')
+                                        Utils.logError('No valid team ID available')
                                         return
                                     }
                                     const boardsAndBlocks = await mutator.addEmptyBoard(teamId, intl, showBoard, () => showBoard(currentBoardId))

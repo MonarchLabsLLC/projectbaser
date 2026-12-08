@@ -18,11 +18,12 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           path: "focalboard"
-      - name: assert that down migrations are SELECT 1 scripts
-        run: |
-          cd focalboard
-          echo 'SELECT 1;' > downmigration
-          for file in server/services/store/sqlstore/migrations/*.down.sql; do diff -Bw downmigration $file; done
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version-file: focalboard/server/go.mod
+      - name: Verify migration history and existing workspace data on restart
+        working-directory: focalboard/server
+        run: go test -tags 'json1 sqlite3' -count=1 -run '^TestMigration(History|RestartPreservesWorkspaceIdentity)$' ./services/store/sqlstore
 
   golangci:
     name: plugin

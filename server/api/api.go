@@ -1,64 +1,64 @@
 package api
 
 import (
-        "encoding/json"
-        "errors"
-        "fmt"
-        "net/http"
-        "runtime/debug"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"runtime/debug"
 
-        "github.com/gorilla/mux"
-        "github.com/mattermost/focalboard/server/app"
-        "github.com/mattermost/focalboard/server/model"
-        "github.com/mattermost/focalboard/server/services/audit"
-        "github.com/mattermost/focalboard/server/services/permissions"
+	"github.com/gorilla/mux"
+	"github.com/mattermost/focalboard/server/app"
+	"github.com/mattermost/focalboard/server/model"
+	"github.com/mattermost/focalboard/server/services/audit"
+	"github.com/mattermost/focalboard/server/services/permissions"
 
-        "github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/mattermost/mattermost/server/public/shared/mlog"
 )
 
 const (
-        HeaderRequestedWith    = "X-Requested-With"
-        HeaderRequestedWithXML = "XMLHttpRequest"
-        UploadFormFileKey      = "file"
-        True                   = "true"
+	HeaderRequestedWith    = "X-Requested-With"
+	HeaderRequestedWithXML = "XMLHttpRequest"
+	UploadFormFileKey      = "file"
+	True                   = "true"
 
-        ErrorNoTeamCode    = 1000
-        ErrorNoTeamMessage = "No team"
+	ErrorNoTeamCode    = 1000
+	ErrorNoTeamMessage = "No team"
 )
 
 var (
-        ErrHandlerPanic = errors.New("http handler panic")
+	ErrHandlerPanic = errors.New("http handler panic")
 )
 
 // ----------------------------------------------------------------------------------------------------
 // REST APIs
 
 type API struct {
-        app             *app.App
-        authService     string
-        permissions     permissions.PermissionsService
-        singleUserToken string
-        MattermostAuth  bool
-        logger          mlog.LoggerIFace
-        audit           *audit.Audit
+	app             *app.App
+	authService     string
+	permissions     permissions.PermissionsService
+	singleUserToken string
+	MattermostAuth  bool
+	logger          mlog.LoggerIFace
+	audit           *audit.Audit
 }
 
 func NewAPI(
-        app *app.App,
-        singleUserToken string,
-        authService string,
-        permissions permissions.PermissionsService,
-        logger mlog.LoggerIFace,
-        audit *audit.Audit,
+	app *app.App,
+	singleUserToken string,
+	authService string,
+	permissions permissions.PermissionsService,
+	logger mlog.LoggerIFace,
+	audit *audit.Audit,
 ) *API {
-        return &API{
-                app:             app,
-                singleUserToken: singleUserToken,
-                authService:     authService,
-                permissions:     permissions,
-                logger:          logger,
-                audit:           audit,
-        }
+	return &API{
+		app:             app,
+		singleUserToken: singleUserToken,
+		authService:     authService,
+		permissions:     permissions,
+		logger:          logger,
+		audit:           audit,
+	}
 }
 
 func (a *API) RegisterRoutes(r *mux.Router) {
@@ -67,38 +67,38 @@ func (a *API) RegisterRoutes(r *mux.Router) {
 	apiv2.Use(a.requireCSRFToken)
 	apiv2.Use(a.scaleWorkspaceGuard)
 
-        /* ToDo:
-        apiv3 := r.PathPrefix("/api/v3").Subrouter()
-        apiv3.Use(a.panicHandler)
-        apiv3.Use(a.requireCSRFToken)
-        */
+	/* ToDo:
+	   apiv3 := r.PathPrefix("/api/v3").Subrouter()
+	   apiv3.Use(a.panicHandler)
+	   apiv3.Use(a.requireCSRFToken)
+	*/
 
 	// V2 routes (ToDo: migrate these to V3 when ready to ship V3)
 	a.registerUsersRoutes(apiv2)
 	a.registerAuthRoutes(apiv2)
 	a.registerKeycloakAuthRoutes(apiv2)
 	a.registerScaleWorkspaceRoutes(apiv2)
-        a.registerMembersRoutes(apiv2)
-        a.registerCategoriesRoutes(apiv2)
-        a.registerSharingRoutes(apiv2)
-        a.registerTeamsRoutes(apiv2)
-        a.registerAchivesRoutes(apiv2)
-        a.registerSubscriptionsRoutes(apiv2)
-        a.registerFilesRoutes(apiv2)
-        a.registerOnboardingRoutes(apiv2)
-        a.registerSearchRoutes(apiv2)
-        a.registerConfigRoutes(apiv2)
-        a.registerBoardsAndBlocksRoutes(apiv2)
-        a.registerChannelsRoutes(apiv2)
-        a.registerTemplatesRoutes(apiv2)
-        a.registerBoardsRoutes(apiv2)
-        a.registerBlocksRoutes(apiv2)
-        a.registerContentBlocksRoutes(apiv2)
-        a.registerStatisticsRoutes(apiv2)
-        a.registerComplianceRoutes(apiv2)
+	a.registerMembersRoutes(apiv2)
+	a.registerCategoriesRoutes(apiv2)
+	a.registerSharingRoutes(apiv2)
+	a.registerTeamsRoutes(apiv2)
+	a.registerAchivesRoutes(apiv2)
+	a.registerSubscriptionsRoutes(apiv2)
+	a.registerFilesRoutes(apiv2)
+	a.registerOnboardingRoutes(apiv2)
+	a.registerSearchRoutes(apiv2)
+	a.registerConfigRoutes(apiv2)
+	a.registerBoardsAndBlocksRoutes(apiv2)
+	a.registerChannelsRoutes(apiv2)
+	a.registerTemplatesRoutes(apiv2)
+	a.registerBoardsRoutes(apiv2)
+	a.registerBlocksRoutes(apiv2)
+	a.registerContentBlocksRoutes(apiv2)
+	a.registerStatisticsRoutes(apiv2)
+	a.registerComplianceRoutes(apiv2)
 
-        // V3 routes
-        a.registerCardsRoutes(apiv2)
+	// V3 routes
+	a.registerCardsRoutes(apiv2)
 
 	// System routes are outside the /api/v2 path
 	a.registerSystemRoutes(r)
@@ -106,188 +106,182 @@ func (a *API) RegisterRoutes(r *mux.Router) {
 }
 
 func (a *API) RegisterAdminRoutes(r *mux.Router) {
-        r.HandleFunc("/api/v2/admin/users/{username}/password", a.adminRequired(a.handleAdminSetPassword)).Methods("POST")
+	r.HandleFunc("/api/v2/admin/users/{username}/password", a.adminRequired(a.handleAdminSetPassword)).Methods("POST")
 }
 
 func getUserID(r *http.Request) string {
-        ctx := r.Context()
-        session, ok := ctx.Value(sessionContextKey).(*model.Session)
-        if !ok {
-                return ""
-        }
-        return session.UserID
+	ctx := r.Context()
+	session, ok := ctx.Value(sessionContextKey).(*model.Session)
+	if !ok {
+		return ""
+	}
+	return session.UserID
 }
 
 func getTeamID(r *http.Request) string {
-        ctx := r.Context()
-        session, ok := ctx.Value(sessionContextKey).(*model.Session)
-        if !ok {
-                return ""
-        }
-        teamID, ok := session.Props["team_id"].(string)
-        if !ok {
-                return ""
-        }
-        return teamID
+	ctx := r.Context()
+	session, ok := ctx.Value(sessionContextKey).(*model.Session)
+	if !ok {
+		return ""
+	}
+	teamID, ok := session.Props["team_id"].(string)
+	if !ok {
+		return ""
+	}
+	return teamID
 }
 
-// validateTeamAccess validates that the requested teamID matches the user's session team_id.
-// Multi-tenant security: prevents users from accessing other teams' data by manipulating URL parameters.
-// GlobalTeamID="0" is NOT accessible for regular operations to prevent cross-tenant data leaks.
-// Templates in GlobalTeamID are accessed via dedicated template endpoints only.
-func validateTeamAccess(r *http.Request, requestedTeamID string) (string, error) {
-        userTeamID := getTeamID(r)
-        
-        // SECURITY: Block access to GlobalTeamID to prevent cross-tenant data leaks
-        // System templates are accessed via dedicated template endpoints
-        if requestedTeamID == model.GlobalTeamID {
-                return "", model.NewErrPermission("access denied: cannot directly access global team")
-        }
-        
-        // User must be accessing their own team's data
-        if requestedTeamID != userTeamID {
-                return "", model.NewErrPermission("access denied: team mismatch")
-        }
-        
-        return requestedTeamID, nil
+// Native sessions are bound to one workspace. A Mattermost user may belong to
+// several teams, so authorize the requested team against active host memberships.
+func (a *API) validateTeamAccess(r *http.Request, teamID string) (string, error) {
+	if teamID == "" || teamID == model.GlobalTeamID {
+		return "", model.NewErrPermission("access denied to team")
+	}
+	if a.MattermostAuth {
+		userID := getUserID(r)
+		if a.permissions.HasPermissionToTeam(userID, teamID, model.PermissionViewTeam) {
+			teams, err := a.app.GetTeamsForUser(userID)
+			if err != nil {
+				return "", err
+			}
+			for _, team := range teams {
+				if team.ID == teamID {
+					return teamID, nil
+				}
+			}
+		}
+	} else if teamID == getTeamID(r) {
+		return teamID, nil
+	}
+	return "", model.NewErrPermission("access denied: team mismatch")
 }
 
-// validateTeamAccessForTemplates validates team access for template operations.
-// Allows GlobalTeamID="0" for reading system templates, but user's team for everything else.
-func validateTeamAccessForTemplates(r *http.Request, requestedTeamID string) (string, error) {
-        userTeamID := getTeamID(r)
-        
-        // GlobalTeamID is READ-ONLY for system templates
-        if requestedTeamID == model.GlobalTeamID {
-                return requestedTeamID, nil
-        }
-        
-        // User can access their own team's templates
-        if requestedTeamID != userTeamID {
-                return "", model.NewErrPermission("access denied: team mismatch")
-        }
-        
-        return requestedTeamID, nil
+// System templates may be read through the dedicated template route.
+func (a *API) validateTeamAccessForTemplates(r *http.Request, teamID string) (string, error) {
+	if teamID == model.GlobalTeamID {
+		return teamID, nil
+	}
+	return a.validateTeamAccess(r, teamID)
 }
 
 func (a *API) panicHandler(next http.Handler) http.Handler {
-        return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-                defer func() {
-                        if p := recover(); p != nil {
-                                a.logger.Error("Http handler panic",
-                                        mlog.Any("panic", p),
-                                        mlog.String("stack", string(debug.Stack())),
-                                        mlog.String("uri", r.URL.Path),
-                                )
-                                a.errorResponse(w, r, ErrHandlerPanic)
-                        }
-                }()
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		defer func() {
+			if p := recover(); p != nil {
+				a.logger.Error("Http handler panic",
+					mlog.Any("panic", p),
+					mlog.String("stack", string(debug.Stack())),
+					mlog.String("uri", r.URL.Path),
+				)
+				a.errorResponse(w, r, ErrHandlerPanic)
+			}
+		}()
 
-                next.ServeHTTP(w, r)
-        })
+		next.ServeHTTP(w, r)
+	})
 }
 
 func (a *API) requireCSRFToken(next http.Handler) http.Handler {
-        return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-                if !a.checkCSRFToken(r) {
-                        a.logger.Error("checkCSRFToken FAILED")
-                        a.errorResponse(w, r, model.NewErrBadRequest("checkCSRFToken FAILED"))
-                        return
-                }
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !a.checkCSRFToken(r) {
+			a.logger.Error("checkCSRFToken FAILED")
+			a.errorResponse(w, r, model.NewErrBadRequest("checkCSRFToken FAILED"))
+			return
+		}
 
-                next.ServeHTTP(w, r)
-        })
+		next.ServeHTTP(w, r)
+	})
 }
 
 func (a *API) checkCSRFToken(r *http.Request) bool {
-        token := r.Header.Get(HeaderRequestedWith)
-        return token == HeaderRequestedWithXML
+	token := r.Header.Get(HeaderRequestedWith)
+	return token == HeaderRequestedWithXML
 }
 
 func (a *API) hasValidReadTokenForBoard(r *http.Request, boardID string) bool {
-        query := r.URL.Query()
-        readToken := query.Get("read_token")
+	query := r.URL.Query()
+	readToken := query.Get("read_token")
 
-        if len(readToken) < 1 {
-                return false
-        }
+	if len(readToken) < 1 {
+		return false
+	}
 
-        isValid, err := a.app.IsValidReadToken(boardID, readToken)
-        if err != nil {
-                a.logger.Error("IsValidReadTokenForBoard ERROR", mlog.Err(err))
-                return false
-        }
+	isValid, err := a.app.IsValidReadToken(boardID, readToken)
+	if err != nil {
+		a.logger.Error("IsValidReadTokenForBoard ERROR", mlog.Err(err))
+		return false
+	}
 
-        return isValid
+	return isValid
 }
 
 func (a *API) userIsGuest(userID string) (bool, error) {
-        if a.singleUserToken != "" {
-                return false, nil
-        }
-        return a.app.UserIsGuest(userID)
+	if a.singleUserToken != "" {
+		return false, nil
+	}
+	return a.app.UserIsGuest(userID)
 }
 
 // Response helpers
 
 func (a *API) errorResponse(w http.ResponseWriter, r *http.Request, err error) {
-        a.logger.Error(err.Error())
-        errorResponse := model.ErrorResponse{Error: err.Error()}
+	a.logger.Error(err.Error())
+	errorResponse := model.ErrorResponse{Error: err.Error()}
 
-        switch {
-        case model.IsErrBadRequest(err):
-                errorResponse.ErrorCode = http.StatusBadRequest
-        case model.IsErrUnauthorized(err):
-                errorResponse.ErrorCode = http.StatusUnauthorized
-        case model.IsErrForbidden(err):
-                errorResponse.ErrorCode = http.StatusForbidden
-        case model.IsErrNotFound(err):
-                errorResponse.ErrorCode = http.StatusNotFound
-        case model.IsErrRequestEntityTooLarge(err):
-                errorResponse.ErrorCode = http.StatusRequestEntityTooLarge
-        case model.IsErrNotImplemented(err):
-                errorResponse.ErrorCode = http.StatusNotImplemented
-        default:
-                a.logger.Error("API ERROR",
-                        mlog.Int("code", http.StatusInternalServerError),
-                        mlog.Err(err),
-                        mlog.String("api", r.URL.Path),
-                )
-                errorResponse.Error = "internal server error"
-                errorResponse.ErrorCode = http.StatusInternalServerError
-        }
+	switch {
+	case model.IsErrBadRequest(err):
+		errorResponse.ErrorCode = http.StatusBadRequest
+	case model.IsErrUnauthorized(err):
+		errorResponse.ErrorCode = http.StatusUnauthorized
+	case model.IsErrForbidden(err):
+		errorResponse.ErrorCode = http.StatusForbidden
+	case model.IsErrNotFound(err):
+		errorResponse.ErrorCode = http.StatusNotFound
+	case model.IsErrRequestEntityTooLarge(err):
+		errorResponse.ErrorCode = http.StatusRequestEntityTooLarge
+	case model.IsErrNotImplemented(err):
+		errorResponse.ErrorCode = http.StatusNotImplemented
+	default:
+		a.logger.Error("API ERROR",
+			mlog.Int("code", http.StatusInternalServerError),
+			mlog.Err(err),
+			mlog.String("api", r.URL.Path),
+		)
+		errorResponse.Error = "internal server error"
+		errorResponse.ErrorCode = http.StatusInternalServerError
+	}
 
-        setResponseHeader(w, "Content-Type", "application/json")
-        data, err := json.Marshal(errorResponse)
-        if err != nil {
-                data = []byte("{}")
-        }
+	setResponseHeader(w, "Content-Type", "application/json")
+	data, err := json.Marshal(errorResponse)
+	if err != nil {
+		data = []byte("{}")
+	}
 
-        w.WriteHeader(errorResponse.ErrorCode)
-        _, _ = w.Write(data)
+	w.WriteHeader(errorResponse.ErrorCode)
+	_, _ = w.Write(data)
 }
 
 func stringResponse(w http.ResponseWriter, message string) {
-        setResponseHeader(w, "Content-Type", "text/plain")
-        _, _ = fmt.Fprint(w, message)
+	setResponseHeader(w, "Content-Type", "text/plain")
+	_, _ = fmt.Fprint(w, message)
 }
 
 func jsonStringResponse(w http.ResponseWriter, code int, message string) { //nolint:unparam
-        setResponseHeader(w, "Content-Type", "application/json")
-        w.WriteHeader(code)
-        fmt.Fprint(w, message)
+	setResponseHeader(w, "Content-Type", "application/json")
+	w.WriteHeader(code)
+	fmt.Fprint(w, message)
 }
 
-func jsonBytesResponse(w http.ResponseWriter, code int, json []byte) { //nolint:unparam
-        setResponseHeader(w, "Content-Type", "application/json")
-        w.WriteHeader(code)
-        _, _ = w.Write(json)
+func jsonBytesResponse(w http.ResponseWriter, code int, json []byte) {
+	setResponseHeader(w, "Content-Type", "application/json")
+	w.WriteHeader(code)
+	_, _ = w.Write(json)
 }
 
 func setResponseHeader(w http.ResponseWriter, key string, value string) { //nolint:unparam
-        header := w.Header()
-        if header == nil {
-                return
-        }
-        header.Set(key, value)
+	header := w.Header()
+	if header == nil {
+		return
+	}
+	header.Set(key, value)
 }

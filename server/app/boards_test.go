@@ -52,6 +52,7 @@ func TestAddMemberToBoard(t *testing.T) {
 				},
 			},
 		}, nil).Times(2)
+		th.expectCategoryAssignment("team_id_1", "user_id_1", "default_category_id", "board_id_1")
 		th.Store.EXPECT().AddUpdateCategoryBoard("user_id_1", "default_category_id", []string{"board_id_1"}).Return(nil)
 
 		addedBoardMember, err := th.App.AddMemberToBoard(boardMember)
@@ -126,6 +127,7 @@ func TestAddMemberToBoard(t *testing.T) {
 				},
 			},
 		}, nil).Times(2)
+		th.expectCategoryAssignment("team_id_1", "user_id_1", "default_category_id", "board_id_1")
 		th.Store.EXPECT().AddUpdateCategoryBoard("user_id_1", "default_category_id", []string{"board_id_1"}).Return(nil)
 		th.API.EXPECT().HasPermissionToTeam("user_id_1", "team_id_1", model.PermissionManageTeam).Return(false).Times(1)
 
@@ -136,10 +138,9 @@ func TestAddMemberToBoard(t *testing.T) {
 }
 
 func TestPatchBoard(t *testing.T) {
-	th, tearDown := SetupTestHelper(t)
-	defer tearDown()
-
 	t.Run("base case, title patch", func(t *testing.T) {
+		th, tearDown := SetupTestHelper(t)
+		defer tearDown()
 		const boardID = "board_id_1"
 		const userID = "user_id_1"
 		const teamID = "team_id_1"
@@ -166,6 +167,8 @@ func TestPatchBoard(t *testing.T) {
 	})
 
 	t.Run("patch type open, no users", func(t *testing.T) {
+		th, tearDown := SetupTestHelper(t)
+		defer tearDown()
 		const boardID = "board_id_1"
 		const userID = "user_id_2"
 		const teamID = "team_id_1"
@@ -185,7 +188,6 @@ func TestPatchBoard(t *testing.T) {
 
 		// Type not null will retrieve team members
 		th.Store.EXPECT().GetUsersByTeam(teamID, "", false, false).Return([]*model.User{}, nil)
-		th.Store.EXPECT().GetUserByID(userID).Return(&model.User{ID: userID, Username: "UserName"}, nil)
 
 		th.Store.EXPECT().PatchBoard(boardID, patch, userID).Return(
 			&model.Board{
@@ -205,6 +207,8 @@ func TestPatchBoard(t *testing.T) {
 	})
 
 	t.Run("patch type private, no users", func(t *testing.T) {
+		th, tearDown := SetupTestHelper(t)
+		defer tearDown()
 		const boardID = "board_id_1"
 		const userID = "user_id_2"
 		const teamID = "team_id_1"
@@ -243,6 +247,8 @@ func TestPatchBoard(t *testing.T) {
 	})
 
 	t.Run("patch type open, single user", func(t *testing.T) {
+		th, tearDown := SetupTestHelper(t)
+		defer tearDown()
 		const boardID = "board_id_1"
 		const userID = "user_id_2"
 		const teamID = "team_id_1"
@@ -281,6 +287,8 @@ func TestPatchBoard(t *testing.T) {
 	})
 
 	t.Run("patch type private, single user", func(t *testing.T) {
+		th, tearDown := SetupTestHelper(t)
+		defer tearDown()
 		const boardID = "board_id_1"
 		const userID = "user_id_2"
 		const teamID = "team_id_1"
@@ -319,6 +327,8 @@ func TestPatchBoard(t *testing.T) {
 	})
 
 	t.Run("patch type open, user with member", func(t *testing.T) {
+		th, tearDown := SetupTestHelper(t)
+		defer tearDown()
 		const boardID = "board_id_1"
 		const userID = "user_id_2"
 		const teamID = "team_id_1"
@@ -334,7 +344,7 @@ func TestPatchBoard(t *testing.T) {
 			ID:         boardID,
 			TeamID:     teamID,
 			IsTemplate: true,
-		}, nil).Times(3)
+		}, nil).Times(2)
 
 		th.API.EXPECT().HasPermissionToTeam(userID, teamID, model.PermissionManageTeam).Return(false).Times(1)
 
@@ -360,6 +370,8 @@ func TestPatchBoard(t *testing.T) {
 	})
 
 	t.Run("patch type private, user with member", func(t *testing.T) {
+		th, tearDown := SetupTestHelper(t)
+		defer tearDown()
 		const boardID = "board_id_1"
 		const userID = "user_id_2"
 		const teamID = "team_id_1"
@@ -376,7 +388,7 @@ func TestPatchBoard(t *testing.T) {
 			TeamID:     teamID,
 			IsTemplate: true,
 			ChannelID:  "",
-		}, nil).Times(1)
+		}, nil).Times(2)
 
 		th.API.EXPECT().HasPermissionToTeam(userID, teamID, model.PermissionManageTeam).Return(false).Times(1)
 
@@ -402,6 +414,8 @@ func TestPatchBoard(t *testing.T) {
 	})
 
 	t.Run("patch type channel, user without post permissions", func(t *testing.T) {
+		th, tearDown := SetupTestHelper(t)
+		defer tearDown()
 		const boardID = "board_id_1"
 		const userID = "user_id_2"
 		const teamID = "team_id_1"
@@ -427,6 +441,8 @@ func TestPatchBoard(t *testing.T) {
 	})
 
 	t.Run("patch type channel, user with post permissions", func(t *testing.T) {
+		th, tearDown := SetupTestHelper(t)
+		defer tearDown()
 		const boardID = "board_id_1"
 		const userID = "user_id_2"
 		const teamID = "team_id_1"
@@ -457,6 +473,7 @@ func TestPatchBoard(t *testing.T) {
 		// - for AddTeamMembers check
 		th.Store.EXPECT().GetMembersForBoard(boardID).Return([]*model.BoardMember{}, nil).Times(2)
 
+		th.Store.EXPECT().GetUserByID(userID).Return(&model.User{ID: userID, Username: "UserName"}, nil)
 		th.Store.EXPECT().PostMessage(utils.Anything, "", "").Times(1)
 
 		patchedBoard, err := th.App.PatchBoard(patch, boardID, userID)
@@ -465,6 +482,8 @@ func TestPatchBoard(t *testing.T) {
 	})
 
 	t.Run("patch type remove channel, user without post permissions", func(t *testing.T) {
+		th, tearDown := SetupTestHelper(t)
+		defer tearDown()
 		const boardID = "board_id_1"
 		const userID = "user_id_2"
 		const teamID = "team_id_1"
@@ -570,6 +589,7 @@ func TestBoardCategory(t *testing.T) {
 		}, nil)
 		th.Store.EXPECT().GetMembersForUser("user_id").Return([]*model.BoardMember{}, nil)
 		th.Store.EXPECT().GetBoardsForUserAndTeam("user_id", "team_id", false).Return([]*model.Board{}, nil)
+		th.expectCategoryAssignment("team_id", "user_id", "default_category_id", "board_id_1", "board_id_2", "board_id_3")
 		th.Store.EXPECT().AddUpdateCategoryBoard("user_id", "default_category_id", []string{
 			"board_id_1",
 			"board_id_2",
@@ -627,6 +647,7 @@ func TestDuplicateBoard(t *testing.T) {
 			},
 		}, nil).Times(3)
 
+		th.expectCategoryAssignment("team_id_1", "user_id_1", "category_id_1", board.ID)
 		th.Store.EXPECT().AddUpdateCategoryBoard("user_id_1", "category_id_1", utils.Anything).Return(nil)
 
 		// for WS change broadcast

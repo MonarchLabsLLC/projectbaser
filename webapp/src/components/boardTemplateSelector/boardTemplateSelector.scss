@@ -4,7 +4,7 @@
     @include z-index(modal-permissions-label);
     position: fixed;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     height: 100%;
     padding: 120px;
@@ -30,7 +30,7 @@
 .BoardTemplateSelector__backdrop {
     background-color: rgba(0, 0, 0, 0.56);
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 0;
     width: 100%;
     height: 100%;
@@ -42,7 +42,7 @@
     background-color: rgb(var(--center-channel-bg-rgb));
     border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     height: 100%;
     overflow: auto;
@@ -57,7 +57,7 @@
         justify-content: flex-end;
         padding: 20px;
         position: absolute;
-        right: 0;
+        inset-inline-end: 0;
         top: 0;
     }
 
@@ -79,8 +79,8 @@
             max-width: 640px;
             text-align: center;
             color: rgba(var(--center-channel-color-rgb), 0.56);
-            border-left: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
-            padding-left: 8px;
+            border-inline-start: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
+            padding-inline-start: 8px;
             margin: 0 0 0 8px;
         }
     }
@@ -91,7 +91,7 @@
         flex-direction: column;
         overflow: hidden;
         background-color: rgba(var(--center-channel-color-rgb), 0.04);
-        border-right: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
+        border-inline-end: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
     }
 
     .templates-sidebar__footer {
@@ -136,7 +136,7 @@
             .new-template {
                 width: 100%;
                 justify-content: flex-start;
-                padding-left: 14px;
+                padding-inline-start: 14px;
                 margin-bottom: 16px;
             }
         }

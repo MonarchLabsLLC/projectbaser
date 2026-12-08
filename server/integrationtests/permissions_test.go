@@ -104,11 +104,11 @@ func setupLocalClients(th *TestHelper) Clients {
 		Guest:        nil,
 	}
 
-	// get token
-	team, resp := th.Client.GetTeam(model.GlobalTeamID)
-	th.CheckOK(resp)
-	require.NotNil(th.T, team)
-	require.NotNil(th.T, team.SignupToken)
+	// Existing unscoped root invitations remain valid for registration. The
+	// fixture owns this token; workspace sessions cannot retrieve it over HTTP.
+	team, err := th.Server.App().GetRootTeam()
+	require.NoError(th.T, err)
+	require.NotEmpty(th.T, team.SignupToken)
 
 	th.RegisterAndLogin(clients.NoTeamMember, userNoTeamMember, userNoTeamMember+"@sample.com", password, team.SignupToken)
 	userNoTeamMemberID = clients.NoTeamMember.GetUserID()
@@ -127,6 +127,16 @@ func setupLocalClients(th *TestHelper) Clients {
 
 	th.RegisterAndLogin(clients.Admin, userAdmin, userAdmin+"@sample.com", password, team.SignupToken)
 	userAdminID = clients.Admin.GetUserID()
+
+	// Native signups get separate personal teams. The role matrix describes
+	// a shared board team and a control account outside it.
+	const boardTeam = "test-team"
+	th.createFixtureTeam(boardTeam, userAdminID)
+	th.useFixtureTeam(clients.Admin, boardTeam)
+	for _, c := range []*client.Client{clients.TeamMember, clients.Viewer, clients.Commenter, clients.Editor} {
+		require.NoError(th.T, th.Server.App().AddUserToTeam(boardTeam, c.GetUserID(), "member"))
+		th.useFixtureTeam(c, boardTeam)
+	}
 
 	return clients
 }
@@ -360,10 +370,29 @@ func TestPermissionsGetTeamBoards(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[1].expectedStatusCode = http.StatusOK
-		ttCases[1].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
+}
+
+// The host permission fixture grants view-team for an arbitrary team. The
+// membership store deliberately grants this user only test-team and other-team.
+func TestPluginRequestedTeamRequiresMembership(t *testing.T) {
+	th := SetupTestHelperPluginMode(t)
+	defer th.TearDown()
+	clients := setupClients(th)
+	data := setupData(t, th)
+	foreign := "unjoined-team"
+	board := toJSON(t, model.Board{Title: "Foreign", TeamID: foreign, Type: model.BoardTypePrivate})
+	foreignTemplate, err := th.Server.App().CreateBoard(&model.Board{Title: "Foreign template", TeamID: foreign, IsTemplate: true, Type: model.BoardTypeOpen}, userAdminID, true)
+	require.NoError(t, err)
+	runTestCases(t, []TestCase{
+		{"/teams/" + foreign + "/boards", methodGet, "", userAdmin, http.StatusForbidden, 0},
+		{"/teams/" + foreign + "/templates", methodGet, "", userAdmin, http.StatusForbidden, 0},
+		{"/boards", methodPost, board, userAdmin, http.StatusForbidden, 0},
+		{"/boards/{PRIVATE_BOARD_ID}/duplicate?toTeam=" + foreign, methodPost, "", userAdmin, http.StatusForbidden, 0},
+		{"/boards/" + foreignTemplate.ID + "/duplicate?toTeam=test-team", methodPost, "", userAdmin, http.StatusForbidden, 0},
+		{"/boards/{PUBLIC_TEMPLATE_ID}/duplicate?toTeam=0", methodPost, "", userAdmin, http.StatusForbidden, 0},
+	}, data, clients)
 }
 
 func TestPermissionsSearchTeamBoards(t *testing.T) {
@@ -390,8 +419,6 @@ func TestPermissionsSearchTeamBoards(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[1].expectedStatusCode = http.StatusOK
-		ttCases[1].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -475,15 +502,13 @@ func TestPermissionsGetTeamTemplates(t *testing.T) {
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
 		extraSetup(t, th)
-		ttCases[1].expectedStatusCode = http.StatusOK
-		ttCases[1].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
 
 func TestPermissionsCreateBoard(t *testing.T) {
 	publicBoard := toJSON(t, model.Board{Title: "Board To Create", TeamID: "test-team", Type: model.BoardTypeOpen})
-	privateBoard := toJSON(t, model.Board{Title: "Board To Create", TeamID: "test-team", Type: model.BoardTypeOpen})
+	privateBoard := toJSON(t, model.Board{Title: "Board To Create", TeamID: "test-team", Type: model.BoardTypePrivate})
 
 	ttCases := []TestCase{
 		// Create Public boards
@@ -510,10 +535,6 @@ func TestPermissionsCreateBoard(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[1].expectedStatusCode = http.StatusOK
-		ttCases[1].totalResults = 1
-		ttCases[5].expectedStatusCode = http.StatusOK
-		ttCases[5].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -573,10 +594,6 @@ func TestPermissionsGetBoard(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[9].expectedStatusCode = http.StatusOK
-		ttCases[9].totalResults = 1
-		ttCases[25].expectedStatusCode = http.StatusOK
-		ttCases[25].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -926,8 +943,6 @@ func TestPermissionsDuplicateBoard(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[25].expectedStatusCode = http.StatusOK
-		ttCases[25].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 
@@ -981,8 +996,13 @@ func TestPermissionsDuplicateBoard(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[25].expectedStatusCode = http.StatusOK
-		ttCases[25].totalResults = 1
+		// Every signed-in client is using a workspace other than the destination.
+		for i := range ttCases {
+			if ttCases[i].userRole != userAnon {
+				ttCases[i].expectedStatusCode = http.StatusForbidden
+				ttCases[i].totalResults = 0
+			}
+		}
 		runTestCases(t, ttCases, testData, clients)
 	})
 
@@ -1088,8 +1108,6 @@ func TestPermissionsGetBoardBlocks(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[25].expectedStatusCode = http.StatusOK
-		ttCases[25].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -2073,10 +2091,6 @@ func TestPermissionsJoinBoardAsMember(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[9].expectedStatusCode = http.StatusOK
-		ttCases[9].totalResults = 1
-		ttCases[25].expectedStatusCode = http.StatusOK
-		ttCases[25].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -2337,10 +2351,8 @@ func TestPermissionsListTeams(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[1].expectedStatusCode = http.StatusOK
-		for i := range ttCases {
-			ttCases[i].totalResults = 1
-		}
+		// The outsider has a personal team. The members also have the shared fixture team.
+		ttCases[1].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -2379,7 +2391,7 @@ func TestPermissionsGetTeam(t *testing.T) {
 		testData := setupData(t, th)
 		ttCases := []TestCase{
 			{"/teams/test-team", methodGet, "", userAnon, http.StatusUnauthorized, 0},
-			{"/teams/test-team", methodGet, "", userNoTeamMember, http.StatusOK, 1},
+			{"/teams/test-team", methodGet, "", userNoTeamMember, http.StatusForbidden, 0},
 			{"/teams/test-team", methodGet, "", userTeamMember, http.StatusOK, 1},
 			{"/teams/test-team", methodGet, "", userViewer, http.StatusOK, 1},
 			{"/teams/test-team", methodGet, "", userCommenter, http.StatusOK, 1},
@@ -2414,9 +2426,10 @@ func TestPermissionsRegenerateSignupToken(t *testing.T) {
 		ttCases := []TestCase{
 			{"/teams/test-team/regenerate_signup_token", methodPost, "", userAnon, http.StatusUnauthorized, 0},
 			{"/teams/test-team/regenerate_signup_token", methodPost, "", userAdmin, http.StatusOK, 0},
+			{"/teams/test-team/regenerate_signup_token", methodPost, "", userTeamMember, http.StatusForbidden, 0},
 
 			{"/teams/empty-team/regenerate_signup_token", methodPost, "", userAnon, http.StatusUnauthorized, 0},
-			{"/teams/empty-team/regenerate_signup_token", methodPost, "", userAdmin, http.StatusOK, 0},
+			{"/teams/empty-team/regenerate_signup_token", methodPost, "", userAdmin, http.StatusForbidden, 0},
 		}
 		runTestCases(t, ttCases, testData, clients)
 	})
@@ -2456,7 +2469,7 @@ func TestPermissionsGetTeamUsers(t *testing.T) {
 		testData := setupData(t, th)
 		ttCases := []TestCase{
 			{"/teams/test-team/users", methodGet, "", userAnon, http.StatusUnauthorized, 0},
-			{"/teams/test-team/users", methodGet, "", userNoTeamMember, http.StatusOK, 7},
+			{"/teams/test-team/users", methodGet, "", userNoTeamMember, http.StatusForbidden, 0},
 			{"/teams/test-team/users", methodGet, "", userTeamMember, http.StatusOK, 7},
 			{"/teams/test-team/users", methodGet, "", userViewer, http.StatusOK, 7},
 			{"/teams/test-team/users", methodGet, "", userCommenter, http.StatusOK, 7},
@@ -2747,8 +2760,6 @@ func TestPermissionsCreateBoardsAndBlocks(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[1].expectedStatusCode = http.StatusOK
-		ttCases[1].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -2949,10 +2960,9 @@ func TestPermissionsRegister(t *testing.T) {
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
 
-		team, resp := th.Client.GetTeam(model.GlobalTeamID)
-		th.CheckOK(resp)
-		require.NotNil(th.T, team)
-		require.NotNil(th.T, team.SignupToken)
+		team, err := th.Server.App().GetRootTeam()
+		require.NoError(t, err)
+		require.NotEmpty(t, team.SignupToken)
 
 		postData := toJSON(t, model.RegisterRequest{
 			Username: "newuser",
@@ -3014,8 +3024,6 @@ func TestPermissionsGetCategories(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[1].expectedStatusCode = http.StatusOK
-		ttCases[1].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -3075,8 +3083,6 @@ func TestPermissionsCreateCategory(t *testing.T) {
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
 		ttCases := ttCasesF()
-		ttCases[1].expectedStatusCode = http.StatusOK
-		ttCases[1].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -3181,23 +3187,21 @@ func TestPermissionsUpdateCategory(t *testing.T) {
 		testData := setupData(t, th)
 		extraData := extraSetup(t, th)
 		ttCases := ttCasesF(extraData)
-		ttCases[1].expectedStatusCode = http.StatusOK
-		ttCases[1].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
 
 func TestPermissionsDeleteCategory(t *testing.T) {
-	ttCasesF := func(extraData map[string]string) []TestCase {
+	ttCasesF := func(extraData map[string]string, otherTeamMemberStatus int) []TestCase {
 		return []TestCase{
 			{"/teams/other-team/categories/any", methodDelete, "", userAnon, http.StatusUnauthorized, 0},
 			{"/teams/other-team/categories/" + extraData["noTeamMember"], methodDelete, "", userNoTeamMember, http.StatusForbidden, 0},
-			{"/teams/other-team/categories/" + extraData["teamMember"], methodDelete, "", userTeamMember, http.StatusBadRequest, 0},
-			{"/teams/other-team/categories/" + extraData["viewer"], methodDelete, "", userViewer, http.StatusBadRequest, 0},
-			{"/teams/other-team/categories/" + extraData["commenter"], methodDelete, "", userCommenter, http.StatusBadRequest, 0},
-			{"/teams/other-team/categories/" + extraData["editor"], methodDelete, "", userEditor, http.StatusBadRequest, 0},
-			{"/teams/other-team/categories/" + extraData["admin"], methodDelete, "", userAdmin, http.StatusBadRequest, 0},
-			{"/teams/other-team/categories/" + extraData["guest"], methodDelete, "", userGuest, http.StatusBadRequest, 0},
+			{"/teams/other-team/categories/" + extraData["teamMember"], methodDelete, "", userTeamMember, otherTeamMemberStatus, 0},
+			{"/teams/other-team/categories/" + extraData["viewer"], methodDelete, "", userViewer, otherTeamMemberStatus, 0},
+			{"/teams/other-team/categories/" + extraData["commenter"], methodDelete, "", userCommenter, otherTeamMemberStatus, 0},
+			{"/teams/other-team/categories/" + extraData["editor"], methodDelete, "", userEditor, otherTeamMemberStatus, 0},
+			{"/teams/other-team/categories/" + extraData["admin"], methodDelete, "", userAdmin, otherTeamMemberStatus, 0},
+			{"/teams/other-team/categories/" + extraData["guest"], methodDelete, "", userGuest, otherTeamMemberStatus, 0},
 
 			{"/teams/test-team/categories/any", methodDelete, "", userAnon, http.StatusUnauthorized, 0},
 			{"/teams/test-team/categories/" + extraData["noTeamMember"], methodDelete, "", userNoTeamMember, http.StatusForbidden, 0},
@@ -3256,7 +3260,7 @@ func TestPermissionsDeleteCategory(t *testing.T) {
 		clients := setupClients(th)
 		testData := setupData(t, th)
 		extraData := extraSetup(t, th)
-		ttCases := ttCasesF(extraData)
+		ttCases := ttCasesF(extraData, http.StatusBadRequest)
 		runTestCases(t, ttCases, testData, clients)
 	})
 	t.Run("local", func(t *testing.T) {
@@ -3265,11 +3269,7 @@ func TestPermissionsDeleteCategory(t *testing.T) {
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
 		extraData := extraSetup(t, th)
-		ttCases := ttCasesF(extraData)
-		ttCases[1].expectedStatusCode = http.StatusBadRequest
-		ttCases[1].totalResults = 0
-		ttCases[9].expectedStatusCode = http.StatusOK
-		ttCases[9].totalResults = 1
+		ttCases := ttCasesF(extraData, http.StatusForbidden)
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -3344,8 +3344,6 @@ func TestPermissionsUpdateCategoryBoard(t *testing.T) {
 		testData := setupData(t, th)
 		extraData := extraSetup(t, th)
 		ttCases := ttCasesF(testData, extraData)
-		ttCases[1].expectedStatusCode = http.StatusOK
-		ttCases[1].totalResults = 0
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -3581,8 +3579,6 @@ func TestPermissionsOnboard(t *testing.T) {
 		err := th.Server.App().InitTemplates()
 		require.NoError(t, err, "InitTemplates should not fail")
 
-		ttCases[1].expectedStatusCode = http.StatusOK
-		ttCases[1].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }
@@ -3666,8 +3662,6 @@ func TestPermissionsBoardArchiveImport(t *testing.T) {
 		defer th.TearDown()
 		clients := setupLocalClients(th)
 		testData := setupData(t, th)
-		ttCases[1].expectedStatusCode = http.StatusOK
-		ttCases[1].totalResults = 1
 		runTestCases(t, ttCases, testData, clients)
 	})
 }

@@ -6,13 +6,10 @@ import {Provider as ReduxProvider} from 'react-redux'
 import {IntlProvider} from 'react-intl'
 import {History} from 'history'
 
-import HelpIcon from '../../widgets/icons/help'
 import store from '../../store'
 import {useAppSelector} from '../../store/hooks'
 import {getLanguage} from '../../store/language'
-import {getMessages} from '../../i18n'
-
-import {Constants} from '../../constants'
+import {useMessages} from '../../i18n'
 
 import GlobalHeaderSettingsMenu from './globalHeaderSettingsMenu'
 
@@ -24,11 +21,12 @@ type HeaderItemProps = {
 
 const HeaderItems = (props: HeaderItemProps) => {
     const language = useAppSelector<string>(getLanguage)
+    const messages = useMessages(language)
 
     return (
         <IntlProvider
             locale={language.split(/[_]/)[0]}
-            messages={getMessages(language)}
+            messages={messages}
         >
             <div className='GlobalHeaderComponent'>
                 <span className='spacer'/>

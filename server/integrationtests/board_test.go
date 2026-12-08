@@ -38,7 +38,7 @@ func TestGetBoards(t *testing.T) {
 		th := SetupTestHelper(t).InitBasic()
 		defer th.TearDown()
 
-		teamID := "0"
+		teamID := testTeamID
 		otherTeamID := "other-team-id"
 		user1 := th.GetUser1()
 		user2 := th.GetUser2()
@@ -105,6 +105,10 @@ func TestGetBoards(t *testing.T) {
 			rBoard3,
 		}, boards)
 
+		_, resp = th.Client.GetBoardsForTeam(otherTeamID)
+		th.CheckForbidden(resp)
+		th.createFixtureTeam(otherTeamID, user1.ID)
+		th.useFixtureTeam(th.Client, otherTeamID)
 		boardsFromOtherTeam, resp := th.Client.GetBoardsForTeam(otherTeamID)
 		th.CheckOK(resp)
 		require.NotNil(t, boardsFromOtherTeam)
@@ -413,7 +417,7 @@ func TestGetAllBlocksForBoard(t *testing.T) {
 	th := SetupTestHelperWithToken(t).Start()
 	defer th.TearDown()
 
-	board := th.CreateBoard("board-id", model.BoardTypeOpen)
+	board := th.CreateBoard(testTeamID, model.BoardTypeOpen)
 
 	parentBlockID := utils.NewID(utils.IDTypeBlock)
 	childBlockID1 := utils.NewID(utils.IDTypeBlock)
@@ -1872,7 +1876,7 @@ func TestGetTemplates(t *testing.T) {
 		err := th.Server.App().InitTemplates()
 		require.NoError(t, err, "InitTemplates should not fail")
 
-		teamID := "my-team-id"
+		teamID := testTeamID
 		rBoards, resp := th.Client.GetTemplatesForTeam("0")
 		th.CheckOK(resp)
 		require.NotNil(t, rBoards)

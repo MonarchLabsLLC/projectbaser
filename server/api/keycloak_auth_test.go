@@ -44,7 +44,8 @@ func TestHasRequiredRole(t *testing.T) {
 	}
 
 	testAPI := &API{}
-	for _, test := range tests {
+	for i := range tests {
+		test := &tests[i]
 		t.Run(test.name, func(t *testing.T) {
 			if got := testAPI.hasRequiredRole(&test.claims, requiredKeycloakRole); got != test.want {
 				t.Fatalf("hasRequiredRole() = %v, want %v", got, test.want)

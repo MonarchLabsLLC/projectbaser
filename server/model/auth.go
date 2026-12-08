@@ -58,6 +58,8 @@ type LoginResponse struct {
 	// Session token
 	// required: true
 	Token string `json:"token"`
+	// Primary workspace assigned by the server to this session.
+	TeamID string `json:"teamId,omitempty"`
 }
 
 func LoginResponseFromJSON(data io.Reader) (*LoginResponse, error) {
@@ -86,6 +88,8 @@ type RegisterRequest struct {
 	// Registration authorization token
 	// required: true
 	Token string `json:"token"`
+	// The workspace that issued this invitation. Omitted by legacy root invitations.
+	InviteTeamID string `json:"inviteTeamId,omitempty"`
 }
 
 func (rd *RegisterRequest) IsValid() error {

@@ -288,7 +288,7 @@ func TestTeamUploadFile(t *testing.T) {
 		th := SetupTestHelper(t).InitBasic()
 		defer th.TearDown()
 
-		teamID := "0"
+		teamID := testTeamID
 		boardID := utils.NewID(utils.IDTypeBoard)
 		data := randomBytes(t, 1024)
 		result, resp := th.Client.TeamUploadFile(teamID, boardID, bytes.NewReader(data))
@@ -300,7 +300,7 @@ func TestTeamUploadFile(t *testing.T) {
 		th := SetupTestHelper(t).InitBasic()
 		defer th.TearDown()
 
-		teamID := "0"
+		teamID := testTeamID
 		newBoard := &model.Board{
 			Type:   model.BoardTypeOpen,
 			TeamID: teamID,
@@ -321,7 +321,7 @@ func TestTeamUploadFile(t *testing.T) {
 		th := SetupTestHelper(t).InitBasic()
 		defer th.TearDown()
 
-		teamID := "0"
+		teamID := testTeamID
 		newBoard := &model.Board{
 			Type:   model.BoardTypeOpen,
 			TeamID: teamID,

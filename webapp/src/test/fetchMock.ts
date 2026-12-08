@@ -8,7 +8,7 @@ class FetchMock {
     })
 
     static async jsonResponse(json: string): Promise<Response> {
-        const response = new Response(json)
+        const response = new Response(json, {status: 200, headers: {'Content-Type': 'application/json'}})
         return response
     }
 }

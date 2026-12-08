@@ -23,14 +23,14 @@ func (a *App) ExportArchive(w io.Writer, opt model.ExportArchiveOptions) (errs e
 	}
 
 	merr := merror.New()
-	defer func() {
-		errs = merr.ErrorOrNil()
-	}()
 
 	// wrap the writer in a zip.
 	zw := zip.NewWriter(w)
 	defer func() {
-		merr.Append(zw.Close())
+		if err := zw.Close(); err != nil {
+			merr.Append(err)
+		}
+		errs = merr.ErrorOrNil()
 	}()
 
 	if err := a.writeArchiveVersion(zw); err != nil {

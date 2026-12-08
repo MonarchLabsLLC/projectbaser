@@ -3,10 +3,11 @@
 import React from 'react'
 import {useIntl} from 'react-intl'
 
+import {Sparkles} from 'lucide-react'
+
 import RandomIcon from '../widgets/icons/random'
 import LucidePicker from '../widgets/lucidePicker'
 import DeleteIcon from '../widgets/icons/delete'
-import {Sparkles} from 'lucide-react'
 import Menu from '../widgets/menu'
 import MenuWrapper from '../widgets/menuWrapper'
 import './iconSelector.scss'

@@ -87,7 +87,7 @@ const SidebarBoardItem = (props: Props) => {
             <Menu.Text
                 key={category.id}
                 id={category.id}
-                name={category.name}
+                name={category.type === 'system' && category.name.toLowerCase() === 'boards' ? intl.formatMessage({id: 'rhs-channel-boards-header.title', defaultMessage: 'Boards'}) : category.name}
                 icon={category.id === props.categoryBoards.id ? <Check/> : <Folder/>}
                 onClick={async (toCategoryID) => {
                     const fromCategoryID = props.categoryBoards.id
@@ -199,15 +199,15 @@ const SidebarBoardItem = (props: Props) => {
         if (!board.icon) {
             return <CompassIcon icon='product-boards'/>
         }
-        
+
         const iconName = convertEmojiToLucideIcon(board.icon)
         const IconComponent = (LucideIcons as any)[iconName]
-        
+
         if (IconComponent) {
-            return <IconComponent size={16} />
+            return <IconComponent size={16}/>
         }
-        
-        return <LucideIcons.Circle size={16} />
+
+        return <LucideIcons.Circle size={16}/>
     }
 
     const title = board.title || intl.formatMessage({id: 'Sidebar.untitled-board', defaultMessage: '(Untitled Board)'})

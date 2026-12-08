@@ -42,16 +42,28 @@ func TestLogin(t *testing.T) {
 	th.Store.EXPECT().GetUserByEmail("badEmail").Return(nil, errors.New("Bad Email"))
 	th.Store.EXPECT().GetUserByUsername("testUsername").Return(mockUser, nil).Times(2)
 	th.Store.EXPECT().GetUserByEmail("testEmail").Return(mockUser, nil)
-	th.Store.EXPECT().CreateSession(gomock.Any()).Return(nil).Times(2)
+	th.Store.EXPECT().GetPrimaryTeamForUser(mockUser.ID).Return(&model.Team{ID: "fixture-team"}, nil).Times(2)
+	th.Store.EXPECT().CreateSession(gomock.Any()).DoAndReturn(func(session *model.Session) error {
+		require.Equal(t, "fixture-team", session.Props["team_id"])
+		return nil
+	}).Times(2)
 
 	for _, test := range testcases {
 		t.Run(test.title, func(t *testing.T) {
+			if test.email != "" && !test.isError {
+				login, err := th.App.LoginWithTeam(test.userName, test.email, test.password, test.mfa)
+				require.NoError(t, err)
+				require.NotEmpty(t, login.Token)
+				require.Equal(t, "fixture-team", login.TeamID)
+				return
+			}
+
 			token, err := th.App.Login(test.userName, test.email, test.password, test.mfa)
 			if test.isError {
 				require.Error(t, err)
 			} else {
 				require.NoError(t, err)
-				require.NotNil(t, token)
+				require.NotEmpty(t, token)
 			}
 		})
 	}
@@ -109,7 +121,21 @@ func TestRegisterUser(t *testing.T) {
 	th.Store.EXPECT().GetUserByUsername("newUsername").Return(mockUser, errors.New("user not found"))
 	th.Store.EXPECT().GetUserByEmail("existingEmail").Return(mockUser, nil)
 	th.Store.EXPECT().GetUserByEmail("newEmail").Return(nil, model.NewErrNotFound("user"))
-	th.Store.EXPECT().CreateUser(gomock.Any()).Return(nil, nil)
+	var registeredUser, createdTeam string
+	th.Store.EXPECT().CreateUser(gomock.Any()).DoAndReturn(func(u *model.User) (*model.User, error) {
+		registeredUser = u.ID
+		return u, nil
+	})
+	th.Store.EXPECT().CreateTeam(gomock.Any()).DoAndReturn(func(team *model.Team) (*model.Team, error) {
+		require.Equal(t, registeredUser, team.ModifiedBy)
+		createdTeam = team.ID
+		return team, nil
+	})
+	th.Store.EXPECT().AddUserToTeam(gomock.Any(), gomock.Any(), "owner").DoAndReturn(func(teamID, userID, _ string) error {
+		require.Equal(t, createdTeam, teamID)
+		require.Equal(t, registeredUser, userID)
+		return nil
+	})
 
 	for _, test := range testcases {
 		t.Run(test.title, func(t *testing.T) {

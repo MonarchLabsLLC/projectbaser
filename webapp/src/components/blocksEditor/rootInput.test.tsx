@@ -2,9 +2,13 @@
 // See LICENSE.txt for license information.
 
 import React from 'react'
-import {render, screen, fireEvent} from '@testing-library/react'
+import {render as renderReact, screen, fireEvent} from '@testing-library/react'
+
+import {wrapIntl} from '../../testUtils'
 
 import RootInput from './rootInput'
+
+const render = (element: React.ReactElement) => renderReact(wrapIntl(element))
 
 describe('components/blocksEditor/rootInput', () => {
     test('should match Display snapshot', async () => {

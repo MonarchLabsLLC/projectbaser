@@ -16,6 +16,24 @@ beforeEach(() => {
     FetchMock.fn.mockReset()
 })
 
+test.each(['', 'previous-session'])('a late 401 cannot sign out a newer workspace session', async (previousSession) => {
+    octoClient.token = previousSession
+    FetchMock.fn.mockImplementationOnce(async () => {
+        octoClient.token = 'new-session'
+        localStorage.setItem('focalboardTeamId', 'new-team')
+        return new Response(null, {status: 401})
+    })
+
+    try {
+        expect(await octoClient.getMe()).toBeUndefined()
+        expect(octoClient.token).toBe('new-session')
+        expect(localStorage.getItem('focalboardTeamId')).toBe('new-team')
+    } finally {
+        localStorage.removeItem('focalboardSessionId')
+        localStorage.removeItem('focalboardTeamId')
+    }
+})
+
 test('OctoClient: get blocks', async () => {
     const blocks = createBlocks()
 

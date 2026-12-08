@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"errors"
 	"testing"
 
@@ -8,6 +9,8 @@ import (
 	"github.com/mattermost/focalboard/server/model"
 	"github.com/stretchr/testify/require"
 )
+
+var errDuplicateKey = errors.New("duplicate key")
 
 func keycloakMember() *model.User {
 	return &model.User{
@@ -87,7 +90,7 @@ func TestGetOrCreateKeycloakUserEmailSync(t *testing.T) {
 	}{
 		{"an unverified Keycloak email never replaces the stored email", "new@example.com", false, nil},
 		{"an email Keycloak does not confirm for this token is ignored", "someone@example.com", true, nil},
-		{"a Keycloak outage keeps the stored email", "", false, errors.New("timeout")},
+		{"a Keycloak outage keeps the stored email", "", false, context.DeadlineExceeded},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			th, tearDown := SetupTestHelper(t)
@@ -121,7 +124,7 @@ func TestGetOrCreateKeycloakUserEmailSync(t *testing.T) {
 		th.Store.EXPECT().GetUserByKeycloakSubID("sub-1").Return(keycloakMember(), nil)
 		th.Store.EXPECT().GetUserByEmail("new@example.com").Return(nil, model.NewErrNotFound("user"))
 		th.Store.EXPECT().GetUserByUsername("new@example.com").Return(nil, model.NewErrNotFound("user"))
-		th.Store.EXPECT().UpdateUser(gomock.Any()).Return(nil, errors.New("duplicate key"))
+		th.Store.EXPECT().UpdateUser(gomock.Any()).Return(nil, errDuplicateKey)
 		confirm, _ := confirmWith("new@example.com", true, nil)
 
 		user, err := th.App.GetOrCreateKeycloakUser("sub-1", "new@example.com", "", "", confirm)

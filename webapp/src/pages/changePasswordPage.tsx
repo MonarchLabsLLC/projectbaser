@@ -1,5 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
+import {useIntl} from 'react-intl'
 import React, {useState} from 'react'
 import {Link} from 'react-router-dom'
 
@@ -11,6 +12,7 @@ import {useAppSelector} from '../store/hooks'
 import {getMe} from '../store/users'
 
 const ChangePasswordPage = () => {
+    const regionalIntl = useIntl()
     const [oldPassword, setOldPassword] = useState('')
     const [newPassword, setNewPassword] = useState('')
     const [errorMessage, setErrorMessage] = useState('')
@@ -20,8 +22,8 @@ const ChangePasswordPage = () => {
     if (!user) {
         return (
             <div className='ChangePasswordPage'>
-                <div className='title'>{'Change Password'}</div>
-                <Link to='/login'>{'Log in first'}</Link>
+                <div className='title'>{regionalIntl.formatMessage({id: 'ui.change.password.a949f46', defaultMessage: 'Change Password'})}</div>
+                <Link to='/login'>{regionalIntl.formatMessage({id: 'ui.log.in.first.dae1f37', defaultMessage: 'Log in first'})}</Link>
             </div>
         )
     }
@@ -40,7 +42,7 @@ const ChangePasswordPage = () => {
 
     return (
         <div className='ChangePasswordPage'>
-            <div className='title'>{'Change Password'}</div>
+            <div className='title'>{regionalIntl.formatMessage({id: 'ui.change.password.a949f46', defaultMessage: 'Change Password'})}</div>
             <form
                 onSubmit={(e: React.FormEvent) => {
                     e.preventDefault()
@@ -51,7 +53,7 @@ const ChangePasswordPage = () => {
                     <input
                         id='login-oldpassword'
                         type='password'
-                        placeholder={'Enter current password'}
+                        placeholder={regionalIntl.formatMessage({id: 'ui.enter.current.password.3e2b5df', defaultMessage: 'Enter current password'})}
                         value={oldPassword}
                         onChange={(e) => {
                             setOldPassword(e.target.value)
@@ -63,7 +65,7 @@ const ChangePasswordPage = () => {
                     <input
                         id='login-newpassword'
                         type='password'
-                        placeholder={'Enter new password'}
+                        placeholder={regionalIntl.formatMessage({id: 'ui.enter.new.password.15f691f', defaultMessage: 'Enter new password'})}
                         value={newPassword}
                         onChange={(e) => {
                             setNewPassword(e.target.value)
@@ -75,7 +77,7 @@ const ChangePasswordPage = () => {
                     filled={true}
                     submit={true}
                 >
-                    {'Change password'}
+                    {regionalIntl.formatMessage({id: 'ui.change.password.3f9c991', defaultMessage: 'Change password'})}
                 </Button>
             </form>
             {errorMessage &&
@@ -87,10 +89,10 @@ const ChangePasswordPage = () => {
                 <Link
                     className='succeeded'
                     to='/'
-                >{'Password changed, click to continue.'}</Link>
+                >{regionalIntl.formatMessage({id: 'ui.password.changed.click.to.continue.1169032', defaultMessage: 'Password changed, click to continue.'})}</Link>
             }
             {!succeeded &&
-                <Link to='/'>{'Cancel'}</Link>
+                <Link to='/'>{regionalIntl.formatMessage({id: 'ui.cancel.19766ed', defaultMessage: 'Cancel'})}</Link>
             }
         </div>
     )

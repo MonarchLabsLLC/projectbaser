@@ -3,7 +3,22 @@ package model
 import (
 	"encoding/json"
 	"io"
+	"strings"
+
+	"github.com/mattermost/focalboard/server/utils"
 )
+
+// Private team tokens formerly appeared in ordinary member responses. Only tokens
+// issued for owner-managed registration may authorize new workspace invitations.
+const workspaceSignupPrefix = "wi1_"
+
+func NewWorkspaceSignupToken() string {
+	return workspaceSignupPrefix + utils.NewID(utils.IDTypeToken)
+}
+
+func IsWorkspaceSignupToken(token string) bool {
+	return strings.HasPrefix(token, workspaceSignupPrefix)
+}
 
 // Team is information global to a team
 // swagger:model
@@ -18,7 +33,8 @@ type Team struct {
 
 	// Token required to register new users
 	// required: true
-	SignupToken string `json:"signupToken"`
+	SignupToken     string `json:"signupToken"`
+	CanManageSignup bool   `json:"canManageSignup,omitempty"`
 
 	// Team settings
 	// required: false

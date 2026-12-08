@@ -9,11 +9,27 @@ exports[`components/cardDetail/CardDetail should render hidden view if limited 1
       class="IconSelector"
     >
       <div
-        class="octo-icon size-l readonly"
+        class="octo-icon lucide-icon size-l readonly"
       >
-        <span>
-          i
-        </span>
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-circle"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+          />
+        </svg>
       </div>
     </div>
     <div

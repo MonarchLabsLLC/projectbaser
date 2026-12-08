@@ -43,7 +43,7 @@ const BoardIconSelector = React.memo((props: Props) => {
 
     const iconElement = (
         <div className={className}>
-            {IconComponent ? <IconComponent size={iconSize} /> : <LucideIcons.Circle size={iconSize} />}
+            {IconComponent ? <IconComponent size={iconSize}/> : <LucideIcons.Circle size={iconSize}/>}
         </div>
     )
 

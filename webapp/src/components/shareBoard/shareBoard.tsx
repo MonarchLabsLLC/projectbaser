@@ -97,6 +97,7 @@ function isLastAdmin(members: BoardMember[]) {
 }
 
 export default function ShareBoardDialog(props: Props): JSX.Element {
+    const regionalIntl = useIntl()
     const [wasCopiedPublic, setWasCopiedPublic] = useState(false)
     const [wasCopiedInternal, setWasCopiedInternal] = useState(false)
     const [showLinkChannelConfirmation, setShowLinkChannelConfirmation] = useState<Channel|null>(null)
@@ -477,7 +478,7 @@ export default function ShareBoardDialog(props: Props): JSX.Element {
                                 <Button
                                     emphasis='secondary'
                                     size='medium'
-                                    title='Copy public link'
+                                    title={regionalIntl.formatMessage({id: 'ui.copy.public.link.8a29ed3', defaultMessage: 'Copy public link'})}
                                     icon={
                                         <CompassIcon
                                             icon='content-copy'

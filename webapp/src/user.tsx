@@ -3,6 +3,7 @@
 
 interface IUser {
     id: string
+    sessionTeamId?: string
     username: string
     email: string
     nickname: string

@@ -148,18 +148,19 @@ func ReadConfigFile(configFilePath string) (*Configuration, error) {
 }
 
 func removeSecurityData(config Configuration) Configuration {
+	const redacted = "[redacted]"
 	clean := config
 	if clean.DBConfigString != "" {
-		clean.DBConfigString = "[redacted]"
+		clean.DBConfigString = redacted
 	}
 	if clean.Secret != "" {
-		clean.Secret = "[redacted]"
+		clean.Secret = redacted
 	}
 	if clean.FilesS3Config.AccessKeyID != "" {
-		clean.FilesS3Config.AccessKeyID = "[redacted]"
+		clean.FilesS3Config.AccessKeyID = redacted
 	}
 	if clean.FilesS3Config.SecretAccessKey != "" {
-		clean.FilesS3Config.SecretAccessKey = "[redacted]"
+		clean.FilesS3Config.SecretAccessKey = redacted
 	}
 	return clean
 }

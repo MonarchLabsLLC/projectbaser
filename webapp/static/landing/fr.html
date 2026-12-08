@@ -1,0 +1,3193 @@
+<!DOCTYPE html>
+<html lang="fr-FR" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableaux de gestion de projet en France | ProjectBaser</title>
+    <meta name="description" content="Suivez la mise en œuvre après la vente. Chaque affaire gagnée crée une carte d’intégration client. L’assistant signale les retards et vous soumet chaque modification pour approbation.">
+    <link rel="canonical" href="https://projectbaser.com/fr/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ProjectBaser">
+    <meta property="og:title" content="Tableaux de gestion de projet en France | ProjectBaser">
+    <meta property="og:description" content="Suivez la mise en œuvre après la vente. Chaque affaire gagnée crée une carte d’intégration client. L’assistant signale les retards et vous soumet chaque modification pour approbation.">
+    <meta property="og:url" content="https://projectbaser.com/fr/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Tableaux de gestion de projet en France | ProjectBaser">
+    <meta name="twitter:description" content="Suivez la mise en œuvre après la vente. Chaque affaire gagnée crée une carte d’intégration client. L’assistant signale les retards et vous soumet chaque modification pour approbation.">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/static/landing/fonts/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/static/landing/fonts/geist-mono-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ProjectBaser","url":"https://projectbaser.com/fr/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Tableaux de suivi, cartes, calendrier mensuel et tableau de bord des projets dans PipeLeads Suite. Configurez vos automatisations et validez les modifications proposées par l’assistant."}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Présentation de ProjectBaser","description":"Découvrez en 1 min 49 s comment suivre les projets après la vente avec les tableaux, les cartes et le calendrier de ProjectBaser.","thumbnailUrl":["https://projectbaser.com/static/landing/media/projectbaser-poster-v2.jpg"],"uploadDate":"2026-09-28","duration":"PT1M49S","embedUrl":"https://www.youtube.com/embed/DTc42Bi-p4I","contentUrl":"https://youtu.be/DTc42Bi-p4I"}</script>
+    <style>
+        @font-face {
+            font-family: "ProjectBaser Geist";
+            src: url("/static/landing/fonts/geist-sans-variable.woff2") format("woff2");
+            font-style: normal;
+            font-weight: 100 900;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "ProjectBaser Geist Mono";
+            src: url("/static/landing/fonts/geist-mono-variable.woff2") format("woff2");
+            font-style: normal;
+            font-weight: 100 900;
+            font-display: swap;
+        }
+
+        :root {
+            color-scheme: light;
+            --ink: #080808;
+            --paper: #ffffff;
+            --soft: #f7f6f2;
+            --line: #e6e4de;
+            --muted: #66645f;
+            --coral: #ff6f61;
+            --lilac: #c5b0f4;
+            --lilac-soft: #eee8fb;
+            --peach: #f3c7b1;
+            --mint: #cfe8d4;
+            --yellow: #f2d66f;
+            --blue: #c8dcf6;
+            --sidebar: #1b1928;
+            --wrap: 1260px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 82px;
+            background: var(--paper);
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+            overflow-x: hidden;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "ProjectBaser Geist", sans-serif;
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.55;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body,
+        body * {
+            border-color: var(--line);
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            color: inherit;
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        h1,
+        h2,
+        h3,
+        p,
+        ul,
+        dl {
+            margin-top: 0;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 630;
+            letter-spacing: -0.045em;
+            line-height: 1.02;
+        }
+
+        :focus-visible {
+            border-radius: 6px;
+            outline: 3px solid var(--coral);
+            outline-offset: 3px;
+        }
+
+        ::selection {
+            background: var(--lilac);
+            color: var(--ink);
+        }
+
+        .wrap {
+            width: min(var(--wrap), calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .skip-link {
+            position: fixed;
+            z-index: 1000;
+            top: 12px;
+            left: 16px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #fff;
+            text-decoration: none;
+            transform: translateY(-300%);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        .site-header {
+            position: sticky;
+            z-index: 100;
+            top: 0;
+            border-bottom: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(18px);
+        }
+
+        .header-inner {
+            display: grid;
+            width: min(1500px, calc(100% - 40px));
+            min-height: 68px;
+            align-items: center;
+            margin-inline: auto;
+            gap: 24px;
+            grid-template-columns: 1fr auto 1fr;
+        }
+
+        .brand-lockup {
+            display: flex;
+            width: fit-content;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            display: inline-flex;
+            width: fit-content;
+            min-height: 44px;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            position: relative;
+            display: grid;
+            width: 37px;
+            height: 37px;
+            flex: 0 0 37px;
+            border-radius: 10px;
+            background: var(--ink);
+            place-items: center;
+        }
+
+        .brand-mark i {
+            position: absolute;
+            width: 15px;
+            height: 11px;
+            border: 1.5px solid var(--ink);
+            border-radius: 3px;
+            background: var(--lilac);
+        }
+
+        .brand-mark i:nth-child(1) { transform: translate(-3px, -5px); }
+        .brand-mark i:nth-child(2) { background: var(--coral); transform: translate(3px, 0); }
+        .brand-mark i:nth-child(3) { background: var(--mint); transform: translate(-3px, 5px); }
+
+        .brand strong,
+        .brand small {
+            display: block;
+        }
+
+        .brand strong {
+            font-size: 19px;
+            font-weight: 650;
+            letter-spacing: -0.045em;
+            line-height: 1;
+        }
+
+        .brand small {
+            margin-top: 5px;
+            color: #77746c;
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 0.11em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .family-endorsement {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            color: #77746c;
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.035em;
+            text-decoration: none;
+        }
+
+        .family-endorsement:hover {
+            color: var(--ink);
+            text-decoration: underline;
+            text-decoration-color: var(--coral);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            justify-self: center;
+        }
+
+        .desktop-nav a,
+        .login-link {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 520;
+            text-decoration: none;
+        }
+
+        .desktop-nav a {
+            position: relative;
+        }
+
+        .desktop-nav a::after {
+            position: absolute;
+            right: 0;
+            bottom: 4px;
+            left: 0;
+            height: 2px;
+            content: "";
+            background: var(--coral);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 180ms ease;
+        }
+
+        .desktop-nav a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            justify-self: end;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 23px;
+            border: 1px solid var(--ink);
+            border-radius: 999px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1;
+            text-decoration: none;
+            transition: box-shadow 160ms ease, transform 160ms ease;
+        }
+
+        .button:hover {
+            box-shadow: 0 10px 24px rgba(8, 8, 8, 0.14);
+            transform: translateY(-2px);
+        }
+
+        .button:active {
+            box-shadow: none;
+            transform: scale(0.97);
+        }
+
+        .button-small {
+            min-height: 44px;
+            padding: 10px 17px;
+            font-size: 14px;
+        }
+
+        .button-secondary {
+            background: #fff;
+            color: var(--ink);
+        }
+
+        .button svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 2;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            place-items: center;
+        }
+
+        .menu-toggle span,
+        .menu-toggle span::before,
+        .menu-toggle span::after {
+            display: block;
+            width: 18px;
+            height: 1.5px;
+            content: "";
+            background: var(--ink);
+            transition: transform 160ms ease;
+        }
+
+        .menu-toggle span::before { transform: translateY(-6px); }
+        .menu-toggle span::after { transform: translateY(4px); }
+        .menu-toggle[aria-expanded="true"] span { background: transparent; }
+        .menu-toggle[aria-expanded="true"] span::before { transform: translateY(0) rotate(45deg); }
+        .menu-toggle[aria-expanded="true"] span::after { transform: translateY(-1.5px) rotate(-45deg); }
+
+        .mobile-nav {
+            display: none;
+            padding: 4px 20px 18px;
+            border-top: 1px solid var(--line);
+            background: #fff;
+        }
+
+        .mobile-nav[hidden] { display: none; }
+
+        .mobile-nav a {
+            display: flex;
+            min-height: 48px;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            font-size: 15px;
+            text-decoration: none;
+        }
+
+        .hero {
+            position: relative;
+            padding: clamp(52px, 5vw, 72px) 0 72px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 91% 8%, rgba(197, 176, 244, 0.34), transparent 29%),
+                radial-gradient(circle at 7% 97%, rgba(243, 199, 177, 0.35), transparent 28%),
+                #fff;
+        }
+
+        .hero::before {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            content: "";
+            background-image: radial-gradient(rgba(8, 8, 8, 0.095) 0.7px, transparent 0.7px);
+            background-size: 16px 16px;
+            mask-image: linear-gradient(to right, #000, transparent 56%);
+        }
+
+        .hero-grid {
+            position: relative;
+            display: grid;
+            align-items: center;
+            gap: clamp(42px, 5vw, 72px);
+            grid-template-columns: minmax(0, 1fr) minmax(500px, 1fr);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 27px;
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--coral);
+            content: "";
+        }
+
+        .hero h1 {
+            max-width: 720px;
+            margin-bottom: 22px;
+            font-size: clamp(54px, 5vw, 72px);
+            font-weight: 640;
+            letter-spacing: -0.055em;
+            line-height: 0.97;
+        }
+
+        .hero-lead {
+            max-width: 620px;
+            margin-bottom: 17px;
+            font-size: clamp(20px, 1.7vw, 25px);
+            font-weight: 460;
+            letter-spacing: -0.026em;
+            line-height: 1.35;
+        }
+
+        .hero-support {
+            max-width: 590px;
+            margin-bottom: 26px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .availability {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 22px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .availability i {
+            width: 9px;
+            height: 9px;
+            flex: 0 0 9px;
+            margin-top: 5px;
+            border-radius: 50%;
+            background: #26a269;
+            box-shadow: 0 0 0 4px rgba(38, 162, 105, 0.12);
+        }
+
+        .app-window {
+            position: relative;
+            min-width: 0;
+            border: 1px solid #d9d7e0;
+            border-radius: 24px;
+            background: #fff;
+            box-shadow: 18px 22px 0 rgba(27, 25, 40, 0.1), 0 30px 70px rgba(35, 28, 64, 0.18);
+            overflow: hidden;
+            transform: rotate(0.4deg);
+        }
+
+        .window-bar {
+            display: flex;
+            height: 50px;
+            align-items: center;
+            gap: 12px;
+            padding: 0 17px;
+            border-bottom: 1px solid #dfdde4;
+            background: #fafafa;
+            font-size: 12px;
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .window-dots i {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--coral);
+        }
+
+        .window-dots i:nth-child(2) { background: var(--yellow); }
+        .window-dots i:nth-child(3) { background: #78c58f; }
+        .window-bar strong { font-weight: 620; }
+        .window-state {
+            margin-left: auto;
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: var(--lilac-soft);
+            color: #64508c;
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        .app-shell {
+            display: grid;
+            min-height: 540px;
+            grid-template-columns: 150px minmax(0, 1fr);
+        }
+
+        .app-sidebar {
+            display: flex;
+            padding: 20px 13px;
+            background: var(--sidebar);
+            color: #aaa7bb;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 10px;
+        }
+
+        .app-sidebar b {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 17px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .app-sidebar b i {
+            width: 13px;
+            height: 13px;
+            border-radius: 3px;
+            background: var(--lilac);
+            box-shadow: 5px 5px 0 var(--coral);
+        }
+
+        .side-label {
+            margin: 12px 8px 5px;
+            color: #777388;
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 7px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .side-item {
+            display: flex;
+            min-height: 30px;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 6px;
+        }
+
+        .side-item.active {
+            background: #37334c;
+            color: #fff;
+        }
+
+        .side-item i {
+            width: 10px;
+            height: 10px;
+            border: 1px solid currentColor;
+            border-radius: 3px;
+        }
+
+        .app-main {
+            min-width: 0;
+            padding: 23px 22px 26px;
+            background: #fff;
+        }
+
+        .app-main-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .app-main-head small {
+            display: block;
+            margin-bottom: 5px;
+            color: #87838f;
+            font-size: 9px;
+        }
+
+        .app-main-head h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.04em;
+        }
+
+        .share-pill {
+            padding: 8px 11px;
+            border-radius: 7px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .app-tools {
+            display: flex;
+            align-items: center;
+            margin: 20px 0 18px;
+            gap: 14px;
+            color: #77747e;
+            font-size: 9px;
+        }
+
+        .app-tools b {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .app-tools span:last-child {
+            margin-left: auto;
+            padding: 7px 10px;
+            border-radius: 6px;
+            background: var(--lilac);
+            color: var(--ink);
+            font-weight: 650;
+        }
+
+        .kanban {
+            display: grid;
+            gap: 9px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .kanban-column {
+            min-width: 0;
+        }
+
+        .column-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 7px 8px;
+            border-radius: 6px;
+            background: var(--blue);
+            font-size: 8px;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+
+        .kanban-column:nth-child(2) .column-head { background: #f6e6a8; }
+        .kanban-column:nth-child(3) .column-head { background: #f4c8c5; }
+        .kanban-column:nth-child(4) .column-head { background: #d8edc8; }
+
+        .task-card {
+            min-height: 82px;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 1px solid #e3e1e7;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 3px 8px rgba(28, 24, 41, 0.05);
+        }
+
+        .task-card > b {
+            display: block;
+            margin-bottom: 18px;
+            overflow: hidden;
+            font-size: 9px;
+            font-weight: 600;
+            line-height: 1.25;
+            text-overflow: ellipsis;
+        }
+
+        .task-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .priority {
+            padding: 3px 5px;
+            border-radius: 4px;
+            background: var(--lilac-soft);
+            color: #64508c;
+            font-size: 6px;
+            font-weight: 650;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .avatars {
+            display: flex;
+        }
+
+        .avatars i {
+            display: grid;
+            width: 18px;
+            height: 18px;
+            margin-left: -4px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: var(--peach);
+            color: #47342b;
+            font-size: 6px;
+            font-style: normal;
+            font-weight: 650;
+            place-items: center;
+        }
+
+        .avatars i:nth-child(2) { background: var(--mint); }
+
+        .floating-note {
+            position: absolute;
+            right: -28px;
+            bottom: 52px;
+            width: 218px;
+            padding: 15px 16px;
+            border: 1px solid #d9d6de;
+            border-radius: 13px;
+            background: #fff;
+            box-shadow: 0 18px 35px rgba(21, 18, 31, 0.17);
+            transform: rotate(-2deg);
+        }
+
+        .floating-note small {
+            display: block;
+            margin-bottom: 8px;
+            color: #7b7784;
+            font-size: 8px;
+        }
+
+        .floating-note p {
+            margin: 0;
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        .floating-note b { font-weight: 650; }
+
+        .proof-strip {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .proof-item {
+            min-height: 154px;
+            padding: 34px 28px;
+            border-right: 1px solid #2c2c2c;
+        }
+
+        .proof-item:last-child { border-right: 0; }
+
+        .proof-item strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--coral);
+            font-size: 38px;
+            font-weight: 580;
+            letter-spacing: -0.055em;
+            line-height: 1;
+        }
+
+        .proof-item span {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .section {
+            padding: clamp(84px, 10vw, 144px) 0;
+        }
+
+        .section-soft { background: var(--soft); }
+        .section-lilac { background: var(--lilac-soft); }
+
+        .section-head {
+            display: grid;
+            align-items: end;
+            margin-bottom: 58px;
+            gap: 42px;
+            grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+        }
+
+        .section-head h2 {
+            max-width: 820px;
+            margin-bottom: 0;
+            font-size: clamp(48px, 5.5vw, 78px);
+        }
+
+        .section-head > p {
+            max-width: 510px;
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .view-lab {
+            border: 1px solid #dedbe5;
+            border-radius: 22px;
+            background: #fff;
+            box-shadow: 0 18px 60px rgba(25, 20, 40, 0.1);
+            overflow: hidden;
+        }
+
+        .view-tabs {
+            display: flex;
+            padding: 11px;
+            gap: 7px;
+            border-bottom: 1px solid var(--line);
+            background: #fafafa;
+            overflow-x: auto;
+        }
+
+        .view-tab {
+            min-width: max-content;
+            min-height: 44px;
+            padding: 9px 16px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: transparent;
+            color: #6f6c74;
+            font-size: 13px;
+            font-weight: 560;
+            cursor: pointer;
+        }
+
+        .view-tab[aria-selected="true"] {
+            border-color: var(--ink);
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .view-panel {
+            display: none;
+            min-height: 480px;
+            padding: 28px;
+        }
+
+        .view-panel.active { display: block; }
+
+        .board-topline {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 26px;
+            gap: 20px;
+        }
+
+        .board-topline h3 {
+            margin-bottom: 5px;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.045em;
+        }
+
+        .board-topline p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .board-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 7px;
+        }
+
+        .board-controls span {
+            padding: 7px 9px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: #fff;
+            font-size: 10px;
+        }
+
+        .lab-kanban {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .lab-column {
+            padding: 11px;
+            border-radius: 11px;
+            background: #f4f3f1;
+        }
+
+        .lab-column > b {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 11px;
+            font-weight: 620;
+        }
+
+        .lab-column > b i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #8fa7c7;
+        }
+
+        .lab-column:nth-child(2) > b i { background: #ddb952; }
+        .lab-column:nth-child(3) > b i { background: #da7a71; }
+        .lab-column:nth-child(4) > b i { background: #77b589; }
+
+        .lab-card {
+            margin-bottom: 8px;
+            padding: 12px;
+            border: 1px solid #e1dfdb;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .lab-card strong {
+            display: block;
+            min-height: 34px;
+            margin-bottom: 12px;
+            font-size: 11px;
+            font-weight: 580;
+            line-height: 1.35;
+        }
+
+        .lab-card span {
+            padding: 4px 6px;
+            border-radius: 4px;
+            background: var(--lilac-soft);
+            color: #66518d;
+            font-size: 7px;
+            font-weight: 650;
+            text-transform: uppercase;
+        }
+
+        .table-view {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .table-view th,
+        .table-view td {
+            padding: 14px 15px;
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+        }
+
+        .table-view th:last-child,
+        .table-view td:last-child { border-right: 0; }
+        .table-view tr:last-child td { border-bottom: 0; }
+        .table-view th {
+            background: #f7f6f3;
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .status-chip {
+            display: inline-block;
+            padding: 4px 7px;
+            border-radius: 999px;
+            background: var(--lilac-soft);
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .status-chip.yellow { background: #f6e9b5; }
+        .status-chip.green { background: var(--mint); }
+        .status-chip.coral { background: #f5cfca; }
+
+        .gallery-view {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .gallery-card {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .gallery-art {
+            display: grid;
+            height: 132px;
+            padding: 18px;
+            background: var(--peach);
+            place-items: center;
+        }
+
+        .gallery-card:nth-child(2) .gallery-art { background: var(--lilac); }
+        .gallery-card:nth-child(3) .gallery-art { background: var(--mint); }
+
+        .gallery-art div {
+            display: grid;
+            width: 62px;
+            height: 62px;
+            border: 1px solid rgba(8, 8, 8, 0.2);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.6);
+            font-size: 26px;
+            font-weight: 550;
+            place-items: center;
+        }
+
+        .gallery-copy { padding: 15px; }
+        .gallery-copy b {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .gallery-copy span { color: var(--muted); font-size: 11px; }
+
+        .calendar-grid {
+            display: grid;
+            border-top: 1px solid var(--line);
+            border-left: 1px solid var(--line);
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .calendar-day,
+        .calendar-date {
+            min-width: 0;
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .calendar-day {
+            padding: 9px;
+            background: #f7f6f3;
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 8px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .calendar-date {
+            min-height: 96px;
+            padding: 8px;
+            color: #77747a;
+            font-size: 9px;
+        }
+
+        .calendar-event {
+            display: block;
+            margin-top: 8px;
+            padding: 6px;
+            border-radius: 5px;
+            background: var(--lilac-soft);
+            color: #4f3d75;
+            font-size: 8px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .calendar-event.coral { background: #f5cfca; color: #754039; }
+        .calendar-event.mint { background: var(--mint); color: #30553a; }
+
+        .card-workspace {
+            display: grid;
+            align-items: center;
+            gap: clamp(54px, 8vw, 110px);
+            grid-template-columns: 0.83fr 1.17fr;
+        }
+
+        .card-workspace h2,
+        .collab-copy h2,
+        .templates-intro h2,
+        .portability-copy h2,
+        .faq-head h2 {
+            margin-bottom: 27px;
+            font-size: clamp(48px, 5vw, 74px);
+        }
+
+        .card-workspace > div:first-child > p,
+        .collab-copy > p,
+        .templates-intro > p,
+        .portability-copy > p,
+        .faq-head > p {
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .check-list {
+            display: grid;
+            margin: 30px 0 0;
+            padding: 0;
+            gap: 13px;
+            list-style: none;
+        }
+
+        .check-list li {
+            display: grid;
+            align-items: start;
+            gap: 11px;
+            grid-template-columns: 24px 1fr;
+            font-size: 15px;
+        }
+
+        .check-list i {
+            display: grid;
+            width: 23px;
+            height: 23px;
+            border-radius: 50%;
+            background: var(--mint);
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 650;
+            place-items: center;
+        }
+
+        .card-detail {
+            border: 1px solid #dad7e0;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: 14px 16px 0 var(--lilac), 0 30px 70px rgba(28, 22, 42, 0.13);
+            overflow: hidden;
+        }
+
+        .card-detail-bar {
+            display: flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 19px;
+            border-bottom: 1px solid var(--line);
+            background: #fafafa;
+            font-size: 11px;
+        }
+
+        .card-detail-bar b { font-weight: 620; }
+        .card-detail-bar span { color: #817d87; }
+
+        .card-detail-body {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 218px;
+        }
+
+        .card-copy {
+            padding: 27px;
+            border-right: 1px solid var(--line);
+        }
+
+        .card-copy small,
+        .properties > small,
+        .comments > small {
+            display: block;
+            margin-bottom: 12px;
+            color: #817d87;
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .card-copy h3 {
+            margin-bottom: 16px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .card-copy > p {
+            color: #5f5c63;
+            font-size: 13px;
+        }
+
+        .properties {
+            margin-top: 28px;
+        }
+
+        .property-row {
+            display: grid;
+            min-height: 42px;
+            align-items: center;
+            border-top: 1px solid var(--line);
+            gap: 12px;
+            grid-template-columns: 92px 1fr;
+            font-size: 11px;
+        }
+
+        .property-row > span { color: #817d87; }
+        .property-row b { font-weight: 560; }
+
+        .card-side {
+            padding: 25px 18px;
+            background: #faf9f7;
+        }
+
+        .comment {
+            margin-bottom: 13px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #fff;
+        }
+
+        .comment b {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 10px;
+            font-weight: 620;
+        }
+
+        .comment p {
+            margin: 0;
+            color: #5f5c63;
+            font-size: 9px;
+            line-height: 1.45;
+        }
+
+        .comment .mention {
+            color: #6746a8;
+            font-weight: 600;
+        }
+
+        .comment-box {
+            display: flex;
+            min-height: 42px;
+            align-items: center;
+            padding: 0 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            color: #99959d;
+            font-size: 9px;
+        }
+
+        .templates-layout {
+            display: grid;
+            align-items: start;
+            gap: 78px;
+            grid-template-columns: 0.68fr 1.32fr;
+        }
+
+        .templates-grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .template-card {
+            min-height: 190px;
+            padding: 24px;
+            border: 1px solid #d8d3e0;
+            border-radius: 17px;
+            background: #fff;
+        }
+
+        .template-card:nth-child(2) { background: var(--peach); }
+        .template-card:nth-child(3) { background: var(--mint); }
+        .template-card:nth-child(4) { background: var(--lilac); }
+        .template-card:nth-child(5) { background: #fff3c8; }
+        .template-card:nth-child(6) { background: var(--blue); }
+
+        .template-card > span {
+            display: inline-flex;
+            min-height: 28px;
+            align-items: center;
+            padding: 5px 8px;
+            border: 1px solid rgba(8, 8, 8, 0.2);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.55);
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        .template-card h3 {
+            margin: 37px 0 10px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .template-card p {
+            margin: 0;
+            color: rgba(8, 8, 8, 0.64);
+            font-size: 12px;
+        }
+
+        .collab-layout {
+            display: grid;
+            align-items: center;
+            gap: 80px;
+            grid-template-columns: 1.12fr 0.88fr;
+        }
+
+        .share-workspace {
+            display: grid;
+            gap: 17px;
+        }
+
+        .share-card,
+        .activity-card {
+            border: 1px solid #d9d6de;
+            border-radius: 17px;
+            background: #fff;
+            box-shadow: 0 15px 45px rgba(25, 20, 38, 0.09);
+        }
+
+        .share-card { padding: 23px; }
+
+        .share-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .share-card-head h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .share-card-head span {
+            padding: 6px 8px;
+            border-radius: 999px;
+            background: var(--mint);
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .permission-row {
+            display: grid;
+            min-height: 58px;
+            align-items: center;
+            border-top: 1px solid var(--line);
+            gap: 13px;
+            grid-template-columns: 32px 1fr auto;
+        }
+
+        .permission-row > i {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--lilac-soft);
+            font-size: 10px;
+            font-style: normal;
+            font-weight: 650;
+            place-items: center;
+        }
+
+        .permission-row b,
+        .permission-row small { display: block; }
+        .permission-row b { font-size: 11px; font-weight: 600; }
+        .permission-row small { color: var(--muted); font-size: 9px; }
+        .permission-row > span {
+            padding: 6px 8px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            font-size: 9px;
+        }
+
+        .activity-card {
+            display: grid;
+            padding: 19px 22px;
+            gap: 17px;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .activity-item {
+            border-right: 1px solid var(--line);
+        }
+
+        .activity-item:last-child { border-right: 0; }
+        .activity-item small,
+        .activity-item b { display: block; }
+        .activity-item small {
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 8px;
+        }
+        .activity-item b { font-size: 11px; font-weight: 600; }
+
+        .portability-layout {
+            display: grid;
+            align-items: center;
+            gap: 72px;
+            grid-template-columns: 0.84fr 1.16fr;
+        }
+
+        .portability-ui {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid #2c2b2b;
+            border-radius: 18px;
+            background: #111;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .portability-step {
+            min-height: 290px;
+            padding: 25px;
+            border-right: 1px solid #2c2b2b;
+        }
+
+        .portability-step:last-child { border-right: 0; }
+
+        .step-no {
+            display: block;
+            margin-bottom: 55px;
+            color: var(--coral);
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .portability-step h3 {
+            margin-bottom: 14px;
+            font-size: 24px;
+            font-weight: 560;
+            line-height: 1.05;
+        }
+
+        .portability-step p {
+            margin: 0;
+            color: #a8a8a8;
+            font-size: 12px;
+        }
+
+        .faq-layout {
+            display: grid;
+            align-items: start;
+            gap: 80px;
+            grid-template-columns: 0.7fr 1.3fr;
+        }
+
+        .faq-list {
+            border-top: 1px solid var(--line);
+        }
+
+        details {
+            border-bottom: 1px solid var(--line);
+        }
+
+        summary {
+            position: relative;
+            min-height: 74px;
+            padding: 23px 48px 23px 0;
+            font-size: 17px;
+            font-weight: 560;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker { display: none; }
+        summary::after {
+            position: absolute;
+            top: 21px;
+            right: 2px;
+            display: grid;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            content: "+";
+            font-size: 18px;
+            font-weight: 400;
+            place-items: center;
+        }
+
+        details[open] summary::after { content: "−"; }
+        details p {
+            max-width: 720px;
+            padding: 0 48px 24px 0;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .closing {
+            padding: clamp(88px, 11vw, 150px) 0;
+            background: var(--coral);
+        }
+
+        .closing-inner {
+            display: grid;
+            align-items: end;
+            gap: 58px;
+            grid-template-columns: 1.18fr 0.82fr;
+        }
+
+        .closing h2 {
+            max-width: 900px;
+            margin: 0;
+            font-size: clamp(54px, 7vw, 100px);
+            font-weight: 630;
+        }
+
+        .closing .eyebrow {
+            margin-bottom: 20px;
+        }
+
+        .closing-copy p {
+            max-width: 500px;
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+
+        .closing .button {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .closing-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .closing .button-secondary {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .site-footer {
+            padding: 72px 0 28px;
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .footer-main {
+            display: grid;
+            padding-bottom: 62px;
+            gap: 42px;
+            grid-template-columns: 1.7fr 0.8fr 0.8fr 1fr;
+        }
+
+        .footer-brand p {
+            max-width: 340px;
+            margin: 19px 0 0;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .site-footer .brand { color: #fff; }
+        .site-footer .brand-mark { background: #fff; }
+
+        .site-footer nav {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-footer nav > strong {
+            margin-bottom: 13px;
+            color: #fff;
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .site-footer nav a {
+            display: flex;
+            width: fit-content;
+            min-width: 44px;
+            min-height: 44px;
+            align-items: center;
+            color: #aaa;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .site-footer nav a:hover { color: #fff; }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 24px;
+            border-top: 1px solid #2c2c2c;
+            gap: 20px;
+            color: #848484;
+            font-size: 12px;
+        }
+
+        @media (max-width: 1120px) {
+            .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(470px, 1fr); gap: 42px; }
+            .hero h1 { font-size: clamp(54px, 6vw, 68px); }
+            .app-shell { min-height: 485px; grid-template-columns: 128px minmax(0, 1fr); }
+            .app-main { padding: 21px 16px; }
+            .task-card { min-height: 76px; padding: 8px; }
+            .task-card > b { font-size: 8px; }
+            .floating-note { right: -12px; bottom: 30px; }
+        }
+
+        @media (max-width: 980px) {
+            .desktop-nav { display: none; }
+            .header-inner { grid-template-columns: 1fr auto; }
+            .header-actions .login-link { display: none; }
+            .menu-toggle { display: grid; }
+            .mobile-nav { display: block; }
+            .hero { padding-top: 78px; }
+            .hero-grid,
+            .card-workspace,
+            .templates-layout,
+            .collab-layout,
+            .portability-layout,
+            .faq-layout,
+            .closing-inner {
+                grid-template-columns: 1fr;
+            }
+            .hero-copy { max-width: 760px; }
+            .hero h1 { max-width: 780px; font-size: clamp(62px, 10vw, 92px); }
+            .hero-visual { width: min(780px, 100%); margin-inline: auto; }
+            .floating-note { right: 18px; }
+            .section-head { grid-template-columns: 1fr; gap: 24px; }
+            .templates-layout { gap: 48px; }
+            .templates-intro { max-width: 720px; }
+            .collab-layout { gap: 54px; }
+            .collab-copy { order: -1; }
+            .portability-layout { gap: 48px; }
+            .faq-layout { gap: 42px; }
+            .closing-copy { max-width: 650px; }
+            .footer-main { grid-template-columns: 1.4fr 1fr 1fr; }
+            .footer-brand { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 760px) {
+            .proof-grid { grid-template-columns: repeat(2, 1fr); }
+            .proof-item:nth-child(2) { border-right: 0; }
+            .proof-item:nth-child(-n+2) { border-bottom: 1px solid #2c2c2c; }
+            .view-panel { min-height: 430px; padding: 21px; overflow-x: auto; }
+            .lab-kanban { min-width: 660px; }
+            .table-view { min-width: 650px; }
+            .calendar-grid { min-width: 660px; }
+            .gallery-view { min-width: 580px; }
+            .card-detail-body { grid-template-columns: 1fr; }
+            .card-copy { border-right: 0; border-bottom: 1px solid var(--line); }
+            .templates-grid { grid-template-columns: 1fr; }
+            .template-card { min-height: 170px; }
+            .portability-ui { grid-template-columns: 1fr; }
+            .portability-step { min-height: auto; border-right: 0; border-bottom: 1px solid #2c2b2b; }
+            .portability-step:last-child { border-bottom: 0; }
+            .step-no { margin-bottom: 32px; }
+            .footer-main { grid-template-columns: 1fr 1fr; }
+            .footer-brand { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 600px) {
+            .wrap { width: min(100% - 24px, var(--wrap)); }
+            .header-inner { width: calc(100% - 24px); min-height: 78px; gap: 9px; }
+            .brand-lockup { position: relative; min-height: 74px; align-items: flex-start; }
+            .family-endorsement { position: absolute; top: 31px; left: 48px; }
+            .header-actions .button-small { display: none; }
+            .hero { padding: 42px 0 60px; }
+            .eyebrow { margin-bottom: 21px; font-size: 9px; }
+            .hero h1 { margin-bottom: 20px; font-size: clamp(42px, 11vw, 50px); line-height: 0.97; }
+            .hero-lead { font-size: 20px; }
+            .hero-support { font-size: 16px; }
+            .hero-actions { flex-direction: column; }
+            .hero-actions .button { width: 100%; }
+            .closing-actions { flex-direction: column; }
+            .closing-actions .button { width: 100%; }
+            .hero-grid { gap: 54px; }
+            .app-window { border-radius: 16px; box-shadow: 9px 12px 0 rgba(27, 25, 40, 0.1), 0 20px 40px rgba(35, 28, 64, 0.14); transform: none; }
+            .window-bar { height: 42px; padding: 0 12px; }
+            .app-shell { min-height: 405px; grid-template-columns: 1fr; }
+            .app-sidebar { display: none; }
+            .app-main { padding: 17px 12px; }
+            .app-main-head h2 { font-size: 20px; }
+            .kanban { gap: 6px; grid-template-columns: repeat(2, 1fr); }
+            .kanban-column:nth-child(n+3) { display: none; }
+            .task-card { min-height: 69px; }
+            .floating-note { right: 10px; bottom: -31px; width: 185px; }
+            .proof-item { min-height: 128px; padding: 27px 17px; }
+            .proof-item strong { font-size: 31px; }
+            .section { padding: 86px 0; }
+            .section-head { margin-bottom: 38px; }
+            .section-head h2,
+            .card-workspace h2,
+            .collab-copy h2,
+            .templates-intro h2,
+            .portability-copy h2,
+            .faq-head h2 { font-size: 43px; }
+            .section-head > p,
+            .card-workspace > div:first-child > p,
+            .collab-copy > p,
+            .templates-intro > p,
+            .portability-copy > p,
+            .faq-head > p { font-size: 16px; }
+            .view-tabs { padding: 8px; }
+            .view-panel { padding: 17px 12px; }
+            .board-topline { flex-direction: column; }
+            .board-controls { justify-content: flex-start; }
+            .card-detail { box-shadow: 7px 9px 0 var(--lilac); }
+            .card-copy { padding: 22px 18px; }
+            .card-detail-body { grid-template-columns: 1fr; }
+            .activity-card { grid-template-columns: 1fr; }
+            .activity-item { padding-bottom: 13px; border-right: 0; border-bottom: 1px solid var(--line); }
+            .activity-item:last-child { padding-bottom: 0; border-bottom: 0; }
+            .permission-row { grid-template-columns: 32px 1fr; padding: 8px 0; }
+            .permission-row > span { grid-column: 2; width: fit-content; }
+            .closing { padding: 88px 0; }
+            .closing h2 { font-size: 49px; }
+            .closing-copy .button { width: 100%; }
+            .footer-main { grid-template-columns: 1fr; padding-bottom: 42px; }
+            .footer-brand,
+            .footer-note { grid-column: 1; }
+            .footer-bottom { align-items: flex-start; flex-direction: column; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ------------------------------------------------------------------
+           Landing facelift (September 2026): hero product video, image
+           collection, real screenshots beside the copy they prove, and the
+           Feature Atlas band. Ported from the Scale.gg brand site's shared
+           video-card, shots, feature-rows and feature-atlas-cta components.
+           Layout rule: the hero is split in markup (lead / video / more) and
+           placed with a named grid. Never rearrange it with :has(),
+           display: contents or order.
+           ------------------------------------------------------------------ */
+        .hero-grid.hero-grid--video {
+            align-items: start;
+            align-content: center;
+            column-gap: clamp(42px, 5vw, 72px);
+            row-gap: 0;
+            grid-template-areas: "lead video" "more video";
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            grid-template-rows: auto auto;
+        }
+
+        .hero-grid--video > * { min-width: 0; }
+        .hero-grid--video > .hero-lead-block { grid-area: lead; align-self: end; }
+        .hero-grid--video > .hero-more { grid-area: more; align-self: start; }
+        .hero-grid--video > .video-card--hero { grid-area: video; align-self: center; }
+        .hero-lead-block .hero-lead { margin-bottom: 17px; }
+
+        .video-card--hero {
+            position: relative;
+            isolation: isolate;
+            width: 100%;
+            max-width: 820px;
+            justify-self: end;
+            scroll-margin-top: 110px;
+        }
+
+        .video-card--hero::before {
+            position: absolute;
+            z-index: -1;
+            inset: 28px -12px 18px 28px;
+            content: "";
+            border-radius: 28px;
+            background: var(--lilac);
+            opacity: 0.5;
+            transform: rotate(-1.6deg);
+        }
+
+        .video-card .video-card-poster {
+            --lift: 0px;
+            position: relative;
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: #16142e;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(31, 29, 61, 0.06), 0 34px 72px -30px rgba(31, 29, 61, 0.5);
+            transform: translateY(var(--lift));
+            transition: transform 520ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 520ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .video-card .video-card-poster picture,
+        .video-card .video-card-poster img { display: block; width: 100%; height: 100%; }
+        .video-card .video-card-poster img { object-fit: cover; }
+
+        .video-card .video-card-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            display: grid;
+            width: clamp(56px, 11%, 96px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 10px 30px -8px rgba(12, 11, 28, 0.55), 0 0 0 6px rgba(255, 255, 255, 0.22);
+            place-items: center;
+            transform: translate(-50%, -50%);
+            transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 320ms ease;
+        }
+
+        .video-card .video-card-play::before {
+            width: 0;
+            height: 0;
+            margin-left: 9%;
+            border-color: transparent transparent transparent var(--sidebar);
+            border-style: solid;
+            border-width: 0.62em 0 0.62em 1.02em;
+            content: "";
+            font-size: clamp(14px, 1.8vw, 22px);
+        }
+
+        .video-card .video-card-badge {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            padding: 5px 9px;
+            border-radius: 8px;
+            background: rgba(12, 11, 28, 0.78);
+            color: #fff;
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 12px;
+            font-weight: 560;
+            letter-spacing: 0.04em;
+            line-height: 1;
+        }
+
+        .video-card .video-card-poster::after {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            content: "";
+            opacity: 0;
+            background: radial-gradient(520px circle at 60% 40%, rgba(255, 255, 255, 0.16), transparent 60%);
+            transition: opacity 400ms ease;
+        }
+
+        .video-card .video-card-glint,
+        .shot-glint {
+            position: absolute;
+            inset: -20% -60%;
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient(90deg, transparent 38%, rgba(255, 255, 255, 0.3) 50%, transparent 62%);
+            transform: translateX(-60%) skewX(-18deg);
+        }
+
+        .video-card-hero-label,
+        .shot-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 14px 0 0;
+            color: var(--muted);
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 11.5px;
+            font-weight: 560;
+            letter-spacing: 0.12em;
+            line-height: 1.3;
+            text-transform: uppercase;
+        }
+
+        .video-card-hero-label::before {
+            width: 0;
+            height: 0;
+            flex: none;
+            border-color: transparent transparent transparent var(--coral);
+            border-style: solid;
+            border-width: 5px 0 5px 8px;
+            content: "";
+        }
+
+        .shot-label::before {
+            width: 7px;
+            height: 7px;
+            flex: none;
+            border-radius: 50%;
+            background: #26a269;
+            content: "";
+        }
+
+        /* Real screenshot frame with hover lift, cursor light and click-to-enlarge. */
+        .shot { min-width: 0; margin: 0; perspective: 1400px; }
+
+        .shot-frame {
+            --rx: 0deg;
+            --ry: 0deg;
+            --lift: 0px;
+            --gx: 50%;
+            --gy: 50%;
+            position: relative;
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid #dad7e0;
+            border-radius: 18px;
+            background: #fff;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: zoom-in;
+            box-shadow: 0 1px 2px rgba(31, 29, 61, 0.06), 0 26px 56px -30px rgba(31, 29, 61, 0.42);
+            transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+            transform-style: preserve-3d;
+            transition: transform 520ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 520ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .shot-frame.is-tilting { transition: transform 140ms linear, box-shadow 520ms cubic-bezier(0.23, 1, 0.32, 1); }
+
+        .shot-chrome {
+            display: flex;
+            height: 26px;
+            align-items: center;
+            gap: 6px;
+            padding: 0 12px;
+            border-bottom: 1px solid var(--line);
+            background: #f7f7f3;
+        }
+
+        .shot-chrome i { width: 8px; height: 8px; border-radius: 50%; background: #deded8; }
+        .shot-chrome i:first-child { background: var(--peach); }
+        .shot-chrome i:nth-child(2) { background: var(--yellow); }
+        .shot-chrome i:nth-child(3) { background: var(--mint); }
+
+        .shot-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1536 / 784;
+            background: #f7f7f3;
+        }
+
+        .shot-frame::after {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            content: "";
+            opacity: 0;
+            background: radial-gradient(520px circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.28), transparent 60%);
+            transition: opacity 400ms ease;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .video-card .video-card-poster:hover,
+            .shot-frame:hover {
+                --lift: -8px;
+                box-shadow: 0 2px 4px rgba(31, 29, 61, 0.06), 0 44px 80px -30px rgba(31, 29, 61, 0.45);
+            }
+            .video-card .video-card-poster:hover::after,
+            .shot-frame:hover::after { opacity: 1; }
+            .video-card .video-card-poster:hover .video-card-glint,
+            .shot-frame:hover .shot-glint {
+                opacity: 1;
+                transform: translateX(60%) skewX(-18deg);
+                transition: transform 1100ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease;
+            }
+            .video-card .video-card-poster:hover .video-card-play {
+                box-shadow: 0 14px 36px -8px rgba(12, 11, 28, 0.6), 0 0 0 8px rgba(255, 255, 255, 0.28);
+                transform: translate(-50%, -50%) scale(1.08);
+            }
+        }
+
+        .video-card .video-card-poster:active .video-card-play { transform: translate(-50%, -50%) scale(0.96); }
+
+        /* Image collection directly below the hero. */
+        .shots-collection {
+            padding: clamp(64px, 8vw, 112px) 0;
+            border-top: 1px solid var(--line);
+            background: var(--soft);
+            overflow-x: clip;
+        }
+
+        .collection-head { max-width: 760px; margin-bottom: clamp(34px, 4vw, 56px); }
+        .collection-head .eyebrow { margin-bottom: 20px; }
+
+        .collection-head h2 {
+            margin-bottom: 18px;
+            font-size: clamp(42px, 4.6vw, 66px);
+        }
+
+        .collection-head p {
+            max-width: 56ch;
+            margin: 0;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .collection-grid {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            align-items: start;
+            gap: clamp(20px, 2.4vw, 32px);
+            grid-template-columns: minmax(0, 2.45fr) minmax(0, 1fr);
+        }
+
+        .collection-grid::before {
+            position: absolute;
+            z-index: -1;
+            inset: 8% -2% -5% 4%;
+            content: "";
+            border-radius: 32px;
+            background: var(--lilac);
+            opacity: 0.38;
+            transform: rotate(-0.8deg);
+        }
+
+        .collection-grid > .collection-main { grid-row: 1 / span 2; }
+        .collection-grid .collection-main .shot-frame { border-radius: 20px; }
+        .collection-grid .shot-frame { border-radius: 16px; }
+
+        .collection-aside {
+            width: min(780px, 100%);
+            margin: clamp(56px, 7vw, 88px) auto 0;
+        }
+
+        .collection-aside-note {
+            margin: 0 0 22px;
+            color: var(--muted);
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 11.5px;
+            font-weight: 560;
+            letter-spacing: 0.12em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* A real screen beside the copy it proves (zig-zag rows). */
+        .proof-shot { position: relative; isolation: isolate; }
+
+        .proof-shot::before {
+            position: absolute;
+            z-index: -1;
+            inset: 9% -4% -7% 6%;
+            content: "";
+            border-radius: 28px;
+            background: var(--lilac);
+            opacity: 0.42;
+            transform: rotate(-1.4deg);
+        }
+
+        .proof-shot.proof-shot--mint::before { background: var(--mint); opacity: 0.7; }
+        .proof-shot .shot-frame { border-radius: 20px; box-shadow: 0 1px 2px rgba(31, 29, 61, 0.06), 0 30px 64px -30px rgba(31, 29, 61, 0.42); }
+
+        .portability-layout.portability-layout--shot { align-items: center; row-gap: clamp(48px, 6vw, 80px); }
+        .portability-layout--shot > .portability-ui { grid-column: 1 / -1; }
+
+        /* Feature Atlas band. */
+        .atlas-cta-band { padding: clamp(56px, 7vw, 104px) 0; }
+
+        .atlas-cta {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            align-items: center;
+            gap: clamp(28px, 4vw, 64px);
+            padding: clamp(28px, 4.5vw, 64px);
+            overflow: hidden;
+            border-radius: 32px;
+            background:
+                radial-gradient(70% 90% at 100% 0%, rgba(197, 176, 244, 0.38), transparent 60%),
+                radial-gradient(60% 80% at 0% 100%, rgba(243, 199, 177, 0.2), transparent 65%),
+                linear-gradient(155deg, #221f45, #15132b 70%);
+            color: #fff;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        }
+
+        .atlas-cta::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            content: "";
+            opacity: 0.22;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(80% 90% at 70% 40%, #000 20%, transparent 75%);
+        }
+
+        .atlas-cta .atlas-cta-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 18px;
+            color: #dceeb1;
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 12px;
+            font-weight: 580;
+            letter-spacing: 0.14em;
+            line-height: 1.3;
+            text-transform: uppercase;
+        }
+
+        .atlas-cta-kicker span {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #dceeb1;
+            box-shadow: 0 0 0 4px rgba(220, 238, 177, 0.18);
+        }
+
+        .atlas-cta h2 {
+            margin: 0;
+            color: #fff;
+            font-size: clamp(34px, 3.8vw, 54px);
+            font-weight: 480;
+            letter-spacing: -0.04em;
+            line-height: 1.04;
+            text-wrap: balance;
+        }
+
+        .atlas-cta h2 em { color: var(--lilac); font-style: normal; }
+
+        .atlas-cta .atlas-cta-copy > p:not(.atlas-cta-kicker) {
+            max-width: 46ch;
+            margin: 18px 0 0;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: clamp(16px, 1.3vw, 18px);
+            line-height: 1.55;
+        }
+
+        .atlas-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 18px;
+            margin-top: 28px;
+        }
+
+        .atlas-cta-actions .button { border-color: #fff; background: #fff; color: #15132b; }
+        .atlas-cta-actions .button span { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+        .atlas-cta-actions .button:hover span { transform: translateX(4px); }
+
+        .atlas-cta-actions small {
+            color: rgba(255, 255, 255, 0.64);
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .atlas-cta-peek { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+        .atlas-cta-peek a {
+            display: grid;
+            gap: 6px;
+            padding: 18px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            text-decoration: none;
+            transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1), background-color 300ms ease, border-color 300ms ease;
+        }
+
+        .atlas-cta-peek li:nth-child(1) a { border-left: 3px solid #dceeb1; }
+        .atlas-cta-peek li:nth-child(2) a { border-left: 3px solid var(--lilac); }
+        .atlas-cta-peek li:nth-child(3) a { border-left: 3px solid #fff; }
+        .atlas-cta-peek a:hover { border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.09); transform: translateX(6px); }
+
+        .atlas-cta-peek small {
+            color: rgba(255, 255, 255, 0.62);
+            font-family: "ProjectBaser Geist Mono", monospace;
+            font-size: 11.5px;
+            font-weight: 560;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .atlas-cta-peek b { font-size: clamp(17px, 1.5vw, 20px); font-weight: 520; letter-spacing: -0.015em; line-height: 1.3; }
+
+        /* Video modal (built by the script at the end of the page). */
+        html.vc-modal-open,
+        html.shot-lightbox-open { overflow: hidden; }
+        .vc-modal[hidden] { display: none; }
+
+        .vc-modal {
+            position: fixed;
+            z-index: 2147483647;
+            inset: 0;
+            display: grid;
+            padding: clamp(12px, 4vw, 48px);
+            place-items: center;
+        }
+
+        .vc-modal-sentinel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .vc-modal-backdrop { position: absolute; inset: 0; background: rgba(12, 11, 28, 0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+        .vc-modal-panel {
+            position: relative;
+            width: min(1200px, 100%, calc((100dvh - 120px) * 16 / 9));
+            min-width: 0;
+            color: #fff;
+            animation: pb-modal-in 260ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .vc-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+        .vc-modal .vc-modal-title { min-width: 0; margin: 0; color: #fff; font-size: clamp(15px, 1.6vw, 18px); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+
+        .vc-modal .vc-modal-close,
+        .shot-lightbox button {
+            display: grid;
+            flex: none;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font: inherit;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            place-items: center;
+            transition: background-color 160ms ease, transform 160ms ease;
+        }
+
+        .vc-modal .vc-modal-close:hover,
+        .shot-lightbox button:hover { background: rgba(255, 255, 255, 0.18); }
+        .vc-modal .vc-modal-close:focus-visible,
+        .shot-lightbox button:focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; }
+
+        .vc-modal-frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5); }
+        .vc-modal-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        /* Screenshot lightbox. */
+        .shot-lightbox {
+            width: min(1480px, 100vw);
+            max-width: 100vw;
+            height: 100dvh;
+            max-height: 100dvh;
+            margin: 0 auto;
+            padding: 0;
+            overflow: hidden;
+            border: 0;
+            background: transparent;
+            color: #fff;
+        }
+
+        .shot-lightbox::backdrop { background: rgba(12, 11, 28, 0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+        .shot-lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: pb-modal-in 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+        .shot-lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(12px, 3vw, 28px); }
+        .shot-lightbox-count { color: rgba(255, 255, 255, 0.66); font-family: "ProjectBaser Geist Mono", monospace; font-size: 12px; letter-spacing: 0.08em; }
+        .shot-lightbox-stage { position: relative; display: grid; min-height: 0; padding: 0 clamp(12px, 5vw, 76px); place-items: center; }
+        .shot-lightbox-stage img { display: block; width: auto; max-width: 100%; height: auto; max-height: 100%; border-radius: 12px; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5); object-fit: contain; }
+        .shot-lightbox-caption { max-width: 72ch; margin: 0 auto; padding: 16px clamp(16px, 4vw, 32px) 22px; text-align: center; }
+        .shot-lightbox-caption strong { display: block; font-size: 17px; font-weight: 600; }
+        .shot-lightbox-caption span { display: block; margin-top: 4px; color: rgba(255, 255, 255, 0.72); font-size: 15px; line-height: 1.5; }
+        .shot-lightbox-prev, .shot-lightbox-next { position: absolute; top: 50%; transform: translateY(-50%); }
+        .shot-lightbox .shot-lightbox-prev { left: clamp(8px, 1.6vw, 20px); }
+        .shot-lightbox .shot-lightbox-next { right: clamp(8px, 1.6vw, 20px); }
+
+        @keyframes pb-modal-in { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+
+        @media (max-width: 1120px) {
+            .hero-grid.hero-grid--video { column-gap: 42px; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+        }
+
+        @media (max-width: 980px) {
+            /* One column in source order: eyebrow, h1, lead, video, the rest and the CTAs. */
+            .hero-grid.hero-grid--video { grid-template-areas: "lead" "video" "more"; grid-template-columns: minmax(0, 1fr); }
+            .hero-grid--video > .video-card--hero { max-width: 780px; margin: 10px 0 34px; justify-self: start; }
+            .video-card--hero::before { inset: 16px -8px 18px 8px; border-radius: 18px; transform: none; }
+            .atlas-cta { grid-template-columns: 1fr; border-radius: 26px; }
+            .portability-layout.portability-layout--shot { row-gap: 48px; }
+        }
+
+        @media (max-width: 767.98px) {
+            .collection-grid { gap: 24px 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+            .collection-grid > .collection-main { grid-column: 1 / -1; grid-row: auto; }
+            .collection-grid::before,
+            .proof-shot::before { inset: 16px -8px -12px 8px; border-radius: 18px; transform: none; }
+            .shot-frame,
+            .collection-grid .shot-frame,
+            .collection-grid .collection-main .shot-frame,
+            .proof-shot .shot-frame { border-radius: 12px; }
+            .shot-chrome { height: 20px; padding: 0 10px; }
+            .shot-chrome i { width: 6px; height: 6px; }
+            .shot-label { font-size: 10.5px; letter-spacing: 0.1em; }
+            .video-card .video-card-poster { border-radius: 14px; }
+            .video-card .video-card-play { width: 56px; }
+            .video-card .video-card-play::before { font-size: 15px; }
+            .video-card .video-card-badge { right: 10px; bottom: 10px; font-size: 11px; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-grid.hero-grid--video { gap: 0; }
+            .hero-grid--video > .video-card--hero { margin: 4px 0 30px; }
+            .collection-head h2 { font-size: 40px; }
+            .collection-head p { font-size: 16px; }
+            .atlas-cta { padding: 26px 20px 28px; border-radius: 22px; }
+            .atlas-cta-actions .button { width: 100%; }
+            .shot-lightbox-stage { padding: 0 6px; }
+            .shot-lightbox .shot-lightbox-prev,
+            .shot-lightbox .shot-lightbox-next { width: 38px; height: 38px; background: rgba(12, 11, 28, 0.6); }
+            .shot-lightbox .shot-lightbox-prev { left: 10px; }
+            .shot-lightbox .shot-lightbox-next { right: 10px; }
+        }
+
+        @media (max-width: 479.98px) {
+            .collection-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .shot-frame, .shot-frame.is-tilting { transform: none; }
+            .video-card .video-card-poster:hover, .shot-frame:hover { --lift: 0px; }
+            .shot-glint, .shot-frame::after, .video-card .video-card-glint, .video-card .video-card-poster::after { display: none; }
+        }
+
+        /* ProjectBaser 2.0 rewrite: mirrored rows and the plan badge. */
+        .card-workspace.card-workspace--flip { grid-template-columns: 1.17fr 0.83fr; }
+        .card-workspace > *,
+        .portability-layout--shot > * { min-width: 0; }
+        .section { overflow-x: clip; }
+        .card-workspace--flip > div > p { color: var(--muted); font-size: 18px; }
+        .plan-badge {
+            display: inline-block;
+            margin-left: 4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #1b1928;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 650;
+            letter-spacing: 0.08em;
+        }
+        @media (max-width: 980px) {
+            .card-workspace.card-workspace--flip { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .card-workspace--flip > div > p { font-size: 16px; }
+            .card-workspace h2 { overflow-wrap: break-word; }
+        }
+    </style>
+<link rel="alternate" hreflang="en" href="https://projectbaser.com/">
+<link rel="alternate" hreflang="fr-FR" href="https://projectbaser.com/fr/">
+<link rel="alternate" hreflang="es-ES" href="https://projectbaser.com/es/">
+<link rel="alternate" hreflang="de-DE" href="https://projectbaser.com/de/">
+<link rel="alternate" hreflang="it-IT" href="https://projectbaser.com/it/">
+<link rel="alternate" hreflang="x-default" href="https://projectbaser.com/"><style>@media(max-width:700px){.closing-inner{grid-template-columns:minmax(0,1fr)}.closing-inner>*,.closing-copy,.closing-actions{min-width:0;max-width:100%}.closing h2{overflow-wrap:anywhere;hyphens:auto}.closing-copy,.closing-actions .button{overflow-wrap:anywhere;white-space:normal}}.market-picker{position:relative;flex:none;font:600 .85rem system-ui;color:inherit}.market-picker summary{cursor:pointer;white-space:nowrap;padding:.4rem;border:1px solid currentColor;border-radius:.45rem}.market-picker nav{position:absolute;inset-inline-end:0;top:100%;z-index:30;background:white;color:#17212d;min-width:10rem;padding:.4rem;border:1px solid #cbd5e1;border-radius:.5rem}.market-picker a{display:block;padding:.45rem .65rem}</style><script defer src="/static/landing/language.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Passer au contenu</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand-lockup">
+                <a class="brand" href="#top" aria-label="Accueil ProjectBaser">
+                    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span><strong>ProjectBaser</strong></span>
+                </a>
+                <a class="family-endorsement" href="https://scale.gg/fr/">Partie de Scale.gg →</a>
+            </div>
+
+            <nav class="desktop-nav" aria-label="Navigation primaire">
+                <a href="#handoff">Passage de relais</a>
+                <a href="#assistant">Assistant</a>
+                <a href="#cards">Cartes</a>
+                <a href="#calendar">Calendrier</a>
+            </nav>
+
+            <div class="header-actions"><details class="market-picker" data-market-menu="fr"><summary aria-label="Langue">🇫🇷 FR</summary><nav aria-label="Langue"><a href="/" lang="en" hreflang="en" data-language="en">🇺🇸 English</a><a href="/fr/" lang="fr-FR" hreflang="fr-FR" data-language="fr">🇫🇷 Français</a><a href="/es/" lang="es-ES" hreflang="es-ES" data-language="es">🇪🇸 Español</a><a href="/de/" lang="de-DE" hreflang="de-DE" data-language="de">🇩🇪 Deutsch</a><a href="/it/" lang="it-IT" hreflang="it-IT" data-language="it">🇮🇹 Italiano</a></nav></details>
+                <a class="login-link" href="https://go.pipeleads.ai/pm/boards?lang=fr">Ouverture de session</a>
+                <a class="button button-small" href="https://go.pipeleads.ai/pm/boards?lang=fr">Ouvrir ProjectBaser
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Ouvrir la navigation"><span></span></button>
+            </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobile-navigation" aria-label="Navigation mobile" hidden>
+            <a href="#handoff">Passage de relais</a>
+            <a href="#assistant">Assistant</a>
+            <a href="#cards">Cartes</a>
+            <a href="#calendar">Calendrier</a>
+            <a href="https://go.pipeleads.ai/pm/boards?lang=fr">Ouverture de session</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" id="top">
+            <div class="wrap hero-grid hero-grid--video">
+                <div class="hero-copy hero-lead-block">
+                    <span class="eyebrow">Des tableaux de suivi avec un assistant</span>
+                    <h1>Des tableaux pour le suivi des projets après la vente.</h1>
+                    <p class="hero-lead">Dès que l’équipe commerciale conclut une vente, la carte d’intégration du client apparaît sur le tableau et son responsable en est informé.</p>
+                </div>
+                <div class="video-card video-card--hero" id="product-video" data-video-card data-youtube-id="DTc42Bi-p4I" data-title="Présentation de ProjectBaser" data-duration="1:49">
+                    <button class="video-card-poster" type="button" aria-label="Voir la présentation de ProjectBaser (1 min 49 s)">
+                        <picture>
+                            <source type="image/webp" srcset="/static/landing/media/projectbaser-poster-v2-640.webp 640w, /static/landing/media/projectbaser-poster-v2.webp 1280w" sizes="(min-width: 1320px) 640px, (min-width: 981px) 52vw, 100vw">
+                            <img src="/static/landing/media/projectbaser-poster-v2.jpg" width="1280" height="720" alt="" loading="eager" fetchpriority="high" decoding="async">
+                        </picture>
+                        <span class="video-card-glint" aria-hidden="true"></span>
+                        <span class="video-card-play" aria-hidden="true"></span>
+                        <span class="video-card-badge" aria-hidden="true">1:49</span>
+                    </button>
+                    <p class="video-card-hero-label">Vidéo produit · 1:49</p>
+                </div>
+                <div class="hero-copy hero-more">
+                    <p class="hero-support">Demandez quelles tâches sont en retard pour obtenir un lien vers chaque carte. Décrivez le passage de relais en une phrase et vérifiez le brouillon. Vous gardez la main sur chaque changement.</p>
+                    <div class="hero-actions">
+                        <a class="button" href="https://go.pipeleads.ai/pm/boards?lang=fr">Ouvrir ProjectBaser
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                        </a>
+                        <a class="button button-secondary" href="#handoff">Voir le passage de relais</a>
+                    </div>
+                    <p class="availability"><i></i><span>Disponible maintenant · Inclus dans Scale.gg Pro · Partie de PipeLeads Suite</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="shots-collection" id="inside-projectbaser" aria-labelledby="projectbaser-collection-title">
+            <div class="wrap">
+                <div class="collection-head">
+                    <span class="eyebrow">Découvrir ProjectBaser</span>
+                    <h2 id="projectbaser-collection-title">Voir ProjectBaser en action.</h2>
+                    <p>Découvrez l’espace de travail en images. Déplacez les cartes sur le tableau, accédez à tous vos projets depuis la même page et consultez les échéances et les réunions dans le calendrier.</p>
+                </div>
+                <div class="collection-grid">
+                    <figure class="shot collection-main" data-shot data-shot-group="projectbaser" data-shot-title="Tableau" data-shot-text="Toutes les tâches, les personnes responsables et les échéances sur un seul tableau.">
+                        <button class="shot-frame" type="button" aria-label="Agrandir le tableau">
+                            <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <img src="/static/landing/media/board-cards-768.webp" srcset="/static/landing/media/board-cards-768.webp 768w, /static/landing/media/board-cards.webp 1536w" sizes="(min-width: 1320px) 900px, (min-width: 768px) 68vw, 100vw" width="1536" height="784" alt="Tableau de développement produit dans ProjectBaser, avec les listes « Backlog », « À faire », « En cours », « En révision » et « Terminé ». Les cartes affichent des étiquettes de couleur, des pastilles d’échéance rouges pour les tâches en retard et vertes pour les tâches terminées, le nombre de commentaires et d’éléments de la liste de contrôle, ainsi que les avatars des membres." loading="lazy" decoding="async" data-full="/static/landing/media/board-cards.webp">
+                            <span class="shot-glint" aria-hidden="true"></span>
+                        </button>
+                        <p class="shot-label">Tableau</p>
+                    </figure>
+                    <figure class="shot" data-shot data-shot-group="projectbaser" data-shot-title="Liste des tableaux" data-shot-text="Tous vos projets, organisés et un clic loin.">
+                        <button class="shot-frame" type="button" aria-label="Agrandir la liste des tableaux">
+                            <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <img src="/static/landing/media/boards-gallery-768.webp" srcset="/static/landing/media/boards-gallery-768.webp 768w, /static/landing/media/boards-gallery.webp 1536w" sizes="(min-width: 1320px) 360px, (min-width: 768px) 27vw, (min-width: 480px) 50vw, 100vw" width="1536" height="784" alt="Liste des tableaux ProjectBaser. Les favoris regroupent le développement produit et les campagnes marketing. Les autres tableaux couvrent l’intégration client, les sprints et le calendrier éditorial, avec un code couleur et le nombre de listes et de cartes." loading="lazy" decoding="async" data-full="/static/landing/media/boards-gallery.webp">
+                            <span class="shot-glint" aria-hidden="true"></span>
+                        </button>
+                        <p class="shot-label">Liste des tableaux</p>
+                    </figure>
+                    <figure class="shot" data-shot data-shot-group="projectbaser" data-shot-title="Calendrier des mois" data-shot-text="Les échéances et les réunions de tous vos tableaux dans un seul calendrier mensuel.">
+                        <button class="shot-frame" type="button" aria-label="Agrandir l&#x27;image : Calendrier des mois">
+                            <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <img src="/static/landing/media/month-calendar-768.webp" srcset="/static/landing/media/month-calendar-768.webp 768w, /static/landing/media/month-calendar.webp 1536w" sizes="(min-width: 1320px) 360px, (min-width: 768px) 27vw, (min-width: 480px) 50vw, 100vw" width="1536" height="784" alt="Calendrier mensuel de septembre 2026 dans ProjectBaser. Les cartes à échéance de tous les tableaux apparaissent sous forme de pastilles de couleur. Les éléments en retard sont en rouge et les éléments terminés sont barrés. Les réunions affichent leur horaire et la date du jour est mise en évidence." loading="lazy" decoding="async" data-full="/static/landing/media/month-calendar.webp">
+                            <span class="shot-glint" aria-hidden="true"></span>
+                        </button>
+                        <p class="shot-label">Calendrier des mois</p>
+                    </figure>
+                </div>
+                <div class="collection-aside">
+                    <p class="collection-aside-note">Un tableau · un assistant · votre approbation</p>
+                    <div class="hero-visual">
+                    <div class="app-window" aria-hidden="true">
+                        <div class="window-bar">
+                            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <strong>ProjectBaser · Intégration client</strong>
+                            <span class="window-state">Tableau</span>
+                        </div>
+                        <div class="app-shell">
+                            <aside class="app-sidebar" aria-hidden="true">
+                                <b><i></i>ProjectBaser</b>
+                                <span class="side-label">Tableaux</span>
+                                <span class="side-item active"><i></i>Intégration client</span>
+                                <span class="side-item"><i></i>Développement de produits</span>
+                                <span class="side-item"><i></i>Calendrier du contenu</span>
+                                <span class="side-label">Espace de travail</span>
+                                <span class="side-item active"><i></i>Tableaux</span>
+                                <span class="side-item"><i></i>Calendrier</span>
+                                <span class="side-item"><i></i>Tableau de bord</span>
+                                <span class="side-item"><i></i>Flux de travail</span>
+                            </aside>
+                            <div class="app-main">
+                                <div class="app-main-head">
+                                    <div><small>Prestation des services aux clients</small><h2>Intégration client</h2></div>
+                                    <span class="share-pill">Agent</span>
+                                </div>
+                                <div class="app-tools"><b>Tableau d’intégration client</b><span>Membres</span><span>Étiquettes</span><span>Attendu</span><span>+ Carte</span></div>
+                                <div class="kanban">
+                                    <div class="kanban-column">
+                                        <div class="column-head"><span>À faire</span><span>3</span></div>
+                                        <article class="task-card"><b>Intégrer Acme Corp</b><div class="task-meta"><span class="priority">Échéance vendredi</span><span class="avatars"><i>MF</i></span></div></article>
+                                        <article class="task-card"><b>Collecte d'actifs de marque</b><div class="task-meta"><span class="priority">2/5</span><span class="avatars"><i>AK</i></span></div></article>
+                                    </div>
+                                    <div class="kanban-column">
+                                        <div class="column-head"><span>En cours</span><span>2</span></div>
+                                        <article class="task-card"><b>Appel de lancement</b><div class="task-meta"><span class="priority">Aujourd'hui</span><span class="avatars"><i>JL</i><i>MF</i></span></div></article>
+                                        <article class="task-card"><b>Créer un compte</b><div class="task-meta"><span class="priority">Excédent</span><span class="avatars"><i>AK</i></span></div></article>
+                                    </div>
+                                    <div class="kanban-column">
+                                        <div class="column-head"><span>Révision</span><span>1</span></div>
+                                        <article class="task-card"><b>Validation du dossier de bienvenue</b><div class="task-meta"><span class="priority">Révision</span><span class="avatars"><i>MF</i><i>JL</i></span></div></article>
+                                    </div>
+                                    <div class="kanban-column">
+                                        <div class="column-head"><span>Fait</span><span>2</span></div>
+                                        <article class="task-card"><b>Contrat signé déposé</b><div class="task-meta"><span class="priority">Fait</span><span class="avatars"><i>AK</i></span></div></article>
+                                        <article class="task-card"><b>Responsable désigné</b><div class="task-meta"><span class="priority">Fait</span><span class="avatars"><i>MF</i></span></div></article>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floating-note"><small>Agent vous attend.</small><p><b>Déplacer la réunion de lancement dans « À vérifier » ?</b> Approuver et ça bouge, rejeter et rien ne change.</p></div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="proof-strip" aria-label="Faits de produit de ProjectBaser vérifiés">
+            <div class="wrap proof-grid">
+                <div class="proof-item"><strong>27</strong><span>déclencheurs qui peuvent démarrer un flux de travail</span></div>
+                <div class="proof-item"><strong>0</strong><span>modifications que l'assistant fait sans votre approbation</span></div>
+                <div class="proof-item"><strong>0</strong><span>enregistrements écrits par un essai</span></div>
+                <div class="proof-item"><strong>Pro</strong><span>inclus dans l’abonnement Scale.gg</span></div>
+            </div>
+        </section>
+
+        <section class="section" id="handoff">
+            <div class="wrap card-workspace">
+                <div>
+                    <span class="eyebrow">Le passage de relais est automatique</span>
+                    <h2>Chaque affaire gagnée crée sa carte d’intégration client.</h2>
+                    <p>Marquez une affaire comme gagnée dans PipeLeads CRM. Le workflow prévient le responsable et crée une carte d’intégration dans le backlog. Sur le canevas visuel, combinez 27 déclencheurs avec des étapes pour créer ou déplacer une carte, attribuer un responsable, envoyer un e-mail ou un SMS, définir une condition ou attendre.</p>
+                    <ul class="check-list">
+                        <li><i>✓</i><span>La date d'échéance de la carte approche d'un jour pour avertir la bonne personne quelques jours avant une date limite.</span></li>
+                        <li><i>✓</i><span>Tester l'exécution marche chaque étape avec des écritures désactivées, donc vous voyez le résultat avant que quelqu'un n'obtienne un message.</span></li>
+                        <li><i>✓</i><span>Exécute affiche chaque étape, et un exécution ratée récupère à partir de l'étape qui a échoué. Un workflow qui continue d'échouer s'arrête et vous dit.</span></li>
+                    </ul>
+                </div>
+
+                <figure class="shot proof-shot" data-shot data-shot-group="projectbaser" data-shot-title="Constructeur de flux de travail" data-shot-text="Affaire gagnée : prévenir le responsable et créer la carte d’intégration.">
+                    <button class="shot-frame" type="button" aria-label="Agrandir l&#x27;image: Workflow builder">
+                        <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <img src="/static/landing/media/card-workflows-768.webp" srcset="/static/landing/media/card-workflows-768.webp 768w, /static/landing/media/card-workflows.webp 1536w" sizes="(min-width: 1320px) 680px, (min-width: 981px) 52vw, 100vw" width="1536" height="784" alt="L’éditeur de workflows de ProjectBaser affiche « Transférer une affaire gagnée au tableau de livraison ». Le déclencheur « Affaire gagnée » lance les étapes « Envoyer une notification » au responsable de la fiche et « Créer une carte » dans le backlog. Les boutons « Exécutions » et « Test » sont visibles. Le panneau « Problèmes » ne signale aucun problème." loading="lazy" decoding="async" data-full="/static/landing/media/card-workflows.webp">
+                        <span class="shot-glint" aria-hidden="true"></span>
+                    </button>
+                    <p class="shot-label">Constructeur de flux de travail</p>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section section-lilac" id="assistant">
+            <div class="wrap card-workspace card-workspace--flip">
+                <figure class="shot proof-shot proof-shot--mint" data-shot data-shot-group="projectbaser" data-shot-title="Agrément" data-shot-text="Un flux de travail repêché vous attend, éteint.">
+                    <button class="shot-frame" type="button" aria-label="Agrandir l&#x27;image : Approbations">
+                        <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <img src="/static/landing/media/agent-approvals-768.webp" srcset="/static/landing/media/agent-approvals-768.webp 768w, /static/landing/media/agent-approvals.webp 1536w" sizes="(min-width: 1320px) 680px, (min-width: 981px) 52vw, 100vw" width="1536" height="784" alt="PipeLeads Suite Agent Onglet Approbations avec un changement proposé intitulé Projet de flux de travail : Suivi de la proposition par texte et par tâche, énumérant son déclencheur et trois étapes, l&#x27;état du projet, désactivé, une expiration de 27 minutes, et les boutons Rejet et Approbation." loading="lazy" decoding="async" data-full="/static/landing/media/agent-approvals.webp">
+                        <span class="shot-glint" aria-hidden="true"></span>
+                    </button>
+                    <p class="shot-label">Agrément</p>
+                </figure>
+
+                <div>
+                    <span class="eyebrow">Interrogez vos tableaux <b class="plan-badge">Pro Max</b></span>
+                    <h2>Repérez les retards. Validez les changements.</h2>
+                    <p>Demandez « Quelles cartes sont en retard ? » pour obtenir leurs liens. Si vous demandez à l’assistant de créer ou déplacer une carte ou d’ajouter un commentaire, vous voyez la modification proposée avant de la valider.</p>
+                    <ul class="check-list">
+                        <li><i>✓</i><span>Décrivez un workflow en une phrase. Il arrive comme un brouillon éteint que vous ouvrez dans le constructeur.</span></li>
+                        <li><i>✓</i><span>Tout ce que vous ignorez expire après 30 minutes.</span></li>
+                        <li><i>✓</i><span>Ouvrez-le à partir du bouton Agent à côté de la carte sur laquelle vous êtes, ou à partir de Claude Code, Codex, ou Curseur.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-soft" id="cards">
+            <div class="wrap card-workspace">
+                <div>
+                    <span class="eyebrow">Une carte pour suivre chaque tâche</span>
+                    <h2>Remplacez les demandes de suivi par une carte que toute l’équipe peut consulter.</h2>
+                    <p>Ajoutez des membres, des étiquettes, une échéance, une description, des listes avec barre de progression, des champs personnalisés, des fichiers et des commentaires avec réponses. L’historique indique qui a modifié quoi.</p>
+                    <ul class="check-list">
+                        <li><i>✓</i><span>Glissez les fichiers sur la carte. Un trombone sur le tableau indique le nombre de pièces jointes.</span></li>
+                        <li><i>✓</i><span>Réservez la réunion à partir de la carte dans CalendarBug, envoyez votre lien de réservation, ou log un convenu ailleurs.</span></li>
+                        <li><i>✓</i><span>Définissez 12 types de champ personnalisé une fois et marquez ceux dont chaque carte a besoin.</span></li>
+                    </ul>
+                </div>
+
+                <figure class="shot proof-shot" data-shot data-shot-group="projectbaser" data-shot-title="Fenêtre de la carte" data-shot-text="Toutes les informations d’une tâche dans une seule carte.">
+                    <button class="shot-frame" type="button" aria-label="Agrandir la fiche de tâche">
+                        <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <img src="/static/landing/media/card-window-768.webp" srcset="/static/landing/media/card-window-768.webp 768w, /static/landing/media/card-window.webp 1536w" sizes="(min-width: 1320px) 680px, (min-width: 981px) 52vw, 100vw" width="1536" height="784" alt="Fenêtre de la carte ProjectBaser pour &#x27;Design new dashboard layout&#x27; montrant deux membres, Design and Priority labels, une date d&#x27;échéance du 26 septembre, une description, un champ d&#x27;estimation personnalisé et une liste de vérification des produits livrables à 40 pour cent." loading="lazy" decoding="async" data-full="/static/landing/media/card-window.webp">
+                        <span class="shot-glint" aria-hidden="true"></span>
+                    </button>
+                    <p class="shot-label">Fenêtre de la carte</p>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section" id="calendar">
+            <div class="wrap card-workspace card-workspace--flip">
+                <figure class="shot proof-shot proof-shot--mint" data-shot data-shot-group="projectbaser" data-shot-title="Tableau de bord des projets" data-shot-text="L’avancement de chaque tableau et les tâches en retard.">
+                    <button class="shot-frame" type="button" aria-label="Agrandir l&#x27;image : Tableau de bord des projets">
+                        <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <img src="/static/landing/media/projects-dashboard-768.webp" srcset="/static/landing/media/projects-dashboard-768.webp 768w, /static/landing/media/projects-dashboard.webp 1536w" sizes="(min-width: 1320px) 680px, (min-width: 981px) 52vw, 100vw" width="1536" height="784" alt="Tableau de bord des projets dans ProjectBaser. Un graphique compare les cartes créées aux cartes terminées au cours des 30 derniers jours. Le panneau « Travail par tableau » indique le nombre de cartes en retard et le pourcentage de cartes terminées pour chacun des tableaux : développement produit, planification des sprints, campagnes marketing, calendrier éditorial et intégration des clients." loading="lazy" decoding="async" data-full="/static/landing/media/projects-dashboard.webp">
+                        <span class="shot-glint" aria-hidden="true"></span>
+                    </button>
+                    <p class="shot-label">Tableau de bord des projets</p>
+                </figure>
+
+                <div>
+                    <span class="eyebrow">Le mois et la charge</span>
+                    <h2>Savoir ce qu'il est tard avant que le client ne demande.</h2>
+                    <p>Le calendrier mensuel réunit les échéances des cartes et les rendez-vous. Le tableau de bord indique les retards, les échéances de la semaine, les tâches sans responsable et les personnes surchargées.</p>
+                    <ul class="check-list">
+                        <li><i>✓</i><span>Chaque alerte ouvre le tableau ou le calendrier avec les filtres correspondant aux cartes concernées.</span></li>
+                        <li><i>✓</i><span>Le temps de cycle et le débit montrent si la livraison accélère ou recule.</span></li>
+                        <li><i>✓</i><span>Au téléphone, le mois devient une liste quotidienne.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-soft">
+            <div class="wrap portability-layout portability-layout--shot">
+                <div class="portability-copy">
+                    <span class="eyebrow">Les cartes qui vous concernent</span>
+                    <h2>Filtrez le tableau pour voir vos cartes.</h2>
+                    <p>Filtrez par texte, membre, étiquette ou échéance, ou activez « Mes cartes uniquement ». Envoyez le lien à un collègue pour partager exactement la même vue filtrée.</p>
+                </div>
+                <figure class="shot proof-shot proof-shot--mint" data-shot data-shot-group="projectbaser" data-shot-title="Filtres du tableau" data-shot-text="Affichez les cartes qui requièrent votre attention.">
+                    <button class="shot-frame" type="button" aria-label="Agrandir les filtres du tableau">
+                        <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <img src="/static/landing/media/board-filters-768.webp" srcset="/static/landing/media/board-filters-768.webp 768w, /static/landing/media/board-filters.webp 1536w" sizes="(min-width: 1320px) 700px, (min-width: 981px) 52vw, 100vw" width="1536" height="784" alt="Tableau de développement produit dans ProjectBaser avec la barre de filtres ouverte : recherche et filtres par membre, par étiquette et par retard. L’option « Mes cartes uniquement » est activée. Sur 12 cartes, 5 sont visibles dans les listes « Backlog », « À faire », « En cours », « En révision » et « Terminé »." loading="lazy" decoding="async" data-full="/static/landing/media/board-filters.webp">
+                        <span class="shot-glint" aria-hidden="true"></span>
+                    </button>
+                    <p class="shot-label">Filtres du tableau</p>
+                </figure>
+                <div class="portability-ui">
+                    <article class="portability-step"><span class="step-no">01 · CIBLER</span><h3>Voir en retard, bientôt, ou le vôtre.</h3><p>Le tableau affiche les cartes qui attendent une décision aujourd’hui.</p></article>
+                    <article class="portability-step"><span class="step-no">02 · ENVOYER</span><h3>Envoyez le lien filtré.</h3><p>Votre collègue ouvre directement la même vue filtrée du tableau.</p></article>
+                    <article class="portability-step"><span class="step-no">03 · RANGER</span><h3>Archive ce qui est fini.</h3><p>Les cartes archivées restent accessibles dans un espace dédié. Restaurez-les en un clic.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="everyday">
+            <div class="wrap templates-layout">
+                <div class="templates-intro">
+                    <span class="eyebrow">Le reste de la journée</span>
+                    <h2>Votre équipe et vos tableaux au même endroit.</h2>
+                    <p>Connectez-vous avec votre compte ScalePlus et travaillez dans votre propre espace de travail ou un coéquipier. Passez entre ProjectBaser et PipeLeads CRM sans quitter la page.</p>
+                    <a class="button button-secondary" href="https://go.pipeleads.ai/pm/boards?lang=fr">Ouvrir vos tableaux
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                    </a>
+                </div>
+
+                <div class="templates-grid" aria-label="Plus de ce que ProjectBaser fait">
+                    <article class="template-card"><span>Équipes</span><h3>Rôles qui conviennent</h3><p>Trois rôles sont disponibles : membre, administrateur et propriétaire. Seul un administrateur peut supprimer un tableau.</p></article>
+                    <article class="template-card"><span>Notifications</span><h3>Écoutez ce qui compte</h3><p>Affecté, terminé ou commenté. Jamais vos propres actions, et des heures tranquilles quand vous les voulez.</p></article>
+                    <article class="template-card"><span>Tableaux</span><h3>Démarrer en secondes</h3><p>Un nouveau tableau comprend cinq colonnes : à planifier, à faire, en cours, à vérifier et terminé.</p></article>
+                    <article class="template-card"><span>Clavier</span><h3>Sauter n'importe où</h3><p>Appuyez sur Cmd + K ou Ctrl + K pour rechercher un tableau ou une carte par son nom.</p></article>
+                    <article class="template-card"><span>Messages</span><h3>E-mail et texte à partir d'un workflow</h3><p>Envoyer à partir de vos modèles par MailBaser, et laisser une réponse démarrer l'étape suivante.</p></article>
+                    <article class="template-card"><span>Version 1.0</span><h3>Importer vos anciens tableaux</h3><p>Importez tableaux, cartes, listes de contrôle et commentaires. Une deuxième importation ne crée aucun doublon.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-soft">
+            <div class="wrap faq-layout">
+                <div class="faq-head">
+                    <span class="eyebrow">Réponses droites</span>
+                    <h2>Ce que ProjectBaser fait.</h2>
+                    <p>Le nouveau ProjectBaser, expliqué simplement : à quoi l’assistant peut accéder, ce que font les workflows et ce que deviennent vos anciens tableaux.</p>
+                </div>
+                <div class="faq-list">
+                    <details open><summary>Où habite le nouveau ProjectBaser ?</summary><p>Dans PipeLeads Suite sur go.pipeleads.ai, à côté de PipeLeads CRM. Connectez-vous avec votre compte ScalePlus et ouvrez la section Tableaux. Les boutons « Se connecter » et « Ouvrir ProjectBaser » mènent au même endroit.</p></details>
+                    <details><summary>L’assistant peut-il modifier mes tableaux de sa propre initiative ?</summary><p>Non. L’assistant lit les tableaux et les cartes et fournit les liens correspondants. Chaque création, déplacement ou commentaire proposé attend votre décision. La demande expire après 30 minutes. L’assistant nécessite le forfait Pro Max.</p></details>
+                    <details><summary>Est-ce que les workflows sont gérés par eux-mêmes?</summary><p>Seulement après qu'une personne les allume. Un flux de travail les brouillons d'assistants arrivent désactivés. Tester l'exécution montre ce que chaque étape ferait avec les écritures désactivées, et chaque exécution conserve un historique étape par étape.</p></details>
+                    <details><summary>Qu'est-ce qu'une carte peut contenir ?</summary><p>Membres, étiquettes, date d'échéance, description, listes de contrôle, champs personnalisés, pièces jointes, commentaires avec réponses, réunions réservées et historique des changements.</p></details>
+                    <details><summary>Que deviennent mes tableaux ProjectBaser 1.0 ?</summary><p>Un propriétaire ou un administrateur peut les importer. Les tableaux, l’ordre des cartes, les échéances, les descriptions, les listes de contrôle, les commentaires et les étiquettes sont conservés. Les vues tableau et galerie enregistrées, les modèles et les fichiers restent dans la version précédente.</p></details>
+                    <details><summary>Puis-je l'utiliser à partir de Claude Code, Codex ou Curseur ?</summary><p>Oui. Grâce à ClickCampaigns Superpowers, votre assistant de codage peut lister les cartes, lire les cartes, trouver le travail à faire et préparer les changements de cartes. La même étape d'approbation s'applique.</p></details>
+                </div>
+            </div>
+        </section>
+
+        <section class="atlas-cta-band" id="feature-atlas" aria-labelledby="atlas-cta-title">
+            <div class="wrap">
+                <div class="atlas-cta">
+                    <div class="atlas-cta-copy">
+                        <p class="atlas-cta-kicker"><span aria-hidden="true"></span>Atlas des fonctionnalités · ProjectBaser</p>
+                        <h2 id="atlas-cta-title">Voir chaque fonction ProjectBaser — et <em>ce que chacun vous apporte.</em></h2>
+                        <p>Parcourez chaque fonctionnalité ProjectBaser, voyez exactement où elle vit dans l'application, et trouvez celle qui fait avancer votre travail aujourd'hui.</p>
+                        <div class="atlas-cta-actions">
+                            <a class="button" href="https://scale.gg/fr/feature-atlas/projectbaser/">Explorez l'atlas ProjectBaser <span aria-hidden="true">→</span></a>
+                            <small>69 caractéristiques réparties sur 10 zones</small>
+                        </div>
+                    </div>
+                    <ul class="atlas-cta-peek" aria-label="Quelques caractéristiques de l&#x27;Atlas">
+                        <li><a href="https://scale.gg/fr/feature-atlas/projectbaser/boards-gallery/"><small>Galerie des tableaux</small><b>Trouvez le bon tableau sans en ouvrir cinq.</b></a></li>
+                        <li><a href="https://scale.gg/fr/feature-atlas/projectbaser/board-cards/"><small>Cartes du tableau</small><b>Les mises à jour d'état se produisent en déplaçant la carte, pas en rédigeant un rapport.</b></a></li>
+                        <li><a href="https://scale.gg/fr/feature-atlas/projectbaser/board-filters/"><small>Filtres du tableau</small><b>Vous voyez les cartes qui requièrent votre attention.</b></a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="closing">
+            <div class="wrap closing-inner">
+                <div>
+                    <span class="eyebrow">LA FAMILLE SCALE.GG</span>
+                    <h2>Un seul abonnement pour accéder à une application dédiée à chaque tâche marketing.</h2>
+                </div>
+                <div class="closing-copy">
+                    <p>ProjectBaser est inclus dans Scale.gg, la suite marketing à moteur d'IA pour la planification, la création, l'édition, la vente et le soutien de votre entreprise.</p>
+                    <div class="closing-actions">
+                        <a class="button" href="https://scale.gg/fr/">Explorer Scale.gg
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                        </a>
+                        <a class="button button-secondary" href="https://app.scaleplus.gg/apps">Voir toutes les applications</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a class="brand" href="#top" aria-label="Accueil ProjectBaser">
+                        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span><strong>ProjectBaser</strong></span>
+                    </a>
+                    <p>Tableaux, cartes et calendrier pour le suivi après la vente, avec des workflows et un assistant dont vous validez les propositions.</p>
+                </div>
+                <nav aria-label="Liens de produits">
+                    <strong>Produit</strong>
+                    <a href="#handoff">Passage de relais</a>
+                    <a href="#assistant">Assistant</a>
+                    <a href="#cards">Cartes</a>
+                    <a href="#calendar">Calendrier</a>
+                    <a href="https://scale.gg/fr/feature-atlas/projectbaser/">Atlas des fonctionnalités</a>
+                </nav>
+                <nav aria-label="Liens de compte">
+                    <strong>Compte</strong>
+                    <a href="https://go.pipeleads.ai/pm/boards?lang=fr">Ouverture de session</a>
+                    <a href="https://go.pipeleads.ai/pm/boards?lang=fr">Ouvrir ProjectBaser</a>
+                    <a href="https://scale.gg/fr/projectbaser/">Découvrir Scale.gg</a>
+                </nav>
+                <nav aria-label="Liens de famille Scale.gg">
+                    <strong>Famille Scale.gg</strong>
+                    <a href="https://scale.gg/fr/">Scale.gg</a>
+                    <a href="https://app.scaleplus.gg/apps">Explorez toutes les applications</a>
+                    <a href="https://scale.gg/fr/pricing/">Prix</a>
+                    <a href="https://app.scaleplus.gg/">Ouverture de session</a>
+                </nav>
+            </div>
+            <div class="footer-bottom"><span>© 2026 ProjectBaser — Un produit Scale.gg</span><span>Chaque changement que l'assistant propose attend une personne.</span></div>
+        </div>
+    </footer>
+
+    <script>
+        const menuButton = document.querySelector('.menu-toggle');
+        const mobileNavigation = document.querySelector('#mobile-navigation');
+
+        menuButton.addEventListener('click', () => {
+            const open = menuButton.getAttribute('aria-expanded') === 'true';
+            menuButton.setAttribute('aria-expanded', String(!open));
+            menuButton.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+            mobileNavigation.hidden = open;
+            if (!open) mobileNavigation.querySelector('a').focus();
+        });
+
+        mobileNavigation.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                menuButton.setAttribute('aria-expanded', 'false');
+                menuButton.setAttribute('aria-label', 'Open navigation');
+                mobileNavigation.hidden = true;
+            });
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || menuButton.getAttribute('aria-expanded') !== 'true') return;
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', 'Open navigation');
+            mobileNavigation.hidden = true;
+            menuButton.focus();
+        });
+
+        const viewTabs = Array.from(document.querySelectorAll('.view-tab'));
+        const viewPanels = Array.from(document.querySelectorAll('.view-panel'));
+
+        function selectView(selectedTab) {
+            viewTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab === selectedTab)));
+            viewPanels.forEach((panel) => {
+                const active = panel.id === selectedTab.dataset.panel;
+                panel.hidden = !active;
+                panel.classList.toggle('active', active);
+            });
+        }
+
+        viewTabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => selectView(tab));
+            tab.addEventListener('keydown', (event) => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                const direction = event.key === 'ArrowRight' ? 1 : -1;
+                const nextTab = viewTabs[(index + direction + viewTabs.length) % viewTabs.length];
+                selectView(nextTab);
+                nextTab.focus();
+            });
+        });
+    </script>
+    <script>
+        /* Product video modal and screenshot lightbox, ported from the Scale.gg brand site (js/video-card.js, js/shots.js). */
+        /* Click-to-play YouTube video cards. See docs/video-cards.md.
+           Markup: [data-video-card][data-youtube-id][data-title][data-duration]
+                   > button.video-card-poster
+           Nothing loads from YouTube until the poster is clicked. The click opens one
+           shared accessible modal (role=dialog, aria-modal) and creates the
+           youtube-nocookie iframe inside it. Closing removes the iframe, so audio stops,
+           and returns focus to the poster that opened it. */
+        (function () {
+          "use strict";
+          // Guard: run once per page, even if the script tag is included twice.
+          if (window.__scaleVideoCards) return;
+          window.__scaleVideoCards = true;
+        
+          var cards = document.querySelectorAll("[data-video-card]");
+          if (!cards.length) return;
+        
+          var ID_PATTERN = /^[\w-]{11}$/;
+          var modal = null;
+          var panel = null;
+          var frameBox = null;
+          var titleEl = null;
+          var closeBtn = null;
+          var opener = null;
+          var inerted = [];
+          var watch = null;
+          var wrapping = false; // re-entrancy guard for the focus-wrap sentinels
+        
+          function embedUrl(id, muted) {
+            return "https://www.youtube-nocookie.com/embed/" + id +
+              "?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1" +
+              (muted ? "&mute=1" : "") +
+              "&origin=" + encodeURIComponent(location.origin);
+          }
+        
+          function buildModal() {
+            modal = document.createElement("div");
+            modal.className = "vc-modal";
+            modal.hidden = true;
+            modal.innerHTML =
+              '<div class="vc-modal-backdrop" data-vc-close></div>' +
+              '<span class="vc-modal-sentinel" tabindex="0" data-vc-sentinel="start"></span>' +
+              '<div class="vc-modal-panel" role="dialog" aria-modal="true" aria-labelledby="vc-modal-title">' +
+                '<div class="vc-modal-bar"><h2 class="vc-modal-title" id="vc-modal-title"></h2>' +
+                '<button class="vc-modal-close" type="button" aria-label="Close video" data-vc-close><span aria-hidden="true">&times;</span></button></div>' +
+                '<div class="vc-modal-frame"></div>' +
+              "</div>" +
+              '<span class="vc-modal-sentinel" tabindex="0" data-vc-sentinel="end"></span>';
+            panel = modal.querySelector(".vc-modal-panel");
+            frameBox = modal.querySelector(".vc-modal-frame");
+            titleEl = modal.querySelector(".vc-modal-title");
+            closeBtn = modal.querySelector(".vc-modal-close");
+        
+            modal.addEventListener("click", function (event) {
+              if (event.target.closest("[data-vc-close]")) close();
+            });
+            // Focus that leaves the iframe (or Shift+Tab off the close button) lands on a
+            // sentinel and wraps back inside the dialog.
+            modal.querySelectorAll("[data-vc-sentinel]").forEach(function (sentinel) {
+              sentinel.addEventListener("focus", function () {
+                if (wrapping || modal.hidden) return;
+                wrapping = true;
+                try {
+                  var targets = focusables();
+                  var target = sentinel.getAttribute("data-vc-sentinel") === "start" ? targets[targets.length - 1] : targets[0];
+                  if (target && target !== sentinel) target.focus();
+                } finally { wrapping = false; }
+              });
+            });
+            document.body.appendChild(modal);
+          }
+        
+          function focusables() {
+            return Array.prototype.filter.call(panel.querySelectorAll("button, iframe, a[href], [tabindex]:not([tabindex='-1'])"), function (el) {
+              return !el.hidden && el.offsetParent !== null;
+            });
+          }
+        
+          function onKeydown(event) {
+            if (event.key === "Escape" || event.key === "Esc") { event.preventDefault(); close(); return; }
+            if (event.key !== "Tab") return;
+            var targets = focusables();
+            if (!targets.length) { event.preventDefault(); return; }
+            var first = targets[0];
+            var last = targets[targets.length - 1];
+            var active = document.activeElement;
+            if (!panel.contains(active)) { event.preventDefault(); first.focus(); return; }
+            if (event.shiftKey && active === first) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && active === last) { event.preventDefault(); first.focus(); }
+          }
+        
+          // Autoplay with sound needs the click's user activation. If the browser still
+          // blocks it, YouTube reports the player as unstarted/cued; only then reload
+          // the player muted so playback starts and the visitor can unmute.
+          function watchAutoplay(iframe, id) {
+            var started = false;
+            var timer = null;
+            function listen() {
+              if (iframe.contentWindow) iframe.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "vc", channel: "widget" }), "*");
+            }
+            function onMessage(event) {
+              if (event.source !== iframe.contentWindow || !/youtube(-nocookie)?\.com$/.test(event.origin.replace(/^https?:\/\//, "").replace(/:\d+$/, ""))) return;
+              var data;
+              try { data = typeof event.data === "string" ? JSON.parse(event.data) : event.data; } catch (e) { return; }
+              if (!data) return;
+              var state = data.info && typeof data.info.playerState === "number" ? data.info.playerState : null;
+              if (data.event === "onStateChange" && typeof data.info === "number") state = data.info;
+              if (state === 1 || state === 3) started = true;
+              if (!timer && (data.event === "onReady" || data.event === "initialDelivery" || data.event === "infoDelivery")) {
+                timer = setTimeout(function () {
+                  if (!started && iframe.isConnected && iframe.src.indexOf("mute=1") === -1) iframe.src = embedUrl(id, true);
+                  stop();
+                }, 2500);
+              }
+            }
+            function stop() {
+              window.removeEventListener("message", onMessage);
+              clearTimeout(timer);
+              iframe.removeEventListener("load", listen);
+            }
+            window.addEventListener("message", onMessage);
+            iframe.addEventListener("load", listen);
+            return stop;
+          }
+        
+          function open(card, button) {
+            if (modal && !modal.hidden) return; // already open: never stack or re-enter
+            var id = (card.getAttribute("data-youtube-id") || "").trim();
+            if (!ID_PATTERN.test(id)) return;
+            if (!modal) buildModal();
+            // Stay last in <body> so the dialog stacks above late-loading widgets.
+            if (modal !== document.body.lastElementChild) document.body.appendChild(modal);
+            var title = card.getAttribute("data-title") || "Video";
+            opener = button;
+        
+            titleEl.textContent = title;
+            var iframe = document.createElement("iframe");
+            iframe.src = embedUrl(id, false);
+            iframe.title = title;
+            iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+            iframe.allowFullscreen = true;
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            frameBox.replaceChildren(iframe);
+            watch = watchAutoplay(iframe, id);
+        
+            // Lock page scroll without a layout jump, and take the page out of reach.
+            var gap = window.innerWidth - document.documentElement.clientWidth;
+            if (gap > 0) document.documentElement.style.paddingRight = gap + "px";
+            document.documentElement.classList.add("vc-modal-open");
+            inerted = Array.prototype.filter.call(document.body.children, function (el) {
+              return el !== modal && !el.hasAttribute("inert") && el.tagName !== "SCRIPT";
+            });
+            inerted.forEach(function (el) { el.setAttribute("inert", ""); });
+        
+            modal.hidden = false;
+            document.addEventListener("keydown", onKeydown, true);
+            closeBtn.focus({ preventScroll: true });
+          }
+        
+          function close() {
+            if (!modal || modal.hidden) return;
+            if (watch) { watch(); watch = null; }
+            frameBox.replaceChildren();
+            modal.hidden = true;
+            document.removeEventListener("keydown", onKeydown, true);
+            inerted.forEach(function (el) { el.removeAttribute("inert"); });
+            inerted = [];
+            document.documentElement.classList.remove("vc-modal-open");
+            document.documentElement.style.paddingRight = "";
+            if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+            opener = null;
+          }
+        
+          Array.prototype.forEach.call(cards, function (card) {
+            if (card.__vcReady) return;
+            card.__vcReady = true;
+            var button = card.querySelector(".video-card-poster");
+            if (!button || !ID_PATTERN.test((card.getAttribute("data-youtube-id") || "").trim())) return;
+            if (!button.hasAttribute("aria-label")) {
+              var duration = card.getAttribute("data-duration") || "";
+              button.setAttribute("aria-label", "Play video: " + (card.getAttribute("data-title") || "Video") + (duration ? " (" + duration + ")" : ""));
+            }
+            button.setAttribute("aria-haspopup", "dialog");
+            button.addEventListener("click", function () { open(card, button); });
+          });
+        })();
+
+        /* Shared product screenshot gallery: pointer tilt + glint on desktop,
+           gentle press scale on touch (CSS), and a keyboard-friendly lightbox.
+           Markup: [data-shots] > figure.shot[data-shot] > button.shot-frame > img[data-full]
+           Feature rows (css/feature-rows.css) spread shots across a page: they share one
+           lightbox sequence through data-shot-group="<name>" and, having no figcaption,
+           carry their caption in data-shot-title / data-shot-text. */
+        (function () {
+          "use strict";
+          if (window.__scaleShots) return;
+          window.__scaleShots = true;
+        
+          var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+          var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+        
+          function bindTilt(frame) {
+            var raf = 0, px = 0.5, py = 0.5;
+            function apply() {
+              raf = 0;
+              frame.style.setProperty("--ry", ((px - 0.5) * 7).toFixed(2) + "deg");
+              frame.style.setProperty("--rx", ((0.5 - py) * 6).toFixed(2) + "deg");
+              frame.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+              frame.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+            }
+            frame.addEventListener("pointerenter", function (e) {
+              if (e.pointerType !== "mouse" || reduced.matches || !fine.matches) return;
+              frame.classList.add("is-tilting");
+            });
+            frame.addEventListener("pointermove", function (e) {
+              if (e.pointerType !== "mouse" || reduced.matches || !fine.matches) return;
+              var r = frame.getBoundingClientRect();
+              px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+              py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+              if (!raf) raf = requestAnimationFrame(apply);
+            });
+            frame.addEventListener("pointerleave", function () {
+              if (raf) cancelAnimationFrame(raf), (raf = 0);
+              frame.classList.remove("is-tilting");
+              ["--rx", "--ry", "--gx", "--gy"].forEach(function (p) { frame.style.removeProperty(p); });
+            });
+          }
+        
+          // ---------------------------------------------------------------- lightbox
+          var dialog, stageImg, capTitle, capText, counter, items = [], index = 0, opener = null;
+        
+          function build() {
+            dialog = document.createElement("dialog");
+            dialog.className = "shot-lightbox";
+            dialog.setAttribute("aria-label", "Screenshot viewer");
+            dialog.innerHTML =
+              '<div class="shot-lightbox-bar"><span class="shot-lightbox-count" aria-live="polite"></span>' +
+              '<button type="button" class="shot-lightbox-close" aria-label="Close">✕</button></div>' +
+              '<div class="shot-lightbox-stage"><button type="button" class="shot-lightbox-prev" aria-label="Previous screen">←</button>' +
+              '<img alt="" decoding="async"><button type="button" class="shot-lightbox-next" aria-label="Next screen">→</button></div>' +
+              '<p class="shot-lightbox-caption"><strong></strong><span></span></p>';
+            document.body.appendChild(dialog);
+            stageImg = dialog.querySelector("img");
+            capTitle = dialog.querySelector(".shot-lightbox-caption strong");
+            capText = dialog.querySelector(".shot-lightbox-caption span");
+            counter = dialog.querySelector(".shot-lightbox-count");
+            dialog.querySelector(".shot-lightbox-close").addEventListener("click", close);
+            dialog.querySelector(".shot-lightbox-prev").addEventListener("click", function () { show(index - 1); });
+            dialog.querySelector(".shot-lightbox-next").addEventListener("click", function () { show(index + 1); });
+            dialog.addEventListener("click", function (e) {
+              if (e.target === dialog || e.target.classList.contains("shot-lightbox-stage")) close();
+            });
+            dialog.addEventListener("keydown", function (e) {
+              if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
+              else if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+            });
+            dialog.addEventListener("close", function () {
+              document.documentElement.classList.remove("shot-lightbox-open");
+              if (opener && opener.focus) opener.focus({ preventScroll: true });
+            });
+            var startX = null;
+            stageImg.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+            stageImg.addEventListener("touchend", function (e) {
+              if (startX === null) return;
+              var dx = e.changedTouches[0].clientX - startX;
+              startX = null;
+              if (Math.abs(dx) > 48) show(index + (dx < 0 ? 1 : -1));
+            });
+          }
+        
+          function data(figure) {
+            var img = figure.querySelector("img");
+            var strong = figure.querySelector("figcaption strong");
+            var span = figure.querySelector("figcaption span");
+            return {
+              src: img.getAttribute("data-full") || img.currentSrc || img.src, alt: img.alt,
+              title: strong ? strong.textContent : figure.getAttribute("data-shot-title") || "",
+              text: span ? span.textContent : figure.getAttribute("data-shot-text") || ""
+            };
+          }
+        
+          function show(i) {
+            if (!items.length) return;
+            index = (i + items.length) % items.length;
+            var d = data(items[index]);
+            stageImg.src = d.src;
+            stageImg.alt = d.alt;
+            capTitle.textContent = d.title;
+            capText.textContent = d.text;
+            counter.textContent = (index + 1) + " / " + items.length;
+            // Warm the neighbours so arrowing feels instant.
+            [index + 1, index - 1].forEach(function (n) {
+              var f = items[(n + items.length) % items.length];
+              if (f) { var pre = new Image(); pre.src = data(f).src; }
+            });
+          }
+        
+          function open(figure, trigger) {
+            if (!dialog) build();
+            var name = figure.getAttribute("data-shot-group");
+            var group = figure.closest("[data-shots]");
+            if (name) items = Array.prototype.filter.call(document.querySelectorAll("[data-shot][data-shot-group]"), function (f) { return f.getAttribute("data-shot-group") === name; });
+            else items = group ? Array.prototype.slice.call(group.querySelectorAll("[data-shot]")) : [figure];
+            opener = trigger;
+            if (items.length < 2) dialog.setAttribute("data-single", ""); else dialog.removeAttribute("data-single");
+            show(items.indexOf(figure));
+            document.documentElement.classList.add("shot-lightbox-open");
+            if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+            dialog.querySelector(".shot-lightbox-close").focus({ preventScroll: true });
+          }
+        
+          function close() {
+            if (!dialog) return;
+            if (typeof dialog.close === "function" && dialog.open) dialog.close();
+            else { dialog.removeAttribute("open"); dialog.dispatchEvent(new Event("close")); }
+          }
+        
+          function init(root) {
+            (root || document).querySelectorAll("[data-shot]").forEach(function (figure) {
+              if (figure.__shotReady) return;
+              figure.__shotReady = true;
+              var frame = figure.querySelector(".shot-frame");
+              if (!frame) return;
+              bindTilt(frame);
+              frame.addEventListener("click", function () { open(figure, frame); });
+            });
+          }
+        
+          window.ScaleShots = { init: init };
+          if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { init(); });
+          else init();
+        })();
+    </script>
+</body>
+</html>

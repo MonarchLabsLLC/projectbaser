@@ -8,7 +8,8 @@
   },
   "scripts": {
     "build": "./scripts/build-production.sh",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "locales:check": "node scripts/check-locales.mjs"
   },
   "keywords": [],
   "author": "",
@@ -16,5 +17,9 @@
   "dependencies": {
     "better-sqlite3": "^12.4.1",
     "lucide-react": "^0.548.0"
+  },
+  "devDependencies": {
+    "gt": "2.28.6",
+    "gt-react": "11.4.26"
   }
 }

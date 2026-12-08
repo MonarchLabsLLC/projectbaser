@@ -3,6 +3,7 @@
 
 import React from 'react'
 import configureStore from 'redux-mock-store'
+import thunk from 'redux-thunk'
 
 import {Provider as ReduxProvider} from 'react-redux'
 
@@ -13,12 +14,14 @@ import {wrapIntl} from '../../testUtils'
 import RegistrationLink from './registrationLink'
 
 describe('components/sidebar/RegistrationLink', () => {
-    const mockStore = configureStore([])
+    const mockStore = configureStore([thunk])
     const state = {
         teams: {
+            currentId: 'team-id',
             current: {
                 id: 'team-id',
-                signupToken: 'abc123',
+                signupToken: 'wi1_abc123',
+                canManageSignup: true,
             },
         },
     }
@@ -38,6 +41,7 @@ describe('components/sidebar/RegistrationLink', () => {
 
         const anchor = container.querySelector('.shareUrl')
         const url = new URL(anchor?.getAttribute('href') as string)
+        expect(url.searchParams.get('team')).toBe(state.teams.current.id)
         expect(url.searchParams.get('t')).toStrictEqual(state.teams.current.signupToken)
     })
 })

@@ -4,7 +4,6 @@ exports[`src/components/gallery/GalleryCard with a comment content return Galler
 <div>
   <div
     class="GalleryCard selected"
-    draggable="true"
     style="opacity: 1;"
   >
     <div
@@ -392,7 +391,6 @@ exports[`src/components/gallery/GalleryCard with many contents return GalleryCar
 <div>
   <div
     class="GalleryCard selected"
-    draggable="true"
     style="opacity: 1;"
   >
     <div

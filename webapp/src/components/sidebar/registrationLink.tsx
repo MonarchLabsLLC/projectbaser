@@ -7,7 +7,7 @@ import {sendFlashMessage} from '../flashMessages'
 import {Utils} from '../../utils'
 import Button from '../../widgets/buttons/button'
 import {useAppDispatch, useAppSelector} from '../../store/hooks'
-import {getCurrentTeam, Team, refreshCurrentTeam, regenerateSignupToken} from '../../store/teams'
+import {getCurrentTeam, getCurrentTeamId, Team, refreshCurrentTeam, regenerateSignupToken} from '../../store/teams'
 
 import Modal from '../modal'
 
@@ -22,20 +22,28 @@ const RegistrationLink = (props: Props) => {
     const intl = useIntl()
 
     const team = useAppSelector<Team|null>(getCurrentTeam)
-    const signupToken = team?.signupToken
+    const teamId = useAppSelector(getCurrentTeamId)
+    const currentTeam = team?.id === teamId ? team : null
+    const signupToken = currentTeam?.signupToken
     const dispatch = useAppDispatch()
 
     const [wasCopied, setWasCopied] = useState(false)
 
     useEffect(() => {
-        /* dispatch(fetchWorkspace()) */
-    }, [])
+        if (teamId) {
+            dispatch(refreshCurrentTeam())
+        }
+        setWasCopied(false)
+    }, [dispatch, teamId])
 
     const regenerateToken = async () => {
         // eslint-disable-next-line no-alert
-        const accept = window.confirm(intl.formatMessage({id: 'RegistrationLink.confirmRegenerateToken', defaultMessage: 'This will invalidate previously shared links. Continue?'}))
+        const accept = !signupToken || window.confirm(intl.formatMessage({id: 'RegistrationLink.confirmRegenerateToken', defaultMessage: 'This will invalidate previously shared links. Continue?'}))
         if (accept) {
-            await dispatch(regenerateSignupToken())
+            const result = await dispatch(regenerateSignupToken())
+            if (!regenerateSignupToken.fulfilled.match(result) || !result.payload) {
+                return
+            }
             await dispatch(refreshCurrentTeam())
             setWasCopied(false)
 
@@ -44,7 +52,8 @@ const RegistrationLink = (props: Props) => {
         }
     }
 
-    const registrationUrl = `${Utils.getBaseURL(true).replace(/\/$/, '')}/register?t=${signupToken}`
+    const params = new URLSearchParams({t: signupToken || '', team: teamId})
+    const registrationUrl = `${Utils.getBaseURL(true).replace(/\/$/, '')}/register?${params}`
 
     return (
         <Modal
@@ -76,16 +85,19 @@ const RegistrationLink = (props: Props) => {
                             {wasCopied ? intl.formatMessage({id: 'RegistrationLink.copiedLink', defaultMessage: 'Copied!'}) : intl.formatMessage({id: 'RegistrationLink.copyLink', defaultMessage: 'Copy link'})}
                         </Button>
                     </div>
+                </>}
+                {currentTeam?.canManageSignup &&
                     <div className='row'>
                         <Button
                             onClick={regenerateToken}
                             emphasis='secondary'
                             size='small'
                         >
-                            {intl.formatMessage({id: 'RegistrationLink.regenerateToken', defaultMessage: 'Regenerate token'})}
+                            {signupToken ? intl.formatMessage({id: 'RegistrationLink.regenerateToken', defaultMessage: 'Regenerate token'}) : intl.formatMessage({id: 'RegistrationLink.create', defaultMessage: 'Create invitation link'})}
                         </Button>
-                    </div>
-                </>}
+                    </div>}
+                {currentTeam && !currentTeam.canManageSignup &&
+                    <div className='row'>{intl.formatMessage({id: 'RegistrationLink.managers', defaultMessage: 'Ask a workspace owner or admin for an invitation.'})}</div>}
             </div>
         </Modal>
     )

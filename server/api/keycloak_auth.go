@@ -20,7 +20,7 @@ import (
 
 const requiredKeycloakRole = "app_projectbaser"
 
-// KeycloakTokenClaims represents the verified JWT claims from Keycloak
+// KeycloakTokenClaims represents the verified JWT claims from Keycloak.
 type KeycloakTokenClaims struct {
 	Issuer            string                 `json:"iss"`
 	Audience          keycloakAudience       `json:"aud"`
@@ -40,7 +40,7 @@ type KeycloakTokenClaims struct {
 	RealmAccess       map[string]interface{} `json:"realm_access"`
 }
 
-// KeycloakLoginResponse represents the response from keycloak login endpoint
+// KeycloakLoginResponse represents the response from keycloak login endpoint.
 type KeycloakLoginResponse struct {
 	Token  string      `json:"token"`
 	User   *model.User `json:"user"`
@@ -48,7 +48,52 @@ type KeycloakLoginResponse struct {
 }
 
 func (a *API) registerKeycloakAuthRoutes(r *mux.Router) {
+	r.HandleFunc("/auth/profile-language", a.handleProfileLanguage).Methods("GET")
 	r.HandleFunc("/auth/keycloak-token-login", a.handleKeycloakTokenLogin).Methods("POST")
+}
+
+// Resolve the language independently so a preference outage cannot delay sign-in.
+func (a *API) handleProfileLanguage(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	bearer := r.Header.Get("Authorization")
+	if !strings.HasPrefix(bearer, "Bearer ") || len(strings.Fields(bearer)) != 2 {
+		w.WriteHeader(http.StatusUnauthorized)
+		return
+	}
+	upstream, err := http.NewRequestWithContext(r.Context(), http.MethodGet, "https://app.scaleplus.gg/api/cross-app/preferences", nil)
+	if err != nil {
+		w.WriteHeader(http.StatusServiceUnavailable)
+		return
+	}
+	upstream.Header.Set("Authorization", bearer)
+	result, err := profileLanguageClient.Do(upstream)
+	if err != nil {
+		w.WriteHeader(http.StatusServiceUnavailable)
+		return
+	}
+	defer result.Body.Close()
+	if result.StatusCode != http.StatusOK {
+		if result.StatusCode == http.StatusUnauthorized {
+			w.WriteHeader(http.StatusUnauthorized)
+		} else {
+			w.WriteHeader(http.StatusServiceUnavailable)
+		}
+		return
+	}
+	var profile struct {
+		Locale string `json:"uiLocale"`
+	}
+	if json.NewDecoder(io.LimitReader(result.Body, 4096)).Decode(&profile) != nil {
+		w.WriteHeader(http.StatusServiceUnavailable)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(w).Encode(profile)
+}
+
+var profileLanguageClient = &http.Client{
+	Timeout:       2 * time.Second,
+	CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 }
 
 func (a *API) handleKeycloakTokenLogin(w http.ResponseWriter, r *http.Request) {
@@ -171,7 +216,7 @@ func (a *API) handleKeycloakTokenLogin(w http.ResponseWriter, r *http.Request) {
 	auditRec.Success()
 }
 
-// hasRequiredRole checks if the user has the required role in the token
+// hasRequiredRole checks if the user has the required role in the token.
 func (a *API) hasRequiredRole(claims *KeycloakTokenClaims, requiredRole string) bool {
 	// Check in resource_access first (client-specific roles)
 	for _, access := range claims.ResourceAccess {
@@ -200,29 +245,10 @@ func (a *API) hasRequiredRole(claims *KeycloakTokenClaims, requiredRole string) 
 	return false
 }
 
-// handleKeycloakUserInfo returns user info for an authenticated Keycloak session
-func (a *API) handleKeycloakUserInfo(w http.ResponseWriter, r *http.Request) {
-	ctx := r.Context()
-	session, ok := ctx.Value(sessionContextKey).(*model.Session)
-	if !ok || session == nil {
-		a.errorResponse(w, r, model.NewErrUnauthorized("not authenticated"))
-		return
-	}
-
-	user, err := a.app.GetUser(session.UserID)
-	if err != nil {
-		a.errorResponse(w, r, err)
-		return
-	}
-
-	jsonBytes, err := json.Marshal(user)
-	if err != nil {
-		a.errorResponse(w, r, err)
-		return
-	}
-
-	jsonBytesResponse(w, http.StatusOK, jsonBytes)
-}
+var (
+	errKeycloakSubjectMismatch = errors.New("keycloak userinfo subject does not match the token")
+	errKeycloakUserInfoStatus  = errors.New("keycloak userinfo returned status")
+)
 
 var keycloakUserInfoClient = &http.Client{Timeout: 5 * time.Second}
 
@@ -237,7 +263,7 @@ type keycloakUserInfo struct {
 func (a *API) confirmKeycloakEmail(ctx context.Context, token, expectedSub string) (string, bool, error) {
 	cfg := a.app.GetConfig()
 	if cfg == nil || cfg.KeycloakBaseURL == "" || cfg.KeycloakRealm == "" {
-		return "", false, errors.New("keycloak is not configured")
+		return "", false, errKeycloakNotConfigured
 	}
 	userInfoURL := strings.TrimRight(cfg.KeycloakBaseURL, "/") + "/realms/" + url.PathEscape(cfg.KeycloakRealm) +
 		"/protocol/openid-connect/userinfo"
@@ -258,7 +284,7 @@ func fetchKeycloakUserInfoEmail(ctx context.Context, client *http.Client, userIn
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return "", false, fmt.Errorf("keycloak userinfo returned status %d", resp.StatusCode)
+		return "", false, fmt.Errorf("%w %d", errKeycloakUserInfoStatus, resp.StatusCode)
 	}
 
 	var info keycloakUserInfo
@@ -266,7 +292,7 @@ func fetchKeycloakUserInfoEmail(ctx context.Context, client *http.Client, userIn
 		return "", false, err
 	}
 	if info.Sub == "" || info.Sub != expectedSub {
-		return "", false, errors.New("keycloak userinfo subject does not match the token")
+		return "", false, errKeycloakSubjectMismatch
 	}
 	return info.Email, info.EmailVerified, nil
 }

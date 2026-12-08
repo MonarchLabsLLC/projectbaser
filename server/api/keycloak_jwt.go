@@ -31,6 +31,13 @@ var (
 	errKeycloakTokenInvalid  = errors.New("invalid token")
 )
 
+var (
+	errSigningKeysUnavailable = errors.New("keycloak signing keys are unavailable")
+	errMissingRSAKeys         = errors.New("jwks contains no usable RSA signing keys")
+	errUnsupportedRSAKey      = errors.New("unsupported rsa key")
+	errJWKSStatus             = errors.New("jwks returned status")
+)
+
 var keycloakSigningAlgs = map[string]struct {
 	hash crypto.Hash
 	pss  bool
@@ -131,7 +138,7 @@ func (v *keycloakJWTVerifier) Verify(ctx context.Context, token string) (*Keyclo
 		return nil, fmt.Errorf("%w: header encoding", errKeycloakTokenInvalid)
 	}
 	var header keycloakJWTHeader
-	if err := json.Unmarshal(headerJSON, &header); err != nil {
+	if err = json.Unmarshal(headerJSON, &header); err != nil {
 		return nil, fmt.Errorf("%w: header", errKeycloakTokenInvalid)
 	}
 	alg, ok := keycloakSigningAlgs[header.Alg]
@@ -243,7 +250,7 @@ func (v *keycloakJWTVerifier) key(ctx context.Context, kid string) (*rsa.PublicK
 		}
 	}
 	if v.keys == nil {
-		return nil, errors.New("keycloak signing keys are unavailable")
+		return nil, errSigningKeysUnavailable
 	}
 	if key, ok := v.keys[kid]; ok {
 		return key, nil
@@ -271,7 +278,7 @@ func (v *keycloakJWTVerifier) fetchKeys(ctx context.Context) (map[string]*rsa.Pu
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("jwks returned status %d", resp.StatusCode)
+		return nil, fmt.Errorf("%w %d", errJWKSStatus, resp.StatusCode)
 	}
 	var set struct {
 		Keys []keycloakJWK `json:"keys"`
@@ -292,7 +299,7 @@ func (v *keycloakJWTVerifier) fetchKeys(ctx context.Context) (map[string]*rsa.Pu
 		keys[jwk.Kid] = key
 	}
 	if len(keys) == 0 {
-		return nil, errors.New("jwks contains no usable RSA signing keys")
+		return nil, errMissingRSAKeys
 	}
 	return keys, nil
 }
@@ -309,7 +316,7 @@ func parseRSAJWK(jwk keycloakJWK) (*rsa.PublicKey, error) {
 	n := new(big.Int).SetBytes(nBytes)
 	e := new(big.Int).SetBytes(eBytes)
 	if n.BitLen() < keycloakMinRSAKeyBits || !e.IsInt64() || e.Int64() < 3 || e.Int64() > 1<<31-1 {
-		return nil, errors.New("unsupported rsa key")
+		return nil, errUnsupportedRSAKey
 	}
 	return &rsa.PublicKey{N: n, E: int(e.Int64())}, nil
 }

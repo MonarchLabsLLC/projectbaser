@@ -52,10 +52,7 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, 
-                rgba(90, 200, 255, 0.8) 0%, 
-                rgba(90, 200, 255, 0.8) 70%, 
-                transparent 100%);
+            background: linear-gradient(90deg, rgba(90, 200, 255, 0.8) 0%, rgba(90, 200, 255, 0.8) 70%, transparent 100%);
             border-radius: 2px;
             box-shadow: 0 0 8px rgba(90, 200, 255, 0.6);
             animation: pulse-indicator 1.5s ease-in-out infinite;
@@ -63,10 +60,12 @@
     }
 
     @keyframes pulse-indicator {
-        0%, 100% {
+        0%,
+        100% {
             opacity: 0.6;
             transform: scaleX(0.98);
         }
+
         50% {
             opacity: 1;
             transform: scaleX(1);

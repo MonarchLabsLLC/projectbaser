@@ -275,14 +275,18 @@ func (s *SQLStore) DuplicateBlock(boardID string, blockID string, userID string,
 }
 
 func (s *SQLStore) DuplicateBoard(boardID string, userID string, toTeam string, asTemplate bool) (*model.BoardsAndBlocks, []*model.BoardMember, error) {
+        return s.DuplicateBoardLocalized(boardID,userID,toTeam,asTemplate,"")
+}
+
+func (s *SQLStore) DuplicateBoardLocalized(boardID string, userID string, toTeam string, asTemplate bool, locale string) (*model.BoardsAndBlocks, []*model.BoardMember, error) {
         if s.dbType == model.SqliteDBType {
-                return s.duplicateBoard(s.db, boardID, userID, toTeam, asTemplate)
+                return s.duplicateBoard(s.db, boardID, userID, toTeam, asTemplate, locale)
         }
         tx, txErr := s.db.BeginTx(context.Background(), nil)
         if txErr != nil {
                 return nil, nil, txErr
         }
-        result, resultVar1, err := s.duplicateBoard(tx, boardID, userID, toTeam, asTemplate)
+        result, resultVar1, err := s.duplicateBoard(tx, boardID, userID, toTeam, asTemplate, locale)
         if err != nil {
                 if rollbackErr := tx.Rollback(); rollbackErr != nil {
                         s.logger.Error("transaction rollback error", mlog.Err(rollbackErr), mlog.String("methodName", "DuplicateBoard"))

@@ -17,6 +17,7 @@ import {
 import Menu from '../../widgets/menu'
 import MenuWrapper from '../../widgets/menuWrapper'
 import {useAppDispatch, useAppSelector} from '../../store/hooks'
+import {getKeycloakToken} from '../../services/keycloak'
 import {storeLanguage} from '../../store/language'
 import {getCurrentTeam, Team} from '../../store/teams'
 import {UserSettings} from '../../userSettings'
@@ -122,23 +123,33 @@ const SidebarSettingsMenu = (props: Props) => {
                             }
                         }}
                     />
-                    <Menu.SubMenu
-                        id='lang'
-                        name={intl.formatMessage({id: 'Sidebar.set-language', defaultMessage: 'Set language'})}
-                        position='top'
-                    >
-                        {
-                            Constants.languages.map((language) => (
-                                <Menu.Text
-                                    key={language.code}
-                                    id={`${language.name}-lang`}
-                                    name={language.displayName}
-                                    onClick={async () => dispatch(storeLanguage(language.code))}
-                                    rightIcon={intl.locale.toLowerCase() === language.code ? <CheckIcon/> : null}
-                                />
-                            ))
-                        }
-                    </Menu.SubMenu>
+                    {getKeycloakToken() ? (
+                        <Menu.Text
+                            id='scale-language'
+                            name={intl.formatMessage({id: 'Sidebar.scale-language', defaultMessage: 'Language for all Scale apps'})}
+                            onClick={() => {
+                                window.open('https://app.scaleplus.gg/profile', '_blank', 'noopener,noreferrer')
+                            }}
+                        />
+                    ) : (
+                        <Menu.SubMenu
+                            id='lang'
+                            name={intl.formatMessage({id: 'Sidebar.set-language', defaultMessage: 'Set language'})}
+                            position='top'
+                        >
+                            {
+                                Constants.languages.map((language) => (
+                                    <Menu.Text
+                                        key={language.code}
+                                        id={`${language.name}-lang`}
+                                        name={language.displayName}
+                                        onClick={async () => dispatch(storeLanguage(language.code))}
+                                        rightIcon={intl.locale.toLowerCase() === language.code ? <CheckIcon/> : null}
+                                    />
+                                ))
+                            }
+                        </Menu.SubMenu>
+                    )}
                     <Menu.SubMenu
                         id='theme'
                         name={intl.formatMessage({id: 'Sidebar.set-theme', defaultMessage: 'Set theme'})}

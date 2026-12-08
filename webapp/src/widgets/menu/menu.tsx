@@ -38,7 +38,7 @@ export default class Menu extends React.PureComponent<Props> {
     }
 
     public state = {
-        hovering: null,
+        hoveredIndex: -1,
         menuStyle: {},
     }
 
@@ -59,11 +59,11 @@ export default class Menu extends React.PureComponent<Props> {
             >
                 <div className='menu-contents'>
                     <div className='menu-options'>
-                        {React.Children.map(children, (child) => (
+                        {React.Children.map(children, (child, index) => (
                             <div
-                                onMouseEnter={() => this.setState({hovering: child})}
+                                onMouseEnter={() => this.setState({hoveredIndex: index})}
                             >
-                                <HoveringContext.Provider value={child === this.state.hovering}>
+                                <HoveringContext.Provider value={index === this.state.hoveredIndex}>
                                     {child}
                                 </HoveringContext.Provider>
                             </div>))}

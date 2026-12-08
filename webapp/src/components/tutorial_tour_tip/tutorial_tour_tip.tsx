@@ -4,7 +4,7 @@
 import React, {useRef} from 'react'
 import Tippy from '@tippyjs/react'
 import ReactDOM from 'react-dom'
-import {FormattedMessage} from 'react-intl'
+import {useIntl, FormattedMessage} from 'react-intl'
 
 import './tutorial_tour_tip.scss'
 import 'tippy.js/dist/tippy.css'
@@ -90,6 +90,7 @@ const TutorialTourTip = ({
     onPunchholeClick,
     skipCategoryFromBackdrop,
 }: Props): JSX.Element => {
+    const regionalIntl = useIntl()
     const managerProps: TutorialTourTipManagerProps = {
         step,
         autoTour,
@@ -204,7 +205,7 @@ const TutorialTourTip = ({
                 <div className='tutorial-tour-tip__image'>
                     <img
                         src={imageURL}
-                        alt={'tutorial tour tip product image'}
+                        alt={regionalIntl.formatMessage({id: 'ui.tutorial.tour.tip.product.image.711b008', defaultMessage: 'tutorial tour tip product image'})}
                     />
                 </div>
             )}
@@ -214,7 +215,7 @@ const TutorialTourTip = ({
                     <div className={'tutorial-tour-tip__btn-ctr'}>
                         {!hideNavButtons && step !== 0 && (
                             <Button
-                                title='Previous'
+                                title={regionalIntl.formatMessage({id: 'ui.previous.a57b08a', defaultMessage: 'Previous'})}
                                 size='small'
                                 emphasis='tertiary'
                                 onClick={handlePrevious}

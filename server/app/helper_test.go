@@ -8,6 +8,7 @@ import (
 	"github.com/golang/mock/gomock"
 
 	"github.com/mattermost/focalboard/server/auth"
+	"github.com/mattermost/focalboard/server/model"
 	"github.com/mattermost/focalboard/server/services/config"
 	"github.com/mattermost/focalboard/server/services/metrics"
 	"github.com/mattermost/focalboard/server/services/permissions/mmpermissions"
@@ -71,4 +72,12 @@ func SetupTestHelper(t *testing.T) (*TestHelper, func()) {
 		logger:       logger,
 		API:          mockAPI,
 	}, tearDown
+}
+
+// expectCategoryAssignment supplies the real owner and team used by the sidebar validation.
+func (th *TestHelper) expectCategoryAssignment(teamID, userID, categoryID string, boardIDs ...string) {
+	th.Store.EXPECT().GetCategory(categoryID).Return(&model.Category{ID: categoryID, TeamID: teamID, UserID: userID}, nil)
+	for _, id := range boardIDs {
+		th.Store.EXPECT().GetBoard(id).Return(&model.Board{ID: id, TeamID: teamID}, nil)
+	}
 }

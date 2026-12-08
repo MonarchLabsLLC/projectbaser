@@ -2,8 +2,14 @@
 // See LICENSE.txt for license information.
 import React from 'react'
 import ReactDOM from 'react-dom'
+import {IntlProvider} from 'react-intl'
+
 import {Provider as ReduxProvider} from 'react-redux'
+
 import {store as emojiMartStore} from 'emoji-mart'
+
+import {useMessages} from './i18n'
+import {getLanguage} from './store/language'
 
 import App from './app'
 import {initThemes} from './theme'
@@ -40,12 +46,25 @@ const MainApp = () => {
     )
 }
 
-ReactDOM.render(
-    (
-        <ReduxProvider store={store}>
+const LocalizedAuth = () => {
+    const language = useAppSelector<string>(getLanguage)
+    const messages = useMessages(language)
+    return (
+        <IntlProvider
+            locale={language}
+            messages={messages}
+        >
             <KeycloakAuthProvider>
                 <MainApp/>
             </KeycloakAuthProvider>
+        </IntlProvider>
+    )
+}
+
+ReactDOM.render(
+    (
+        <ReduxProvider store={store}>
+            <LocalizedAuth/>
         </ReduxProvider>
     ),
     document.getElementById('focalboard-app'),

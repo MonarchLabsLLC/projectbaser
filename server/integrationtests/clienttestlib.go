@@ -265,14 +265,25 @@ func SetupTestHelperWithToken(t *testing.T) *TestHelper {
 	origUnitTesting := os.Getenv("FOCALBOARD_UNIT_TESTING")
 	os.Setenv("FOCALBOARD_UNIT_TESTING", "1")
 
-	sessionToken := "TESTTOKEN"
+	sessionToken := utils.NewID(utils.IDTypeToken)
 
 	th := &TestHelper{
 		T:                  t,
 		origEnvUnitTesting: origUnitTesting,
 	}
 
-	th.Server = newTestServer(sessionToken)
+	th.Server = newTestServer("")
+	// Requests below exercise a real private team. The legacy single-user
+	// sentinel has no tenant and cannot create boards in a member workspace.
+	userID := utils.NewID(utils.IDTypeUser)
+	_, err := th.Server.Store().CreateUser(&model.User{ID: userID, Username: "fixture-member", Email: "member@example.invalid", AuthService: "native"})
+	require.NoError(t, err)
+	th.createFixtureTeam(testTeamID, userID)
+	err = th.Server.Store().CreateSession(&model.Session{
+		ID: utils.NewID(utils.IDTypeSession), Token: sessionToken, UserID: userID,
+		AuthService: "native", Props: map[string]interface{}{"team_id": testTeamID},
+	})
+	require.NoError(t, err)
 	th.Client = client.NewClient(th.Server.Config().ServerRoot, sessionToken)
 	th.Client2 = client.NewClient(th.Server.Config().ServerRoot, sessionToken)
 	return th
@@ -371,16 +382,39 @@ func (th *TestHelper) InitBasic() *TestHelper {
 	// user1
 	th.RegisterAndLogin(th.Client, user1Username, "user1@sample.com", password, "")
 
-	// get token
-	team, resp := th.Client.GetTeam(model.GlobalTeamID)
-	th.CheckOK(resp)
-	require.NotNil(th.T, team)
-	require.NotNil(th.T, team.SignupToken)
+	// Existing unscoped root invitations remain valid for registration. The
+	// fixture owns this token; workspace sessions cannot retrieve it over HTTP.
+	team, err := th.Server.App().GetRootTeam()
+	require.NoError(th.T, err)
+	require.NotEmpty(th.T, team.SignupToken)
 
 	// user2
 	th.RegisterAndLogin(th.Client2, user2Username, "user2@sample.com", password, team.SignupToken)
 
+	// These collaborative workflow fixtures use two real accounts in one
+	// board workspace. Registration initially creates a personal team per user.
+	th.createFixtureTeam(testTeamID, th.Me(th.Client).ID)
+	require.NoError(th.T, th.Server.App().AddUserToTeam(testTeamID, th.Me(th.Client2).ID, "member"))
+	for _, account := range []*client.Client{th.Client, th.Client2} {
+		th.useFixtureTeam(account, testTeamID)
+	}
+
 	return th
+}
+
+func (th *TestHelper) createFixtureTeam(teamID, ownerID string) {
+	th.T.Helper()
+	_, err := th.Server.App().CreateTeam(&model.Team{ID: teamID, Title: "Collaborative fixture", ModifiedBy: ownerID, Settings: map[string]interface{}{}})
+	require.NoError(th.T, err)
+	require.NoError(th.T, th.Server.App().AddUserToTeam(teamID, ownerID, "owner"))
+}
+
+func (th *TestHelper) useFixtureTeam(account *client.Client, teamID string) {
+	th.T.Helper()
+	session, err := th.Server.App().GetSession(account.Token)
+	require.NoError(th.T, err)
+	session.Props["team_id"] = teamID
+	require.NoError(th.T, th.Server.Store().UpdateSession(session))
 }
 
 var ErrRegisterFail = errors.New("register failed")

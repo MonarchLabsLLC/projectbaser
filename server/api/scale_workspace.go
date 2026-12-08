@@ -74,7 +74,7 @@ func (a *API) handleScaleWorkspaceExchange(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	var request scaleWorkspaceExchangeRequest
-	if err := json.Unmarshal(body, &request); err != nil || !scaleworkspace.ValidLaunchCode(request.Code) {
+	if err = json.Unmarshal(body, &request); err != nil || !scaleworkspace.ValidLaunchCode(request.Code) {
 		a.errorResponse(w, r, model.NewErrBadRequest("invalid workspace launch code"))
 		return
 	}
@@ -119,7 +119,7 @@ func (a *API) handleScaleWorkspaceExchange(w http.ResponseWriter, r *http.Reques
 	session.Props[scaleworkspace.SessionPropOwnerTeamID] = ownerTeam.ID
 	session.Props[scaleworkspace.SessionPropAllowedApps] = strings.Join(result.AllowedApplications, ",")
 	session.Props["team_id"] = ownerTeam.ID
-	if err := a.app.UpdateSession(session); err != nil {
+	if err = a.app.UpdateSession(session); err != nil {
 		a.errorResponse(w, r, err)
 		return
 	}
@@ -151,7 +151,14 @@ func (a *API) handleScaleWorkspaceDisplayContext(w http.ResponseWriter, r *http.
 						allowed = strings.Split(values, ",")
 					}
 					teamID, _ := session.Props[scaleworkspace.SessionPropOwnerTeamID].(string)
-					payload = scaleWorkspaceDisplayContext{WorkspaceType: "guest", WorkspaceName: context.Workspace.DisplayName, WorkspaceOwnerName: context.Owner.DisplayName, WorkspaceSwitchURL: scaleworkspace.SwitchURL(), AllowedApplications: allowed, TeamID: teamID}
+					payload = scaleWorkspaceDisplayContext{
+						WorkspaceType:       "guest",
+						WorkspaceName:       context.Workspace.DisplayName,
+						WorkspaceOwnerName:  context.Owner.DisplayName,
+						WorkspaceSwitchURL:  scaleworkspace.SwitchURL(),
+						AllowedApplications: allowed,
+						TeamID:              teamID,
+					}
 				}
 			}
 		}

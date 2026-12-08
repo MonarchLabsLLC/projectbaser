@@ -10,25 +10,7 @@ exports[`components/centerPanel Clicking on the Hidden card count should open a 
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -62,11 +44,27 @@ exports[`components/centerPanel Clicking on the Hidden card count should open a 
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -443,9 +441,27 @@ exports[`components/centerPanel Clicking on the Hidden card count should open a 
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -516,9 +532,27 @@ exports[`components/centerPanel Clicking on the Hidden card count should open a 
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -718,25 +752,7 @@ exports[`components/centerPanel return centerPanel and click on card to show car
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -770,11 +786,27 @@ exports[`components/centerPanel return centerPanel and click on card to show car
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -1167,9 +1199,9 @@ exports[`components/centerPanel return centerPanel and click on card to show car
           class="octo-board-column"
         >
           <div
-            class="KanbanCard"
-            draggable="true"
-            style="opacity: 1;"
+            class="KanbanCard "
+            draggable="false"
+            style="opacity: 1; cursor: pointer;"
           >
             <div
               aria-label="menuwrapper"
@@ -1189,9 +1221,27 @@ exports[`components/centerPanel return centerPanel and click on card to show car
               class="octo-icontitle"
             >
               <div
-                class="octo-icon"
+                class="octo-icon lucide-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-titletext"
@@ -1201,9 +1251,9 @@ exports[`components/centerPanel return centerPanel and click on card to show car
             </div>
           </div>
           <div
-            class="KanbanCard"
-            draggable="true"
-            style="opacity: 1;"
+            class="KanbanCard "
+            draggable="false"
+            style="opacity: 1; cursor: pointer;"
           >
             <div
               aria-label="menuwrapper"
@@ -1223,9 +1273,27 @@ exports[`components/centerPanel return centerPanel and click on card to show car
               class="octo-icontitle"
             >
               <div
-                class="octo-icon"
+                class="octo-icon lucide-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-titletext"
@@ -1271,25 +1339,7 @@ exports[`components/centerPanel return centerPanel and click on new card to edit
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -1323,11 +1373,27 @@ exports[`components/centerPanel return centerPanel and click on new card to edit
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -1704,9 +1770,27 @@ exports[`components/centerPanel return centerPanel and click on new card to edit
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -1777,9 +1861,27 @@ exports[`components/centerPanel return centerPanel and click on new card to edit
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -1929,25 +2031,7 @@ exports[`components/centerPanel return centerPanel and press touch 1 with readon
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -1964,11 +2048,27 @@ exports[`components/centerPanel return centerPanel and press touch 1 with readon
               class="IconSelector"
             >
               <div
-                class="octo-icon size-m readonly"
+                class="octo-icon lucide-icon size-m readonly"
               >
-                <span>
-                  i
-                </span>
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="20"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
             </div>
             <input
@@ -2081,7 +2181,6 @@ exports[`components/centerPanel return centerPanel and press touch 1 with readon
           >
             <div
               class="octo-group-header-cell expanded"
-              draggable="true"
               style="opacity: 1;"
             >
               <div
@@ -2119,7 +2218,6 @@ exports[`components/centerPanel return centerPanel and press touch 1 with readon
           >
             <div
               class="octo-group-header-cell expanded"
-              draggable="true"
               style="opacity: 1;"
             >
               <div
@@ -2158,7 +2256,6 @@ exports[`components/centerPanel return centerPanel and press touch 1 with readon
             </div>
             <div
               class="TableRow octo-table-row readonly"
-              draggable="true"
               style="opacity: 1;"
             >
               <div
@@ -2173,9 +2270,27 @@ exports[`components/centerPanel return centerPanel and press touch 1 with readon
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable readonly "
@@ -2202,7 +2317,6 @@ exports[`components/centerPanel return centerPanel and press touch 1 with readon
             </div>
             <div
               class="TableRow octo-table-row readonly"
-              draggable="true"
               style="opacity: 1;"
             >
               <div
@@ -2217,9 +2331,27 @@ exports[`components/centerPanel return centerPanel and press touch 1 with readon
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable readonly "
@@ -2250,7 +2382,6 @@ exports[`components/centerPanel return centerPanel and press touch 1 with readon
           >
             <div
               class="octo-group-header-cell expanded"
-              draggable="true"
               style="opacity: 1;"
             >
               <div
@@ -2328,25 +2459,7 @@ exports[`components/centerPanel return centerPanel and press touch ctrl+d for on
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -2380,11 +2493,27 @@ exports[`components/centerPanel return centerPanel and press touch ctrl+d for on
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -2761,9 +2890,27 @@ exports[`components/centerPanel return centerPanel and press touch ctrl+d for on
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -2834,9 +2981,27 @@ exports[`components/centerPanel return centerPanel and press touch ctrl+d for on
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -2986,25 +3151,7 @@ exports[`components/centerPanel return centerPanel and press touch del for one c
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -3038,11 +3185,27 @@ exports[`components/centerPanel return centerPanel and press touch del for one c
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -3419,9 +3582,27 @@ exports[`components/centerPanel return centerPanel and press touch del for one c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -3492,9 +3673,27 @@ exports[`components/centerPanel return centerPanel and press touch del for one c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -3644,25 +3843,7 @@ exports[`components/centerPanel return centerPanel and press touch esc for one c
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -3696,11 +3877,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for one c
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -4077,9 +4274,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for one c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -4150,9 +4365,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for one c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -4302,25 +4535,7 @@ exports[`components/centerPanel return centerPanel and press touch esc for one c
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -4354,11 +4569,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for one c
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -4735,9 +4966,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for one c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -4808,9 +5057,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for one c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -4960,25 +5227,7 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -5012,11 +5261,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -5393,9 +5658,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -5466,9 +5749,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -5618,25 +5919,7 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -5670,11 +5953,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -6051,9 +6350,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -6124,9 +6441,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -6276,25 +6611,7 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -6328,11 +6645,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -6709,9 +7042,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -6782,9 +7133,27 @@ exports[`components/centerPanel return centerPanel and press touch esc for two c
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -6934,25 +7303,7 @@ exports[`components/centerPanel return centerPanel and select one card and click
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -6986,11 +7337,27 @@ exports[`components/centerPanel return centerPanel and select one card and click
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -7367,9 +7734,27 @@ exports[`components/centerPanel return centerPanel and select one card and click
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -7440,9 +7825,27 @@ exports[`components/centerPanel return centerPanel and select one card and click
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -7592,25 +7995,7 @@ exports[`components/centerPanel return centerPanel and select one card and click
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -7644,11 +8029,27 @@ exports[`components/centerPanel return centerPanel and select one card and click
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -8025,9 +8426,27 @@ exports[`components/centerPanel return centerPanel and select one card and click
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -8098,9 +8517,27 @@ exports[`components/centerPanel return centerPanel and select one card and click
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "
@@ -8250,25 +8687,7 @@ exports[`components/centerPanel should match snapshot for Gallery 1`] = `
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -8302,11 +8721,27 @@ exports[`components/centerPanel should match snapshot for Gallery 1`] = `
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -8484,7 +8919,6 @@ exports[`components/centerPanel should match snapshot for Gallery 1`] = `
     >
       <div
         class="GalleryCard"
-        draggable="true"
         style="opacity: 1;"
       >
         <div
@@ -8525,25 +8959,7 @@ exports[`components/centerPanel should match snapshot for Kanban 1`] = `
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -8577,11 +8993,27 @@ exports[`components/centerPanel should match snapshot for Kanban 1`] = `
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -8974,9 +9406,9 @@ exports[`components/centerPanel should match snapshot for Kanban 1`] = `
           class="octo-board-column"
         >
           <div
-            class="KanbanCard"
-            draggable="true"
-            style="opacity: 1;"
+            class="KanbanCard "
+            draggable="false"
+            style="opacity: 1; cursor: pointer;"
           >
             <div
               aria-label="menuwrapper"
@@ -8996,9 +9428,27 @@ exports[`components/centerPanel should match snapshot for Kanban 1`] = `
               class="octo-icontitle"
             >
               <div
-                class="octo-icon"
+                class="octo-icon lucide-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-titletext"
@@ -9044,25 +9494,7 @@ exports[`components/centerPanel should match snapshot for Kanban, not shared 1`]
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -9096,11 +9528,27 @@ exports[`components/centerPanel should match snapshot for Kanban, not shared 1`]
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -9493,9 +9941,9 @@ exports[`components/centerPanel should match snapshot for Kanban, not shared 1`]
           class="octo-board-column"
         >
           <div
-            class="KanbanCard"
-            draggable="true"
-            style="opacity: 1;"
+            class="KanbanCard "
+            draggable="false"
+            style="opacity: 1; cursor: pointer;"
           >
             <div
               aria-label="menuwrapper"
@@ -9515,9 +9963,27 @@ exports[`components/centerPanel should match snapshot for Kanban, not shared 1`]
               class="octo-icontitle"
             >
               <div
-                class="octo-icon"
+                class="octo-icon lucide-icon"
               >
-                i
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-circle"
+                  fill="none"
+                  height="16"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                </svg>
               </div>
               <div
                 class="octo-titletext"
@@ -9563,25 +10029,7 @@ exports[`components/centerPanel should match snapshot for Table 1`] = `
     >
       <div
         class="TopBar"
-      >
-        <a
-          class="link"
-          href="https://www.focalboard.com/fwlink/feedback-focalboard.html?v=1.0.0"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Give feedback
-        </a>
-        <a
-          href="https://www.focalboard.com/guide/user?utm_source=webapp"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <i
-            class="CompassIcon icon-help-circle-outline HelpIcon"
-          />
-        </a>
-      </div>
+      />
       <div
         class="mid-head"
       >
@@ -9615,11 +10063,27 @@ exports[`components/centerPanel should match snapshot for Table 1`] = `
                 role="button"
               >
                 <div
-                  class="octo-icon size-m"
+                  class="octo-icon lucide-icon size-m"
                 >
-                  <span>
-                    i
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-circle"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -9996,9 +10460,27 @@ exports[`components/centerPanel should match snapshot for Table 1`] = `
                   class="octo-icontitle"
                 >
                   <div
-                    class="octo-icon"
+                    class="octo-icon lucide-icon"
                   >
-                    i
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-circle"
+                      fill="none"
+                      height="16"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                    </svg>
                   </div>
                   <input
                     class="Editable "

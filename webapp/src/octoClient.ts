@@ -77,9 +77,11 @@ class OctoClient {
      * Handle 401 Unauthorized responses by clearing session and triggering re-auth.
      * This prevents the refresh loop issue when Keycloak offline sessions expire.
      */
-    private handleUnauthorized(): void {
-        if (isRedirectingToAuth) {
-            return // Prevent multiple redirects
+    private handleUnauthorized(authorization: string | null): void {
+        // Only the still-active session whose bearer was rejected should sign out.
+        const token = this.token
+        if (isRedirectingToAuth || !token || authorization !== `Bearer ${token}`) {
+            return
         }
 
         isRedirectingToAuth = true
@@ -103,10 +105,18 @@ class OctoClient {
         const response = await fetch(url, options)
 
         if (response.status === 401) {
-            this.handleUnauthorized()
+            this.handleUnauthorized(new Headers(options?.headers).get('Authorization'))
         }
 
         return response
+    }
+
+    private rememberSessionTeam(teamId?: string): void {
+        if (teamId) {
+            localStorage.setItem('focalboardTeamId', teamId)
+            UserSettings.setLastTeamID(teamId)
+            this.teamId = teamId
+        }
     }
 
     async login(username: string, password: string): Promise<boolean> {
@@ -121,9 +131,10 @@ class OctoClient {
             return false
         }
 
-        const responseJson = (await this.getJson(response, {})) as {token?: string}
+        const responseJson = (await this.getJson(response, {})) as {token?: string, teamId?: string}
         if (responseJson.token) {
             localStorage.setItem('focalboardSessionId', responseJson.token)
+            this.rememberSessionTeam(responseJson.teamId)
             return true
         }
         return false
@@ -173,11 +184,7 @@ class OctoClient {
         if (responseJson.token && responseJson.user) {
             // Store the new session token
             localStorage.setItem('focalboardSessionId', responseJson.token)
-            if (responseJson.teamId) {
-                localStorage.setItem('focalboardTeamId', responseJson.teamId)
-                UserSettings.setLastTeamID(responseJson.teamId)
-                this.teamId = responseJson.teamId
-            }
+            this.rememberSessionTeam(responseJson.teamId)
             return {
                 token: responseJson.token,
                 user: responseJson.user,
@@ -217,9 +224,9 @@ class OctoClient {
         return (await this.getJson(response, null)) as ScaleWorkspaceExchangeResult | null
     }
 
-    async register(email: string, username: string, password: string, token?: string): Promise<{code: number, json: {error?: string}}> {
+    async register(email: string, username: string, password: string, token?: string, inviteTeamId?: string): Promise<{code: number, json: {error?: string}}> {
         const path = '/api/v2/register'
-        const body = JSON.stringify({email, username, password, token})
+        const body = JSON.stringify({email, username, password, token, inviteTeamId})
         const response = await this.fetchWithAuthCheck(this.getBaseURL() + path, {
             method: 'POST',
             headers: this.headers(),
@@ -415,8 +422,11 @@ class OctoClient {
         return this.getBlocksWithPath(path)
     }
 
-    async getAllBlocks(boardID: string): Promise<Block[]> {
+    async getAllBlocks(boardID: string, templateLanguage?: string): Promise<Block[]> {
         let path = `/api/v2/boards/${boardID}/blocks?all=true`
+        if (templateLanguage) {
+            path += '&template_language=' + encodeURIComponent(templateLanguage)
+        }
         const readToken = Utils.getReadToken()
         if (readToken) {
             path += `&read_token=${readToken}`
@@ -676,12 +686,13 @@ class OctoClient {
         return true
     }
 
-    async regenerateTeamSignupToken(): Promise<void> {
+    async regenerateTeamSignupToken(): Promise<boolean> {
         const path = this.teamPath() + '/regenerate_signup_token'
-        await this.fetchWithAuthCheck(this.getBaseURL() + path, {
+        const response = await this.fetchWithAuthCheck(this.getBaseURL() + path, {
             method: 'POST',
             headers: this.headers(),
         })
+        return response.ok
     }
 
     // Files
@@ -734,13 +745,13 @@ class OctoClient {
         delete headers['Content-Type']
 
         xhr.setRequestHeader('Accept', 'application/json')
-        xhr.setRequestHeader('Authorization', this.token ? 'Bearer ' + this.token : '')
+        xhr.setRequestHeader('Authorization', headers.Authorization)
         xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest')
 
         // Handle 401 in XHR response
         xhr.onload = () => {
             if (xhr.status === 401) {
-                this.handleUnauthorized()
+                this.handleUnauthorized(headers.Authorization)
             }
         }
 
@@ -848,8 +859,8 @@ class OctoClient {
         return (await this.getJson(response, [])) as IUser[]
     }
 
-    async getTeamTemplates(teamId?: string): Promise<Board[]> {
-        const path = this.teamPath(teamId) + '/templates'
+    async getTeamTemplates(teamId?: string, templateLanguage?: string): Promise<Board[]> {
+        const path = this.teamPath(teamId) + '/templates' + (templateLanguage ? '?template_language=' + encodeURIComponent(templateLanguage) : '')
         return this.getBoardsWithPath(path)
     }
 
@@ -876,7 +887,7 @@ class OctoClient {
         return this.getJson<Board>(response, {} as Board)
     }
 
-    async duplicateBoard(boardID: string, asTemplate: boolean, toTeam?: string): Promise<BoardsAndBlocks | undefined> {
+    async duplicateBoard(boardID: string, asTemplate: boolean, toTeam?: string, templateLanguage?: string): Promise<BoardsAndBlocks | undefined> {
         let query = '?asTemplate=false'
         if (asTemplate) {
             query = '?asTemplate=true'
@@ -885,6 +896,9 @@ class OctoClient {
             query += `&toTeam=${encodeURIComponent(toTeam)}`
         }
 
+        if (templateLanguage) {
+            query += '&template_language=' + encodeURIComponent(templateLanguage)
+        }
         const path = `/api/v2/boards/${boardID}/duplicate${query}`
         const response = await this.fetchWithAuthCheck(this.getBaseURL() + path, {
             method: 'POST',

@@ -156,7 +156,6 @@ exports[`src/components/gallery/Gallery return Gallery readonly 1`] = `
   >
     <div
       class="GalleryCard selected"
-      draggable="true"
       style="opacity: 1;"
     >
       <div
@@ -172,7 +171,6 @@ exports[`src/components/gallery/Gallery return Gallery readonly 1`] = `
     </div>
     <div
       class="GalleryCard"
-      draggable="true"
       style="opacity: 1;"
     >
       <div

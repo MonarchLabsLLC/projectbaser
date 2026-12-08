@@ -28,9 +28,27 @@ exports[`components/table/TableRow should match snapshot 1`] = `
         class="octo-icontitle"
       >
         <div
-          class="octo-icon"
+          class="octo-icon lucide-icon"
         >
-          i
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-circle"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+          </svg>
         </div>
         <input
           class="Editable "
@@ -106,9 +124,27 @@ exports[`components/table/TableRow should match snapshot, collapsed tree 1`] = `
         class="octo-icontitle"
       >
         <div
-          class="octo-icon"
+          class="octo-icon lucide-icon"
         >
-          i
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-circle"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+          </svg>
         </div>
         <input
           class="Editable "
@@ -184,9 +220,27 @@ exports[`components/table/TableRow should match snapshot, display properties 1`]
         class="octo-icontitle"
       >
         <div
-          class="octo-icon"
+          class="octo-icon lucide-icon"
         >
-          i
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-circle"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+          </svg>
         </div>
         <input
           class="Editable "
@@ -300,9 +354,27 @@ exports[`components/table/TableRow should match snapshot, isSelected 1`] = `
         class="octo-icontitle"
       >
         <div
-          class="octo-icon"
+          class="octo-icon lucide-icon"
         >
-          i
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-circle"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+          </svg>
         </div>
         <input
           class="Editable "
@@ -354,7 +426,6 @@ exports[`components/table/TableRow should match snapshot, read-only 1`] = `
 <div>
   <div
     class="TableRow octo-table-row readonly"
-    draggable="true"
     style="opacity: 1;"
   >
     <div
@@ -369,9 +440,27 @@ exports[`components/table/TableRow should match snapshot, read-only 1`] = `
         class="octo-icontitle"
       >
         <div
-          class="octo-icon"
+          class="octo-icon lucide-icon"
         >
-          i
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-circle"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+          </svg>
         </div>
         <input
           class="Editable readonly "
@@ -427,9 +516,27 @@ exports[`components/table/TableRow should match snapshot, resizing column 1`] = 
         class="octo-icontitle"
       >
         <div
-          class="octo-icon"
+          class="octo-icon lucide-icon"
         >
-          i
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-circle"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+          </svg>
         </div>
         <input
           class="Editable "

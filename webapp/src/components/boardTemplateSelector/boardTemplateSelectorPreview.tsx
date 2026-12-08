@@ -2,6 +2,8 @@
 // See LICENSE.txt for license information.
 import React, {useEffect, useState, useMemo} from 'react'
 
+import {useIntl} from 'react-intl'
+
 import {Board} from '../../blocks/board'
 import {Card} from '../../blocks/card'
 import {BoardView} from '../../blocks/boardView'
@@ -23,6 +25,7 @@ type Props = {
 
 const BoardTemplateSelectorPreview = (props: Props) => {
     const {activeTemplate} = props
+    const {locale} = useIntl()
     const [activeView, setActiveView] = useState<BoardView|null>(null)
     const [activeTemplateCards, setActiveTemplateCards] = useState<Card[]>([])
 
@@ -32,7 +35,7 @@ const BoardTemplateSelectorPreview = (props: Props) => {
             setActiveTemplateCards([])
             setActiveView(null)
             setActiveTemplateCards([])
-            octoClient.getAllBlocks(activeTemplate.id).then((blocks) => {
+            octoClient.getAllBlocks(activeTemplate.id, locale).then((blocks) => {
                 if (isSubscribed) {
                     const cards = blocks.filter((b) => b.type === 'card')
                     const views = blocks.filter((b) => b.type === 'view').sort((a, b) => a.title.localeCompare(b.title))
@@ -48,7 +51,7 @@ const BoardTemplateSelectorPreview = (props: Props) => {
         return () => {
             isSubscribed = false
         }
-    }, [activeTemplate])
+    }, [activeTemplate, locale])
 
     const dateDisplayProperty = useMemo(() => {
         return activeTemplate?.cardProperties.find((o) => o.id === activeView?.fields.dateDisplayPropertyId)

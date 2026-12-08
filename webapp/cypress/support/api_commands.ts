@@ -1,9 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {Board} from '../../src/blocks/board'
-import {UserConfigPatch} from '../../src/user'
-import {versionProperty} from '../../src/store/users'
+import type {Board} from '../../src/blocks/board'
+import type {UserConfigPatch} from '../../src/user'
 
 Cypress.Commands.add('apiRegisterUser', (data: Cypress.UserData, token?: string, failOnError?: boolean) => {
     return cy.request({
@@ -34,6 +33,8 @@ Cypress.Commands.add('apiLoginUser', (data: Cypress.LoginData) => {
     }).then((response) => {
         expect(response.body).to.have.property('token')
         localStorage.setItem('focalboardSessionId', response.body.token)
+        expect(response.body.teamId).to.be.a('string').and.not.equal('0')
+        localStorage.setItem('focalboardTeamId', response.body.teamId)
     })
 })
 
@@ -70,10 +71,16 @@ const deleteBoards = (ids: string[]) => {
 }
 
 Cypress.Commands.add('apiResetBoards', () => {
-    return cy.request({
-        method: 'GET',
-        url: '/api/v2/teams/0/boards',
-        ...headers(),
+    return cy.request({method: 'GET', url: '/api/v2/teams', ...headers()}).then(({body}) => {
+        expect(body).to.have.length(1)
+        const teamID = body[0].id
+        expect(teamID).to.be.a('string').and.not.equal('0')
+        localStorage.setItem('focalboardTeamId', teamID)
+        return cy.request({
+            method: 'GET',
+            url: `/api/v2/teams/${encodeURIComponent(teamID)}/boards`,
+            ...headers(),
+        })
     }).then((response) => {
         if (Array.isArray(response.body)) {
             const boards = response.body as Board[]
@@ -87,7 +94,7 @@ Cypress.Commands.add('apiSkipTour', (userID: string) => {
     const body: UserConfigPatch = {
         updatedFields: {
             welcomePageViewed: '1',
-            [versionProperty]: 'true',
+            version72MessageCanceled: 'true',
         },
     }
 
