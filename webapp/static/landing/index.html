@@ -195,7 +195,28 @@
             display: flex;
             width: fit-content;
             align-items: center;
-            gap: 15px;
+            gap: 11px;
+        }
+
+        .brand-lockup .brand {
+            min-height: 0;
+        }
+
+        .brand-words {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .brand-name {
+            color: inherit;
+            font-size: 19px;
+            font-weight: 650;
+            letter-spacing: -0.045em;
+            line-height: 1;
+            text-decoration: none;
         }
 
         .brand {
@@ -256,14 +277,18 @@
 
         .family-endorsement {
             display: inline-flex;
-            min-height: 44px;
             align-items: center;
+            margin: 0;
+            padding: 0;
             color: #77746c;
             font-family: "ProjectBaser Geist Mono", monospace;
-            font-size: 10px;
+            font-size: 8px;
             font-weight: 600;
-            letter-spacing: 0.035em;
+            letter-spacing: 0.11em;
+            line-height: 1;
             text-decoration: none;
+            text-transform: uppercase;
+            white-space: nowrap;
         }
 
         .family-endorsement:hover {
@@ -1722,9 +1747,9 @@
 
         @media (max-width: 600px) {
             .wrap { width: min(100% - 24px, var(--wrap)); }
-            .header-inner { width: calc(100% - 24px); min-height: 78px; gap: 9px; }
-            .brand-lockup { position: relative; min-height: 74px; align-items: flex-start; }
-            .family-endorsement { position: absolute; top: 31px; left: 48px; }
+            .header-inner { width: calc(100% - 24px); min-height: 68px; gap: 9px; }
+            .brand-name { font-size: 18px; }
+            .family-endorsement { font-size: 8px; letter-spacing: 0.08em; }
             .header-actions .button-small { display: none; }
             .hero { padding: 42px 0 60px; }
             .eyebrow { margin-bottom: 21px; font-size: 9px; }
@@ -2421,9 +2446,11 @@
             <div class="brand-lockup">
                 <a class="brand" href="#top" aria-label="ProjectBaser home">
                     <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span><strong>ProjectBaser</strong></span>
                 </a>
-                <a class="family-endorsement" href="https://scale.gg/">Part of Scale.gg →</a>
+                <span class="brand-words">
+                    <a class="brand-name" href="#top">ProjectBaser</a>
+                    <a class="family-endorsement" href="https://scale.gg/">Part of Scale.gg →</a>
+                </span>
             </div>
 
             <nav class="desktop-nav" aria-label="Primary navigation">
