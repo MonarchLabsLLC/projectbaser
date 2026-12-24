@@ -167,3 +167,12 @@
         }
     }
 }
+
+.BoardPage .Sidebar.octo-sidebar {
+    --sidebar-bg-rgb: 24, 27, 57;
+    --sidebar-text-rgb: 255, 255, 255;
+
+    background-color: var(--ss-navy);
+    color: var(--ss-card);
+    font-family: var(--ss-font);
+}

@@ -2389,6 +2389,9 @@
             .card-workspace--flip > div > p { font-size: 16px; }
             .card-workspace h2 { overflow-wrap: break-word; }
         }
+        .site-header a.button { color: #fff; background: #050505; border-color: #050505; border-radius: 999px; }
+        .site-header a.button:hover { background: #292929; }
+        @media (max-width: 1200px) { .header-actions .login-link, .desktop-nav {display: none;} .header-inner {grid-template-columns: 1fr auto;} .menu-toggle {display: grid;} .mobile-nav:not([hidden]) {display: block;} }
     </style>
 <link rel="alternate" hreflang="en" href="https://projectbaser.com/">
 <link rel="alternate" hreflang="fr-FR" href="https://projectbaser.com/fr/">
@@ -2405,9 +2408,11 @@
             <div class="brand-lockup">
                 <a class="brand" href="#top" aria-label="Pagina iniziale di ProjectBaser">
                     <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span><strong>ProjectBaser</strong></span>
                 </a>
-                <a class="family-endorsement" href="https://scale.gg/it/">Parte di Scale.gg →</a>
+                <span class="brand-words">
+                    <a class="brand-name" href="#top">ProjectBaser</a>
+                    <a class="family-endorsement" href="https://scale.gg/it/">Parte di Scale.gg →</a>
+                </span>
             </div>
 
             <nav class="desktop-nav" aria-label="Navigazione primaria">
@@ -2417,11 +2422,9 @@
                 <a href="#calendar">Calendario</a>
             </nav>
 
-            <div class="header-actions"><details class="market-picker" data-market-menu="it"><summary aria-label="Lingua">🇮🇹</summary><nav aria-label="Lingua"><a href="/" lang="en" hreflang="en" data-language="en">🇺🇸 English · EN</a><a href="/fr/" lang="fr-FR" hreflang="fr-FR" data-language="fr">🇫🇷 Français · FR</a><a href="/es/" lang="es-ES" hreflang="es-ES" data-language="es">🇪🇸 Español · ES</a><a href="/de/" lang="de-DE" hreflang="de-DE" data-language="de">🇩🇪 Deutsch · DE</a><a href="/it/" lang="it-IT" hreflang="it-IT" data-language="it">🇮🇹 Italiano · IT</a></nav></details>
-                <a class="login-link" href="https://go.pipeleads.ai/pm/boards?lang=it">Accedi</a>
-                <a class="button button-small" href="https://go.pipeleads.ai/pm/boards?lang=it">Apri ProjectBaser
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-                </a>
+            <div class="header-actions"><details class="market-picker" data-market-menu="it"><summary aria-label="Lingua">🇮🇹 IT</summary><nav aria-label="Lingua"><a href="/" lang="en" hreflang="en" data-language="en">🇺🇸 English</a><a href="/fr/" lang="fr-FR" hreflang="fr-FR" data-language="fr">🇫🇷 Français</a><a href="/es/" lang="es-ES" hreflang="es-ES" data-language="es">🇪🇸 Español</a><a href="/de/" lang="de-DE" hreflang="de-DE" data-language="de">🇩🇪 Deutsch</a><a href="/it/" lang="it-IT" hreflang="it-IT" data-language="it">🇮🇹 Italiano</a></nav></details><details class="market-picker" data-market-menu="en"><summary aria-label="Language">🇺🇸</summary><nav aria-label="Language"><a href="/it/" lang="en" hreflang="en" data-language="en">🇺🇸 English · EN</a><a href="/fr/" lang="fr-FR" hreflang="fr-FR" data-language="fr">🇫🇷 Français · FR</a><a href="/es/" lang="es-ES" hreflang="es-ES" data-language="es">🇪🇸 Español · ES</a><a href="/de/" lang="de-DE" hreflang="de-DE" data-language="de">🇩🇪 Deutsch · DE</a><a href="/it/" lang="it-IT" hreflang="it-IT" data-language="it">🇮🇹 Italiano · IT</a></nav></details>
+                <a class="login-link" href="https://scale.gg/it/">Esplora altre app <span aria-hidden="true">↗</span></a>
+                <a class="button button-small" href="https://go.pipeleads.ai/pm/boards?lang=it">Accedi</a>
                 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Apri navigazione"><span></span></button>
             </div>
         </div>
@@ -2431,7 +2434,8 @@
             <a href="#assistant">Assistente</a>
             <a href="#cards">Schede</a>
             <a href="#calendar">Calendario</a>
-            <a href="https://go.pipeleads.ai/pm/boards?lang=it">Accedi</a>
+            <a href="https://scale.gg/it/">Esplora altre app <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://go.pipeleads.ai/pm/boards?lang=it">Accedi</a>
         </nav>
     </header>
 
