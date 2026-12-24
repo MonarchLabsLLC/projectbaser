@@ -1,0 +1,30 @@
+/* Scale SaaS Editorial · 1.0 */
+:root {
+  --ss-font:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --ss-ink:#050505;
+  --ss-bg:#f7f7f3;
+  --ss-card:#fff;
+  --ss-muted:#64645f;
+  --ss-line:#e7e7e2;
+  --ss-navy:#181b39;
+  --ss-lime:#dceeb1;
+  --ss-lime-ink:#2f421e;
+  --ss-purple:#785bd8;
+  --ss-purple-ink:#613cc2;
+  --ss-pink:#e331b6;
+  --ss-pink-ink:#a21b7f;
+  --ss-radius:18px;
+  --ss-radius-control:11px;
+  --ss-pill:999px;
+  --ss-shadow:0 1px 2px rgb(26 27 44 / .035);
+  --ss-tile-shadow:none;
+  --ss-speed:150ms;
+  --ss-pink-wash:#fdf3fa;
+  --ss-indigo-wash:#f5f4fb;
+  --ss-violet-wash:#f4f1ff;
+  --ss-green-wash:#f5f9e9;
+  --ss-orange-wash:#fff7ed;
+}
+@media(prefers-reduced-motion:reduce) {
+  :root { --ss-speed:0ms }
+}

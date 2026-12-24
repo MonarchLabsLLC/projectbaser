@@ -21,7 +21,7 @@ export default function CardSkeleton(props: Props): JSX.Element {
                     width='156'
                     height='32'
                     rx='4'
-                    fill='#3F4350'
+                    fill='#3B3B42'
                     fillOpacity='0.08'
                 />
                 <rect
@@ -29,7 +29,7 @@ export default function CardSkeleton(props: Props): JSX.Element {
                     width='296'
                     height='32'
                     rx='4'
-                    fill='#3F4350'
+                    fill='#3B3B42'
                     fillOpacity='0.08'
                 />
                 <rect
@@ -37,7 +37,7 @@ export default function CardSkeleton(props: Props): JSX.Element {
                     width='156'
                     height='32'
                     rx='4'
-                    fill='#3F4350'
+                    fill='#3B3B42'
                     fillOpacity='0.08'
                 />
                 <rect
@@ -46,7 +46,7 @@ export default function CardSkeleton(props: Props): JSX.Element {
                     width='296'
                     height='32'
                     rx='4'
-                    fill='#3F4350'
+                    fill='#3B3B42'
                     fillOpacity='0.08'
                 />
                 <rect
@@ -54,7 +54,7 @@ export default function CardSkeleton(props: Props): JSX.Element {
                     width='156'
                     height='32'
                     rx='4'
-                    fill='#3F4350'
+                    fill='#3B3B42'
                     fillOpacity='0.08'
                 />
                 <rect
@@ -63,7 +63,7 @@ export default function CardSkeleton(props: Props): JSX.Element {
                     width='296'
                     height='32'
                     rx='4'
-                    fill='#3F4350'
+                    fill='#3B3B42'
                     fillOpacity='0.08'
                 />
                 <rect
@@ -71,7 +71,7 @@ export default function CardSkeleton(props: Props): JSX.Element {
                     width='156'
                     height='32'
                     rx='4'
-                    fill='#3F4350'
+                    fill='#3B3B42'
                     fillOpacity='0.08'
                 />
                 <rect
@@ -80,14 +80,14 @@ export default function CardSkeleton(props: Props): JSX.Element {
                     width='296'
                     height='32'
                     rx='4'
-                    fill='#3F4350'
+                    fill='#3B3B42'
                     fillOpacity='0.08'
                 />
                 <rect
                     y='192'
                     width='468'
                     height='1'
-                    fill='#3D3C40'
+                    fill='#303036'
                     fillOpacity='0.16'
                 />
                 <rect
@@ -95,7 +95,7 @@ export default function CardSkeleton(props: Props): JSX.Element {
                     width='468'
                     height='32'
                     rx='4'
-                    fill='#3F4350'
+                    fill='#3B3B42'
                     fillOpacity='0.08'
                 />
                 <rect
@@ -103,14 +103,14 @@ export default function CardSkeleton(props: Props): JSX.Element {
                     width='468'
                     height='32'
                     rx='4'
-                    fill='#3F4350'
+                    fill='#3B3B42'
                     fillOpacity='0.08'
                 />
                 <rect
                     y='305'
                     width='468'
                     height='1'
-                    fill='#3D3C40'
+                    fill='#303036'
                     fillOpacity='0.16'
                 />
                 <rect
@@ -118,7 +118,7 @@ export default function CardSkeleton(props: Props): JSX.Element {
                     width='468'
                     height='199'
                     rx='4'
-                    fill='#3F4350'
+                    fill='#3B3B42'
                     fillOpacity='0.08'
                 />
             </svg>
